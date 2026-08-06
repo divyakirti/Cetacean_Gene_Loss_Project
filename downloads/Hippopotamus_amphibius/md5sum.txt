@@ -1,0 +1,3 @@
+d884ca43ffaee4147cceddeef2277bb2  ncbi_dataset/data/assembly_data_report.jsonl
+76999b57f2e21fe5835065f0ecad5f7e  ncbi_dataset/data/GCF_030028045.1/GCF_030028045.1_mHipAmp2.hap2_genomic.fna
+8901d43a73e29d6ac8fbc663d04510aa  ncbi_dataset/data/dataset_catalog.json

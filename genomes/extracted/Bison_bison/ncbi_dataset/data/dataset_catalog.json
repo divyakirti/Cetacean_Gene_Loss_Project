@@ -1,0 +1,21 @@
+{
+"apiVersion": "V2",
+"assemblies": [
+{
+  "files": [
+    {
+      "filePath": "assembly_data_report.jsonl",
+      "fileType": "DATA_REPORT",
+      "uncompressedLengthBytes": "4005"
+    }
+  ]
+},{
+  "accession": "GCF_000754665.1",
+  "files": [
+    {
+      "filePath": "GCF_000754665.1/GCF_000754665.1_Bison_UMD1.0_genomic.fna",
+      "fileType": "GENOMIC_NUCLEOTIDE_FASTA",
+      "uncompressedLengthBytes": "2882453480"
+    }
+  ]
+}]}

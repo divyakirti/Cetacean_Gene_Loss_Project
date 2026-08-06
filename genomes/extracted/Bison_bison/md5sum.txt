@@ -1,0 +1,3 @@
+2c07bab50ae1a8565751ee9c7a40eade  ncbi_dataset/data/assembly_data_report.jsonl
+25d120bc496e946cbae9a0627f7dd6dc  ncbi_dataset/data/GCF_000754665.1/GCF_000754665.1_Bison_UMD1.0_genomic.fna
+c0d41610aea5047289e82c842adafdac  ncbi_dataset/data/dataset_catalog.json

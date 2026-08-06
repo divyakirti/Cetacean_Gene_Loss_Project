@@ -1,0 +1,3 @@
+d6de15498e8035edb753c2435225606a  ncbi_dataset/data/assembly_data_report.jsonl
+fa9bcb1816bee27a30ce22e303107972  ncbi_dataset/data/GCF_054392235.1/GCF_054392235.1_Sscrofa_HxYL_maternal_Yorkshire_Landrace_v2.0_genomic.fna
+a00e27c9647cf0d0251005723205b018  ncbi_dataset/data/dataset_catalog.json

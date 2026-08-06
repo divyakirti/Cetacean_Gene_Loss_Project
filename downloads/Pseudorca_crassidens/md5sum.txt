@@ -1,0 +1,3 @@
+01598a66d6c161856fb44d0f2c8dd90b  ncbi_dataset/data/assembly_data_report.jsonl
+80c33dfea3acc9049e00b66cb02d9c1b  ncbi_dataset/data/GCF_039906515.1/GCF_039906515.1_mPseCra1.hap1_genomic.fna
+72dfab7cfb2d12e321e80e48c1d2d3e3  ncbi_dataset/data/dataset_catalog.json

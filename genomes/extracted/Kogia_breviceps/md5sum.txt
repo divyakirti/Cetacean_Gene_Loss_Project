@@ -1,0 +1,3 @@
+67c460e4135cc746b96c12b36a01e0dc  ncbi_dataset/data/assembly_data_report.jsonl
+ad9581ff27bde8dbb8e86c55447149d0  ncbi_dataset/data/GCF_026419965.1/GCF_026419965.1_mKogBre1_haplotype_1_genomic.fna
+5fec27a20d83dffadf4196b867fc8f5b  ncbi_dataset/data/dataset_catalog.json

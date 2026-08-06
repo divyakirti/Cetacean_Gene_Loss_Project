@@ -1,0 +1,3 @@
+fb968a5a2093e59c961063aa9fb4c003  ncbi_dataset/data/assembly_data_report.jsonl
+0e5a62f60d2cbe9e78603d308c725267  ncbi_dataset/data/GCF_023091745.1/GCF_023091745.1_Takin1.1_genomic.fna
+f775224c1f4852e0dc1ff79acb9f31ab  ncbi_dataset/data/dataset_catalog.json

@@ -1,0 +1,3 @@
+5778d841a43a5cc6e59cbb9df13bee6a  ncbi_dataset/data/assembly_data_report.jsonl
+48218eebbff1e3b45447fb5aba6bb918  ncbi_dataset/data/GCF_023699985.2/GCF_023699985.2_Ovbor_1.2_genomic.fna
+ee3fa4d426e4ee5aca78f03c6839eb85  ncbi_dataset/data/dataset_catalog.json

@@ -1,0 +1,21 @@
+{
+"apiVersion": "V2",
+"assemblies": [
+{
+  "files": [
+    {
+      "filePath": "assembly_data_report.jsonl",
+      "fileType": "DATA_REPORT",
+      "uncompressedLengthBytes": "3876"
+    }
+  ]
+},{
+  "accession": "GCF_023699985.2",
+  "files": [
+    {
+      "filePath": "GCF_023699985.2/GCF_023699985.2_Ovbor_1.2_genomic.fna",
+      "fileType": "GENOMIC_NUCLEOTIDE_FASTA",
+      "uncompressedLengthBytes": "2453630858"
+    }
+  ]
+}]}

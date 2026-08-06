@@ -1,0 +1,3 @@
+b2366d171ab1ba8a5752997a546ef423  ncbi_dataset/data/assembly_data_report.jsonl
+cec18961bb3d9527410cf171d77212aa  ncbi_dataset/data/GCF_000442215.2/GCF_000442215.2_Lipotes_vexillifer_v1.1_genomic.fna
+24bd3a7b0a88c9b2cab75f2e12f459b8  ncbi_dataset/data/dataset_catalog.json

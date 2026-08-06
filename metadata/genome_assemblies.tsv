@@ -1,0 +1,70 @@
+Assembly	Species	Scientific_name
+hg38	Human	Homo sapiens
+panTro4	Chimp	Pan troglodytes
+panPan1	Bonobo	Pan paniscus
+ponAbe2	Orangutan	Pongo pygmaeus abelii
+nomLeu3	Gibbon	Nomascus leucogenys
+rheMac3	Rhesus	Macaca mulatta
+macFas5	Crab-eating macaque	Macaca fascicularis
+papAnu2	Baboon	Papio anubis
+chlSab2	Green monkey	Chlorocebus sabaeus
+rhiRox1	Golden snub-nosed monkey	Rhinopithecus roxellana
+calJac3	Marmoset	Callithrix jacchus
+saiBol1	Squirrel monkey	Saimiri boliviensis
+tarSyr2	Tarsier	Tarsius syrichta
+otoGar3	Bushbaby	Otolemur garnettii
+speTri2	Squirrel	Spermophilus tridecemlineatus
+jacJac1	Lesser Egyptian jerboa	Jaculus jaculus
+micOch1	Prairie vole	Microtus ochrogaster
+perManBai1	Prairie deer mouse	Peromyscus maniculatus bairdii
+mesAur1	Golden hamster	Mesocricetus auratus
+mm10	Mouse	Mus musculus
+rn6	Rat	Rattus norvegicus
+nanGal1	Upper Galilee mountains blind mole rat	Nannospalax galili
+hetGla2	Naked mole-rat	Heterocephalus glaber
+cavPor3	Guinea pig	Cavia porcellus
+chiLan1	Chinchilla	Chinchilla lanigera
+octDeg1	Brush-tailed rat	Octodon degus
+oryCun2	Rabbit	Oryctolagus cuniculus
+ochPri3	Pika	Ochotona princeps
+vicPac2	Alpaca	Vicugna pacos
+camFer1	Bactrian camel	Camelus ferus
+turTru2	Dolphin	Tursiops truncatus
+orcOrc1	Killer whale	Orcinus orca
+phyCat1	Sperm whale	Physeter catodon
+balAcu1	Minke whale	Balaenoptera acutorostrata scammoni
+panHod1	Tibetan antelope	Pantholops hodgsonii
+bosTau8	Cow	Bos taurus
+bisBis1	Bison	Bison bison bison
+capHir1	Domestic goat	Capra hircus
+equCab2	Horse	Equus caballus
+cerSim1	Rhinoceros	Ceratotherium simum
+felCat8	Cat	Felis catus
+canFam3	Dog	Canis lupus familiaris
+musFur1	Ferret	Mustela putorius furo
+ailMel1	Panda	Ailuropoda melanoleuca
+ursMar1	Polar bear	Ursus maritimus
+odoRosDiv1	Pacific walrus	Odobenus rosmarus divergens
+lepWed1	Weddell seal	Leptonychotes weddellii
+manPen1	Chinese pangolin	Manis pentadactyla
+pteAle1	Black flying-fox	Pteropus alecto
+pteVam1	Megabat	Pteropus vampyrus
+eptFus1	Big brown bat	Eptesicus fuscus
+myoDav1	Davids myotis bat	Myotis davidii
+myoLuc2	Microbat	Myotis lucifugus
+eriEur2	Hedgehog	Erinaceus europaeus
+sorAra2	Shrew	Sorex araneus
+conCri1	Star-nosed mole	Condylura cristata
+loxAfr3	African Elephant	Loxodonta africana
+eleEdw1	Cape elephant shrew	Elephantulus edwardii
+triMan1	Manatee	Trichechus manatus latirostris
+chrAsi1	Cape golden mole	Chrysochloris asiatica
+echTel2	Tenrec	Echinops telfairi
+oryAfe1	Aardvark	Orycteropus afer afer
+dasNov3	Armadillo	Dasypus novemcinctus
+Additional assemblies used for identifying and validating gene losses in the cetacean stem lineage		
+Assembly accession (UCSC or NCBI GenBank)	Species	Scientific name
+GCA_001922835.1	Bottlenose dolphin (new assembly)	Tursiops truncatus
+GCA_002288925.2	Beluga whale	Delphinapterus leucas
+lipVex1	Yangtze river dolphin	Lipotes vexillifer
+GCA_002995585.1	Common hippopotamus	Hippopotamus amphibius

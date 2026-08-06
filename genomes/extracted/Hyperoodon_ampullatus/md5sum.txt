@@ -1,0 +1,3 @@
+1caac06f970f2024d08fdcee73a5a019  ncbi_dataset/data/assembly_data_report.jsonl
+11d4565543abec3cbe74c35d6318250c  ncbi_dataset/data/GCF_949752795.1/GCF_949752795.1_mHypAmp2.1_genomic.fna
+f7c6a600610275c3c87fca99e15417a7  ncbi_dataset/data/dataset_catalog.json

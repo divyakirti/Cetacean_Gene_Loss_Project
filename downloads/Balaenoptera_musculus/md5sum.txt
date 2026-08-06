@@ -1,0 +1,3 @@
+d282e60fd2e789568ecf158c40f55c11  ncbi_dataset/data/assembly_data_report.jsonl
+ee3b73bc7876705aeeb2d412cc13baf6  ncbi_dataset/data/GCF_009873245.2/GCF_009873245.2_mBalMus1.pri.v3_genomic.fna
+fa437b6acc53655314a08edf81916082  ncbi_dataset/data/dataset_catalog.json

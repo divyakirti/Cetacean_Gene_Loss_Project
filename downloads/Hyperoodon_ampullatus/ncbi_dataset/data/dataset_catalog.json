@@ -1,0 +1,21 @@
+{
+"apiVersion": "V2",
+"assemblies": [
+{
+  "files": [
+    {
+      "filePath": "assembly_data_report.jsonl",
+      "fileType": "DATA_REPORT",
+      "uncompressedLengthBytes": "6645"
+    }
+  ]
+},{
+  "accession": "GCF_949752795.1",
+  "files": [
+    {
+      "filePath": "GCF_949752795.1/GCF_949752795.1_mHypAmp2.1_genomic.fna",
+      "fileType": "GENOMIC_NUCLEOTIDE_FASTA",
+      "uncompressedLengthBytes": "2864183995"
+    }
+  ]
+}]}

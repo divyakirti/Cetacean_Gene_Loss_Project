@@ -1,0 +1,3 @@
+815572daf009816b70e8d1d31e6b9e70  ncbi_dataset/data/assembly_data_report.jsonl
+c5781ef591e6c057100dee120452ae31  ncbi_dataset/data/GCF_016772045.2/GCF_016772045.2_ARS-UI_Ramb_v3.0_genomic.fna
+f110b5aaa2e2bea8d1df922498b3a4e7  ncbi_dataset/data/dataset_catalog.json

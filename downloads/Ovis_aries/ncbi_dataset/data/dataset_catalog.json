@@ -1,0 +1,21 @@
+{
+"apiVersion": "V2",
+"assemblies": [
+{
+  "files": [
+    {
+      "filePath": "assembly_data_report.jsonl",
+      "fileType": "DATA_REPORT",
+      "uncompressedLengthBytes": "4424"
+    }
+  ]
+},{
+  "accession": "GCF_016772045.2",
+  "files": [
+    {
+      "filePath": "GCF_016772045.2/GCF_016772045.2_ARS-UI_Ramb_v3.0_genomic.fna",
+      "fileType": "GENOMIC_NUCLEOTIDE_FASTA",
+      "uncompressedLengthBytes": "2687261474"
+    }
+  ]
+}]}

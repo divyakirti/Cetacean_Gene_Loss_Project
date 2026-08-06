@@ -1,0 +1,3 @@
+73c63185d6d3f2ccb408e498d21a153f  ncbi_dataset/data/assembly_data_report.jsonl
+2d3cec99ebf36e9e293396506669458d  ncbi_dataset/data/GCF_025265405.1/GCF_025265405.1_mMesDen1_primary_haplotype_genomic.fna
+2a1d46a78428bcab03c439fb9a43a481  ncbi_dataset/data/dataset_catalog.json

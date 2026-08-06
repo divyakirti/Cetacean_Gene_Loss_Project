@@ -1,0 +1,3 @@
+9e70c248096cb1797ad535343f383f01  ncbi_dataset/data/assembly_data_report.jsonl
+d6549f43ede1829543bb107f5a20252f  ncbi_dataset/data/GCF_008692025.1/GCF_008692025.1_mPhoSin1.pri_genomic.fna
+72de20e3588e462b0e2b3fdd98042c09  ncbi_dataset/data/dataset_catalog.json

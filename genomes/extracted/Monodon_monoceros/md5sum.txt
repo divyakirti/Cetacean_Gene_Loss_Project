@@ -1,0 +1,3 @@
+ab2f1dcd9aaeae478f4a0cc84d278c06  ncbi_dataset/data/assembly_data_report.jsonl
+80ef2400375b6a77a830daf860d69bb5  ncbi_dataset/data/GCF_005190385.1/GCF_005190385.1_NGI_Narwhal_1_genomic.fna
+1a5468babad1a142c6269539d3490c63  ncbi_dataset/data/dataset_catalog.json

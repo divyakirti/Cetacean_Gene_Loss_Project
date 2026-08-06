@@ -1,0 +1,51 @@
+Species	Assembly	Assembly_Name	Assembly_Level	RefSeq_Category	Source	Status
+Camelus bactrianus	GCF_048773025.1	ASM4877302v1	Chromosome	reference genome	RefSeq	FOUND
+Sus scrofa	GCF_054392235.1	Sscrofa_HxYL_maternal_Yorkshire_Landrace_v2.0	Chromosome	reference genome	RefSeq	FOUND
+Hippopotamus amphibius	GCF_030028045.1	mHipAmp2.hap2	Chromosome	reference genome	RefSeq	FOUND
+Eubalaena japonica						NOT_FOUND
+Budorcas taxicolor	GCF_023091745.1	Takin1.1	Chromosome	reference genome	RefSeq	FOUND
+Balaenoptera musculus	GCF_009873245.2	mBalMus1.pri.v3	Chromosome	reference genome	RefSeq	FOUND
+Megaptera novaeangliae						NOT_FOUND
+Eschrichtius robustus	GCF_028021215.1	mEscRob2.pri	Chromosome	reference genome	RefSeq	FOUND
+Kogia breviceps	GCF_026419965.1	mKogBre1 haplotype 1	Chromosome	reference genome	RefSeq	FOUND
+Physeter macrocephalus	GCF_002837175.3	ASM283717v5	Chromosome	reference genome	RefSeq	FOUND
+Tursiops truncatus	GCF_011762595.2	mTurTru1.mat.Y	Chromosome	reference genome	RefSeq	FOUND
+Ziphius cavirostris						NOT_FOUND
+Hyperoodon ampullatus	GCF_949752795.1	mHypAmp2.1	Chromosome	reference genome	RefSeq	FOUND
+Mesoplodon densirostris	GCF_025265405.1	mMesDen1 primary haplotype	Chromosome	reference genome	RefSeq	FOUND
+Pontoporia blainvillei						NOT_FOUND
+Lipotes vexillifer	GCF_000442215.2	Lipotes_vexillifer_v1.1	Scaffold	reference genome	RefSeq	FOUND
+Delphinapterus leucas	GCF_002288925.2	ASM228892v3	Scaffold	reference genome	RefSeq	FOUND
+Monodon monoceros	GCF_005190385.1	NGI_Narwhal_1	Scaffold	reference genome	RefSeq	FOUND
+Neophocaena asiaeorientalis	GCF_003031525.2	Neophocaena_asiaeorientalis_V1.1	Scaffold	reference genome	RefSeq	FOUND
+Phocoena sinus	GCF_008692025.1	mPhoSin1.pri	Chromosome	reference genome	RefSeq	FOUND
+Lagenorhynchus obliquidens	GCF_003676395.1	ASM367639v1	Scaffold	reference genome	RefSeq	FOUND
+Muntiacus muntjak						NOT_FOUND
+Globicephala melas	GCF_963455315.2	mGloMel1.2	Chromosome	reference genome	RefSeq	FOUND
+Orcinus orca	GCF_937001465.1	mOrcOrc1.1	Chromosome	reference genome	RefSeq	FOUND
+Sousa chinensis						NOT_FOUND
+Tragulus javanicus						NOT_FOUND
+Antilocapra americana						NOT_FOUND
+Giraffa camelopardalis						NOT_FOUND
+Okapia johnstoni						NOT_FOUND
+Platanista minor						NOT_FOUND
+Cervus canadensis	GCF_019320065.1	ASM1932006v1	Chromosome	reference genome	RefSeq	FOUND
+Hydropotes inermis						NOT_FOUND
+Odocoileus virginianus	GCF_023699985.2	Ovbor_1.2	Chromosome	reference genome	RefSeq	FOUND
+Balaenoptera acutorostrata	GCF_949987535.1	mBalAcu1.1	Chromosome	reference genome	RefSeq	FOUND
+Capra hircus	GCF_001704415.2	ARS1.2	Chromosome	reference genome	RefSeq	FOUND
+Ovis aries	GCF_016772045.2	ARS-UI_Ramb_v3.0	Chromosome	reference genome	RefSeq	FOUND
+Bubalus bubalis	GCF_019923935.1	NDDB_SH_1	Chromosome	reference genome	RefSeq	FOUND
+Bison bison	GCF_000754665.1	Bison_UMD1.0	Scaffold	reference genome	RefSeq	FOUND
+Bos taurus	GCF_002263795.3	ARS-UCD2.0	Chromosome	reference genome	RefSeq	FOUND
+Bos indicus	GCF_029378745.1	NIAB-ARS_B.indTharparkar_mat_pri_1.0	Chromosome	reference genome	RefSeq	FOUND
+Platanista minor						NOT_FOUND
+Lagenorhynchus albirostris	GCF_949774975.1	mLagAlb1.1	Chromosome	reference genome	RefSeq	FOUND
+Delphinus delphis	GCF_949987515.2	mDelDel1.2	Chromosome	reference genome	RefSeq	FOUND
+Phocoena phocoena	GCF_963924675.1	mPhoPho1.1	Chromosome	reference genome	RefSeq	FOUND
+Balaenoptera ricei	GCF_028023285.1	mBalRic1.hap2	Chromosome	reference genome	RefSeq	FOUND
+Sagmatias obliquidens	GCF_003676395.1	ASM367639v1	Scaffold	reference genome	RefSeq	FOUND
+Pseudorca crassidens	GCF_039906515.1	mPseCra1.hap1	Chromosome	reference genome	RefSeq	FOUND
+Eubalaena glacialis	GCF_028564815.1	mEubGla1.1.hap2.+ XY	Chromosome	reference genome	RefSeq	FOUND
+Neophocaena asiaeorientalis asiaeorientalis	GCF_003031525.2	Neophocaena_asiaeorientalis_V1.1	Scaffold	reference genome	RefSeq	FOUND
+Physeter macrocephalus	GCF_002837175.3	ASM283717v5	Chromosome	reference genome	RefSeq	FOUND

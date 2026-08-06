@@ -1,0 +1,21 @@
+{
+"apiVersion": "V2",
+"assemblies": [
+{
+  "files": [
+    {
+      "filePath": "assembly_data_report.jsonl",
+      "fileType": "DATA_REPORT",
+      "uncompressedLengthBytes": "4062"
+    }
+  ]
+},{
+  "accession": "GCF_003031525.2",
+  "files": [
+    {
+      "filePath": "GCF_003031525.2/GCF_003031525.2_Neophocaena_asiaeorientalis_V1.1_genomic.fna",
+      "fileType": "GENOMIC_NUCLEOTIDE_FASTA",
+      "uncompressedLengthBytes": "2315559956"
+    }
+  ]
+}]}
