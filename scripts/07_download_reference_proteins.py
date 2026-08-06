@@ -29,7 +29,7 @@ for _, row in genes.iterrows():
 
     try:
 
-        # Find protein sequences linked to Gene ID
+       
         handle = Entrez.elink(
             dbfrom="gene",
             db="protein",

@@ -37,3 +37,5 @@ genomes/raw/
 *.ntf
 *.nto
 
+candidate_genes/
+reference/genes/

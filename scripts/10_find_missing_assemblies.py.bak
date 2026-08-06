@@ -1,0 +1,41 @@
+
+import csv
+import subprocess
+
+missing = [
+    "Antilocapra americana",
+    "Eubalaena japonica",
+    "Giraffa camelopardalis",
+    "Hydropotes inermis",
+    "Megaptera novaeangliae",
+    "Muntiacus muntjak",
+    "Okapia johnstoni",
+    "Platanista minor",
+    "Pontoporia blainvillei",
+    "Sousa chinensis",
+    "Tragulus javanicus",
+    "Ziphius cavirostris"
+]
+
+print("=" * 80)
+print("Searching NCBI for missing reference genomes")
+print("=" * 80)
+
+for species in missing:
+
+    print("\n" + "=" * 80)
+    print(species)
+    print("=" * 80)
+
+    cmd = [
+        "datasets",
+        "summary",
+        "genome",
+        "taxon",
+        species
+    ]
+
+    try:
+        subprocess.run(cmd)
+    except Exception as e:
+        print(e)

@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 
 import pandas as pd
 from pathlib import Path
@@ -6,7 +5,6 @@ from pathlib import Path
 project = Path.home() / "Divya_Kirti_Project"
 excel_file = project / "supplementary" / "aaw6671_tables_s1_to_s5.xlsx"
 
-# Preview Table S1
 print("=" * 80)
 print("TABLE S1")
 print("=" * 80)
@@ -17,7 +15,6 @@ for i in range(min(20, len(t1))):
     print(f"\nRow {i}")
     print(t1.iloc[i].tolist())
 
-# Preview Table S3
 print("\n" + "=" * 80)
 print("TABLE S3")
 print("=" * 80)

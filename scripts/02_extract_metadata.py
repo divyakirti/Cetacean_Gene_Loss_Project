@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+
 
 import pandas as pd
 from pathlib import Path
@@ -8,9 +8,8 @@ project = Path.home() / "Divya_Kirti_Project"
 supp = project / "supplementary"
 meta = project / "metadata"
 
-#########################################
 # Load Table S1
-#########################################
+
 
 table1 = pd.read_excel(
     supp / "aaw6671_tables_s1_to_s5.xlsx",
@@ -24,9 +23,9 @@ table1.columns = ["Assembly", "Species", "Scientific_name"]
 
 table1 = table1.dropna(subset=["Assembly"])
 
-#########################################
+
 # Load Table S3
-#########################################
+
 
 table3 = pd.read_excel(
     supp / "aaw6671_tables_s1_to_s5.xlsx",
@@ -39,9 +38,9 @@ table3 = table3[["Gene", "Species", "SRA ID"]]
 
 table3 = table3.dropna()
 
-#########################################
+
 # Load Gene Matrix
-#########################################
+
 
 gene_matrix = pd.read_excel(
     supp / "Cetacean_gene_loss.xlsx",
@@ -51,9 +50,9 @@ gene_matrix = pd.read_excel(
 
 genes = gene_matrix["GENES"].dropna()
 
-#########################################
+
 # Save files
-#########################################
+
 
 table1.to_csv(
     meta / "genome_assemblies.tsv",

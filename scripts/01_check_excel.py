@@ -1,9 +1,7 @@
-#!/usr/bin/env python3
 
 import pandas as pd
 from pathlib import Path
 
-# Project directory
 project = Path.home() / "Divya_Kirti_Project"
 supp_dir = project / "supplementary"
 

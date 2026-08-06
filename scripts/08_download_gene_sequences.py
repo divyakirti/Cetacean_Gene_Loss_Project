@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+
 
 import os
 import re
@@ -21,7 +21,6 @@ failed = []
 
 for gene in genes:
 
-    # Use the original gene name unless an alias is present in parentheses
     search_gene = gene
 
     m = re.search(r"\((.*?)\)", gene)

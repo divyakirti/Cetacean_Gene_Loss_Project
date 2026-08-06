@@ -16,7 +16,7 @@ for symbol in genes["Gene"]:
 
     original = symbol
 
-    # remove aliases in brackets
+    
     clean = symbol.split("(")[0].strip()
 
     print("Searching:", clean)
