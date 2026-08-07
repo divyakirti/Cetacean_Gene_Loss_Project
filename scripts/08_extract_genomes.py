@@ -4,7 +4,7 @@ import zipfile
 from pathlib import Path
 import shutil
 
-project = Path.home() / "Divya_Kirti_Project"
+project = Path("/media/disk2/Divya_Kirti_Project")
 
 zip_dir = project / "genomes" / "raw"
 out_dir = project / "genomes" / "extracted"
