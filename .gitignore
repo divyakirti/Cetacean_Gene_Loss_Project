@@ -39,3 +39,6 @@ genomes/raw/
 
 candidate_genes/
 reference/genes/
+#Temporary script editing backups
+scripts/*.before_*
+scripts/*.no_coordinate_backup
