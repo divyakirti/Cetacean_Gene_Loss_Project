@@ -1,0 +1,363 @@
+from pathlib import Path
+import csv
+import re
+
+PROJECT = Path("/media/disk2/Divya_Kirti_Project")
+
+CANDIDATES = PROJECT / "results" / "blast_summary" / "validation_candidates.tsv"
+REGION_DIR = PROJECT / "validation" / "genomic_regions"
+OUT_DIR = PROJECT / "results" / "blast_summary"
+
+OUTPUT = OUT_DIR / "sequence_validation_candidates.tsv"
+
+OUT_DIR.mkdir(parents=True, exist_ok=True)
+
+
+def read_fasta(path):
+    """
+    Read a FASTA file and return:
+        header
+        sequence
+    """
+
+    header = ""
+    sequence_parts = []
+
+    with open(path, "r") as handle:
+        for line in handle:
+            line = line.strip()
+
+            if not line:
+                continue
+
+            if line.startswith(">"):
+                if not header:
+                    header = line[1:].strip()
+            else:
+                sequence_parts.append(line)
+
+    return header, "".join(sequence_parts)
+
+
+def find_region_file(species, gene):
+    """
+    Find the corresponding genomic-region FASTA.
+    """
+
+    filename = "{}_{}.fa".format(species, gene)
+    path = REGION_DIR / filename
+
+    if path.exists():
+        return path
+
+    return None
+
+
+def calculate_gc(sequence):
+    """
+    Calculate GC percentage.
+    """
+
+    if not sequence:
+        return ""
+
+    sequence = sequence.upper()
+
+    gc = sequence.count("G") + sequence.count("C")
+
+    return round((gc / float(len(sequence))) * 100.0, 3)
+
+
+def count_n(sequence):
+    """
+    Calculate number and percentage of ambiguous N bases.
+    """
+
+    if not sequence:
+        return 0, 0.0
+
+    sequence = sequence.upper()
+
+    n_count = sequence.count("N")
+    n_percent = (n_count / float(len(sequence))) * 100.0
+
+    return n_count, round(n_percent, 3)
+
+
+def longest_orf_fast(sequence):
+    """
+    Fast ORF screen using string operations.
+
+    This is only a preliminary screen.
+    It is NOT used as proof of gene functionality.
+
+    Returns:
+        longest ORF nucleotide length
+        longest ORF amino-acid length
+        frame
+        start
+        stop
+
+    Forward strand only.
+    """
+
+    sequence = sequence.upper()
+
+    best_nt = 0
+    best_aa = 0
+    best_frame = ""
+    best_start = ""
+    best_stop = ""
+
+    stop_codons = {"TAA", "TAG", "TGA"}
+
+    for frame in range(3):
+
+        frame_sequence = sequence[frame:]
+
+        # Split around stop codons.
+        pieces = re.split(r"TAA|TAG|TGA", frame_sequence)
+
+        position = frame
+
+        for piece in pieces:
+
+            if len(piece) < 3:
+                position += len(piece) + 3
+                continue
+
+            # Find the first ATG in this ORF-like segment.
+            start_index = piece.find("ATG")
+
+            if start_index == -1:
+                position += len(piece) + 3
+                continue
+
+            nt_length = len(piece) - start_index
+            nt_length = nt_length - (nt_length % 3)
+
+            if nt_length <= 0:
+                position += len(piece) + 3
+                continue
+
+            aa_length = nt_length // 3
+
+            if nt_length > best_nt:
+
+                best_nt = nt_length
+                best_aa = aa_length
+                best_frame = "+{}".format(frame + 1)
+
+                best_start = position + start_index + 1
+                best_stop = position + start_index + nt_length
+
+            position += len(piece) + 3
+
+    return (
+        best_nt,
+        best_aa,
+        best_frame,
+        best_start,
+        best_stop
+    )
+
+
+def classify_sequence(
+    sequence_length,
+    gc_percent,
+    n_percent,
+    longest_orf_aa,
+    blast_classification
+):
+    """
+    Preliminary sequence-level classification.
+
+    IMPORTANT:
+    This does NOT determine gene loss or gene functionality.
+    It only identifies candidates requiring further validation.
+    """
+
+    if sequence_length == 0:
+        return "EMPTY_SEQUENCE"
+
+    if n_percent >= 20.0:
+        return "HIGH_N_CONTENT"
+
+    if longest_orf_aa >= 100:
+        return "LONG_ORF_PRESENT"
+
+    if longest_orf_aa >= 30:
+        return "SHORT_ORF_PRESENT"
+
+    if blast_classification == "NO_BLASTX_HIT":
+        return "NO_ORF_AND_NO_BLASTX"
+
+    if blast_classification == "WEAK_PROTEIN_SIMILARITY":
+        return "WEAK_BLASTX_AND_NO_LONG_ORF"
+
+    return "NO_LONG_ORF"
+
+
+def analyze_candidate(row):
+
+    species = row["species"]
+    gene = row["gene"]
+
+    region_file = find_region_file(species, gene)
+
+    if region_file is None:
+
+        return {
+            "species": species,
+            "gene": gene,
+            "candidate_region": row["candidate_region"],
+            "classification": row["classification"],
+            "region_file": "",
+            "region_found": "NO",
+            "sequence_length": "",
+            "gc_percent": "",
+            "n_count": "",
+            "n_percent": "",
+            "longest_orf_nt": "",
+            "longest_orf_aa": "",
+            "longest_orf_frame": "",
+            "orf_start": "",
+            "orf_stop": "",
+            "sequence_screen": "REGION_FILE_MISSING"
+        }
+
+    header, sequence = read_fasta(region_file)
+
+    sequence_length = len(sequence)
+
+    gc_percent = calculate_gc(sequence)
+
+    n_count, n_percent = count_n(sequence)
+
+    (
+        longest_nt,
+        longest_aa,
+        frame,
+        orf_start,
+        orf_stop
+    ) = longest_orf_fast(sequence)
+
+    sequence_screen = classify_sequence(
+        sequence_length,
+        gc_percent,
+        n_percent,
+        longest_aa,
+        row["classification"]
+    )
+
+    return {
+        "species": species,
+        "gene": gene,
+        "candidate_region": row["candidate_region"],
+        "classification": row["classification"],
+        "region_file": str(region_file.relative_to(PROJECT)),
+        "region_found": "YES",
+        "sequence_length": sequence_length,
+        "gc_percent": gc_percent,
+        "n_count": n_count,
+        "n_percent": n_percent,
+        "longest_orf_nt": longest_nt,
+        "longest_orf_aa": longest_aa,
+        "longest_orf_frame": frame,
+        "orf_start": orf_start,
+        "orf_stop": orf_stop,
+        "sequence_screen": sequence_screen
+    }
+
+
+print("=" * 80)
+print("VALIDATING CANDIDATE GENOMIC SEQUENCES")
+print("=" * 80)
+
+rows = []
+
+with open(CANDIDATES, "r") as handle:
+
+    reader = csv.DictReader(handle, delimiter="\t")
+
+    for row in reader:
+        rows.append(row)
+
+print("Candidate rows:", len(rows))
+print()
+
+results = []
+
+missing = 0
+
+for i, row in enumerate(rows, 1):
+
+    if i == 1 or i % 100 == 0 or i == len(rows):
+
+        print(
+            "[{}/{}] {}__{}".format(
+                i,
+                len(rows),
+                row["species"],
+                row["gene"]
+            ),
+            flush=True
+        )
+
+    result = analyze_candidate(row)
+
+    if result["region_found"] == "NO":
+        missing += 1
+
+    results.append(result)
+
+
+fieldnames = [
+    "species",
+    "gene",
+    "candidate_region",
+    "classification",
+    "region_file",
+    "region_found",
+    "sequence_length",
+    "gc_percent",
+    "n_count",
+    "n_percent",
+    "longest_orf_nt",
+    "longest_orf_aa",
+    "longest_orf_frame",
+    "orf_start",
+    "orf_stop",
+    "sequence_screen"
+]
+
+
+with open(
+    OUTPUT,
+    "w",
+    newline=""
+) as handle:
+
+    writer = csv.DictWriter(
+        handle,
+        fieldnames=fieldnames,
+        delimiter="\t"
+    )
+
+    writer.writeheader()
+
+    for result in results:
+        writer.writerow(result)
+
+
+print()
+print("=" * 80)
+print("SEQUENCE VALIDATION SCREEN COMPLETE")
+print("=" * 80)
+
+print("Input candidates :", len(rows))
+print("Results written  :", len(results))
+print("Missing regions  :", missing)
+print()
+print("Output:")
+print(OUTPUT)
