@@ -1,0 +1,32 @@
+{
+  "pipeline_version": "2.0.0",
+  "gene": "GPRC6A",
+  "target_taxon": "Ruminantia",
+  "assembly_accession": "GCA_030378505.1",
+  "assembly_name": "",
+  "organism_name": "Bos taurus",
+  "species_key": "Bos taurus",
+  "organism_taxid": 9913,
+  "assembly_level": "",
+  "assembly_release_date": "2023-07-01",
+  "assembly_qc_score": 14.323031589178147,
+  "status": "no_primary_reference_hit",
+  "error": "",
+  "query_mode": "primary",
+  "rescue_locus_hint": {},
+  "locus": {},
+  "locus_candidates": [],
+  "exons": [],
+  "events": [
+    {
+      "event_type": "gene_unresolved_no_hit",
+      "exon": "",
+      "exon_index": null,
+      "confidence": "LOW",
+      "gene_disrupting": false,
+      "reason": "No primary-reference coding exon BLAST hit passed the search settings. This is not by itself evidence of gene loss."
+    }
+  ],
+  "all_variants": [],
+  "genome_fasta": "/media/disk2/Divya_Kirti_Project/GPRC6A_test/GPRC6A_Ruminantia/cache/genomes/GCA_030378505.1/ncbi_dataset/data/GCA_030378505.1/GCA_030378505.1_ASM3037850v1_genomic.fna"
+}

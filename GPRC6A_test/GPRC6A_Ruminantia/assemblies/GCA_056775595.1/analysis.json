@@ -1,0 +1,492 @@
+{
+  "pipeline_version": "2.0.0",
+  "gene": "GPRC6A",
+  "target_taxon": "Ruminantia",
+  "assembly_accession": "GCA_056775595.1",
+  "assembly_name": "",
+  "organism_name": "Bos grunniens",
+  "species_key": "Bos grunniens",
+  "organism_taxid": 30521,
+  "assembly_level": "",
+  "assembly_release_date": "2026-03-24",
+  "assembly_qc_score": 11.069586229990048,
+  "status": "ok",
+  "error": "",
+  "query_mode": "multi_reference_rescue_then_primary_sensitive",
+  "rescue_locus_hint": {},
+  "locus": {
+    "candidate_id": "CM165273.1:-:1",
+    "contig": "CM165273.1",
+    "strand": "-",
+    "start": 3293776,
+    "end": 3293799,
+    "span": 24,
+    "exon_count": 0,
+    "coverage_sum": 0.1935483870967742,
+    "order_coherence": 0.5,
+    "bitscore_sum": 35.6,
+    "score": 311.62451612903226,
+    "expected_exon_count": 6,
+    "query_mode": "multi_reference_rescue_then_primary_sensitive",
+    "locus_length": 20024,
+    "locus_n_count": 0,
+    "locus_n_fraction": 0.0,
+    "locus_n_runs": 0,
+    "locus_longest_n_run": 0
+  },
+  "locus_candidates": [
+    {
+      "candidate_id": "CM165273.1:-:1",
+      "contig": "CM165273.1",
+      "strand": "-",
+      "start": 3293776,
+      "end": 3293799,
+      "span": 24,
+      "exon_count": 0,
+      "coverage_sum": 0.1935483870967742,
+      "order_coherence": 0.5,
+      "bitscore_sum": 35.6,
+      "score": 311.62451612903226
+    }
+  ],
+  "exons": [
+    {
+      "exon": "exon_001|Sus_scrofa|XM_021089187.2|source_exon=1",
+      "exon_index": 1,
+      "exon_length": 194,
+      "coverage": 0.0,
+      "aligned_fraction": 0.0,
+      "callable_fraction": 0.0,
+      "identity": 0.0,
+      "n_aligned_fraction": NaN,
+      "recovered_bases": 0,
+      "callable_bases": 0,
+      "aligned_positions": 0,
+      "matches": 0,
+      "mismatches": 0,
+      "substitutions": [],
+      "deletion_blocks": [],
+      "insertions": [],
+      "missing_blocks": [
+        [
+          1,
+          194
+        ]
+      ],
+      "genomic_min": null,
+      "genomic_max": null,
+      "confidence_score": 0.075,
+      "confidence": "UNRESOLVED",
+      "splice": {
+        "acceptor": "",
+        "donor": "",
+        "acceptor_status": "NA",
+        "donor_status": "NA"
+      },
+      "genomic_n_context": {
+        "length": 0,
+        "n_count": 0,
+        "n_fraction": NaN,
+        "n_runs": 0,
+        "longest_n_run": 0
+      }
+    },
+    {
+      "exon": "exon_002|Sus_scrofa|XM_021089187.2|source_exon=2",
+      "exon_index": 2,
+      "exon_length": 304,
+      "coverage": 0.0,
+      "aligned_fraction": 0.0,
+      "callable_fraction": 0.0,
+      "identity": 0.0,
+      "n_aligned_fraction": NaN,
+      "recovered_bases": 0,
+      "callable_bases": 0,
+      "aligned_positions": 0,
+      "matches": 0,
+      "mismatches": 0,
+      "substitutions": [],
+      "deletion_blocks": [],
+      "insertions": [],
+      "missing_blocks": [
+        [
+          1,
+          304
+        ]
+      ],
+      "genomic_min": null,
+      "genomic_max": null,
+      "confidence_score": 0.075,
+      "confidence": "UNRESOLVED",
+      "splice": {
+        "acceptor": "",
+        "donor": "",
+        "acceptor_status": "NA",
+        "donor_status": "NA"
+      },
+      "genomic_n_context": {
+        "length": 0,
+        "n_count": 0,
+        "n_fraction": NaN,
+        "n_runs": 0,
+        "longest_n_run": 0
+      }
+    },
+    {
+      "exon": "exon_003|Sus_scrofa|XM_021089187.2|source_exon=3",
+      "exon_index": 3,
+      "exon_length": 837,
+      "coverage": 0.0,
+      "aligned_fraction": 0.0,
+      "callable_fraction": 0.0,
+      "identity": 0.0,
+      "n_aligned_fraction": NaN,
+      "recovered_bases": 0,
+      "callable_bases": 0,
+      "aligned_positions": 0,
+      "matches": 0,
+      "mismatches": 0,
+      "substitutions": [],
+      "deletion_blocks": [],
+      "insertions": [],
+      "missing_blocks": [
+        [
+          1,
+          837
+        ]
+      ],
+      "genomic_min": null,
+      "genomic_max": null,
+      "confidence_score": 0.075,
+      "confidence": "UNRESOLVED",
+      "splice": {
+        "acceptor": "",
+        "donor": "",
+        "acceptor_status": "NA",
+        "donor_status": "NA"
+      },
+      "genomic_n_context": {
+        "length": 0,
+        "n_count": 0,
+        "n_fraction": NaN,
+        "n_runs": 0,
+        "longest_n_run": 0
+      }
+    },
+    {
+      "exon": "exon_004|Sus_scrofa|XM_021089187.2|source_exon=4",
+      "exon_index": 4,
+      "exon_length": 213,
+      "coverage": 0.0,
+      "aligned_fraction": 0.0,
+      "callable_fraction": 0.0,
+      "identity": 0.0,
+      "n_aligned_fraction": NaN,
+      "recovered_bases": 0,
+      "callable_bases": 0,
+      "aligned_positions": 0,
+      "matches": 0,
+      "mismatches": 0,
+      "substitutions": [],
+      "deletion_blocks": [],
+      "insertions": [],
+      "missing_blocks": [
+        [
+          1,
+          213
+        ]
+      ],
+      "genomic_min": null,
+      "genomic_max": null,
+      "confidence_score": 0.075,
+      "confidence": "UNRESOLVED",
+      "splice": {
+        "acceptor": "",
+        "donor": "",
+        "acceptor_status": "NA",
+        "donor_status": "NA"
+      },
+      "genomic_n_context": {
+        "length": 0,
+        "n_count": 0,
+        "n_fraction": NaN,
+        "n_runs": 0,
+        "longest_n_run": 0
+      }
+    },
+    {
+      "exon": "exon_005|Sus_scrofa|XM_021089187.2|source_exon=5",
+      "exon_index": 5,
+      "exon_length": 124,
+      "coverage": 0.1935483870967742,
+      "aligned_fraction": 0.1935483870967742,
+      "callable_fraction": 0.1935483870967742,
+      "identity": 0.9166666666666666,
+      "n_aligned_fraction": 0.0,
+      "recovered_bases": 24,
+      "callable_bases": 24,
+      "aligned_positions": 24,
+      "matches": 22,
+      "mismatches": 2,
+      "substitutions": [
+        {
+          "type": "substitution",
+          "exon": "exon_005|Sus_scrofa|XM_021089187.2|source_exon=5",
+          "exon_index": 5,
+          "exon_pos": 84,
+          "cds_pos": 1632,
+          "codon": 544,
+          "codon_pos": 3,
+          "ref": "A",
+          "alt": "G",
+          "subject_coord": 3293795
+        },
+        {
+          "type": "substitution",
+          "exon": "exon_005|Sus_scrofa|XM_021089187.2|source_exon=5",
+          "exon_index": 5,
+          "exon_pos": 90,
+          "cds_pos": 1638,
+          "codon": 546,
+          "codon_pos": 3,
+          "ref": "G",
+          "alt": "A",
+          "subject_coord": 3293789
+        }
+      ],
+      "deletion_blocks": [],
+      "insertions": [],
+      "missing_blocks": [
+        [
+          1,
+          79
+        ],
+        [
+          104,
+          124
+        ]
+      ],
+      "genomic_min": 3293776,
+      "genomic_max": 3293799,
+      "confidence_score": 0.4412634408602151,
+      "confidence": "LOW",
+      "splice": {
+        "acceptor": "",
+        "donor": "",
+        "acceptor_status": "NA",
+        "donor_status": "NA"
+      },
+      "genomic_n_context": {
+        "length": 224,
+        "n_count": 0,
+        "n_fraction": 0.0,
+        "n_runs": 0,
+        "longest_n_run": 0
+      }
+    },
+    {
+      "exon": "exon_006|Sus_scrofa|XM_021089187.2|source_exon=6",
+      "exon_index": 6,
+      "exon_length": 1115,
+      "coverage": 0.0,
+      "aligned_fraction": 0.0,
+      "callable_fraction": 0.0,
+      "identity": 0.0,
+      "n_aligned_fraction": NaN,
+      "recovered_bases": 0,
+      "callable_bases": 0,
+      "aligned_positions": 0,
+      "matches": 0,
+      "mismatches": 0,
+      "substitutions": [],
+      "deletion_blocks": [],
+      "insertions": [],
+      "missing_blocks": [
+        [
+          1,
+          1115
+        ]
+      ],
+      "genomic_min": null,
+      "genomic_max": null,
+      "confidence_score": 0.075,
+      "confidence": "UNRESOLVED",
+      "splice": {
+        "acceptor": "",
+        "donor": "",
+        "acceptor_status": "NA",
+        "donor_status": "NA"
+      },
+      "genomic_n_context": {
+        "length": 0,
+        "n_count": 0,
+        "n_fraction": NaN,
+        "n_runs": 0,
+        "longest_n_run": 0
+      }
+    }
+  ],
+  "events": [
+    {
+      "event_type": "exon_unresolved",
+      "exon": "exon_001|Sus_scrofa|XM_021089187.2|source_exon=1",
+      "exon_index": 1,
+      "exon_pos": 1,
+      "cds_pos": 1,
+      "reference_codon": 1,
+      "codon_pos": 1,
+      "confidence": "LOW",
+      "gene_disrupting": false,
+      "length": 194,
+      "reason": "low recovery and insufficient flanking-exon evidence"
+    },
+    {
+      "event_type": "exon_unresolved",
+      "exon": "exon_002|Sus_scrofa|XM_021089187.2|source_exon=2",
+      "exon_index": 2,
+      "exon_pos": 1,
+      "cds_pos": 195,
+      "reference_codon": 65,
+      "codon_pos": 3,
+      "confidence": "LOW",
+      "gene_disrupting": false,
+      "length": 304,
+      "reason": "low recovery and insufficient flanking-exon evidence"
+    },
+    {
+      "event_type": "exon_unresolved",
+      "exon": "exon_003|Sus_scrofa|XM_021089187.2|source_exon=3",
+      "exon_index": 3,
+      "exon_pos": 1,
+      "cds_pos": 499,
+      "reference_codon": 167,
+      "codon_pos": 1,
+      "confidence": "LOW",
+      "gene_disrupting": false,
+      "length": 837,
+      "reason": "low recovery and insufficient flanking-exon evidence"
+    },
+    {
+      "event_type": "exon_unresolved",
+      "exon": "exon_004|Sus_scrofa|XM_021089187.2|source_exon=4",
+      "exon_index": 4,
+      "exon_pos": 1,
+      "cds_pos": 1336,
+      "reference_codon": 446,
+      "codon_pos": 1,
+      "confidence": "LOW",
+      "gene_disrupting": false,
+      "length": 213,
+      "reason": "low recovery and insufficient flanking-exon evidence"
+    },
+    {
+      "event_type": "exon_unresolved",
+      "exon": "exon_005|Sus_scrofa|XM_021089187.2|source_exon=5",
+      "exon_index": 5,
+      "exon_pos": 1,
+      "cds_pos": 1549,
+      "reference_codon": 517,
+      "codon_pos": 1,
+      "confidence": "LOW",
+      "gene_disrupting": false,
+      "length": 124,
+      "reason": "low recovery and insufficient flanking-exon evidence"
+    },
+    {
+      "event_type": "exon_unresolved",
+      "exon": "exon_006|Sus_scrofa|XM_021089187.2|source_exon=6",
+      "exon_index": 6,
+      "exon_pos": 1,
+      "cds_pos": 1673,
+      "reference_codon": 558,
+      "codon_pos": 2,
+      "confidence": "LOW",
+      "gene_disrupting": false,
+      "length": 1115,
+      "reason": "low recovery and insufficient flanking-exon evidence"
+    }
+  ],
+  "all_variants": [
+    {
+      "type": "unrecovered_sequence",
+      "exon": "exon_001|Sus_scrofa|XM_021089187.2|source_exon=1",
+      "exon_index": 1,
+      "exon_pos": 1,
+      "exon_end_pos": 194,
+      "length": 194
+    },
+    {
+      "type": "unrecovered_sequence",
+      "exon": "exon_002|Sus_scrofa|XM_021089187.2|source_exon=2",
+      "exon_index": 2,
+      "exon_pos": 1,
+      "exon_end_pos": 304,
+      "length": 304
+    },
+    {
+      "type": "unrecovered_sequence",
+      "exon": "exon_003|Sus_scrofa|XM_021089187.2|source_exon=3",
+      "exon_index": 3,
+      "exon_pos": 1,
+      "exon_end_pos": 837,
+      "length": 837
+    },
+    {
+      "type": "unrecovered_sequence",
+      "exon": "exon_004|Sus_scrofa|XM_021089187.2|source_exon=4",
+      "exon_index": 4,
+      "exon_pos": 1,
+      "exon_end_pos": 213,
+      "length": 213
+    },
+    {
+      "type": "substitution",
+      "exon": "exon_005|Sus_scrofa|XM_021089187.2|source_exon=5",
+      "exon_index": 5,
+      "exon_pos": 84,
+      "cds_pos": 1632,
+      "codon": 544,
+      "codon_pos": 3,
+      "ref": "A",
+      "alt": "G",
+      "subject_coord": 3293795
+    },
+    {
+      "type": "substitution",
+      "exon": "exon_005|Sus_scrofa|XM_021089187.2|source_exon=5",
+      "exon_index": 5,
+      "exon_pos": 90,
+      "cds_pos": 1638,
+      "codon": 546,
+      "codon_pos": 3,
+      "ref": "G",
+      "alt": "A",
+      "subject_coord": 3293789
+    },
+    {
+      "type": "unrecovered_sequence",
+      "exon": "exon_005|Sus_scrofa|XM_021089187.2|source_exon=5",
+      "exon_index": 5,
+      "exon_pos": 1,
+      "exon_end_pos": 79,
+      "length": 79
+    },
+    {
+      "type": "unrecovered_sequence",
+      "exon": "exon_005|Sus_scrofa|XM_021089187.2|source_exon=5",
+      "exon_index": 5,
+      "exon_pos": 104,
+      "exon_end_pos": 124,
+      "length": 21
+    },
+    {
+      "type": "unrecovered_sequence",
+      "exon": "exon_006|Sus_scrofa|XM_021089187.2|source_exon=6",
+      "exon_index": 6,
+      "exon_pos": 1,
+      "exon_end_pos": 1115,
+      "length": 1115
+    }
+  ],
+  "genome_fasta": "/media/disk2/Divya_Kirti_Project/GPRC6A_test/GPRC6A_Ruminantia/cache/genomes/GCA_056775595.1/ncbi_dataset/data/GCA_056775595.1/GCA_056775595.1_SMU_DYY_1.0_genomic.fna"
+}

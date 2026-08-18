@@ -1,0 +1,39 @@
+2026-08-17 12:24:23,290 INFO Generalized gene/taxon pipeline v2.0.0 | gene=GPRC6A | taxon=Ruminantia
+2026-08-17 12:24:23,290 WARNING RepeatMasker not found. Repeat family/class annotation will use conservative sequence-composition fallback only.
+2026-08-17 12:24:25,403 INFO Resolved taxon: Ruminantia (TaxID 9845; rank=SUBORDER)
+2026-08-17 12:25:57,810 INFO Reference: 6 exons, 2787 nt, 929 codons, terminal AA=*
+2026-08-17 12:25:57,810 INFO Primary reference: Sus scrofa | XM_021089187.2 | 6 coding exons | 2787 nt CDS
+2026-08-17 12:26:00,972 INFO Targets in this run: 3 accessions, 2 species keys
+2026-08-17 12:26:00,976 INFO [1/3] GCA_044231825.1 | Addax nasomaculatus
+2026-08-17 12:26:00,978 INFO Downloading GCA_044231825.1 with NCBI datasets (attempt 1/4)
+'num_threads' is currently ignored when 'subject' is specified.
+2026-08-17 12:29:56,576 INFO [2/3] GCA_019593525.1 | Addax nasomaculatus
+2026-08-17 12:29:56,576 INFO Downloading GCA_019593525.1 with NCBI datasets (attempt 1/4)
+'num_threads' is currently ignored when 'subject' is specified.
+2026-08-17 12:33:02,174 INFO [3/3] GCA_006408695.1 | Aepyceros melampus
+2026-08-17 12:33:02,175 INFO Downloading GCA_006408695.1 with NCBI datasets (attempt 1/4)
+'num_threads' is currently ignored when 'subject' is specified.
+2026-08-17 12:36:25,778 INFO HTML report: /media/disk2/Divya_Kirti_Project/GPRC6A_test/GPRC6A_Ruminantia_test/report.html
+2026-08-17 12:36:25,778 INFO Tables: /media/disk2/Divya_Kirti_Project/GPRC6A_test/GPRC6A_Ruminantia_test/tables
+/media/disk2/Divya_Kirti_Project/GPRC6A_test/GPRC6A_Ruminantia_test/report.html
+2026-08-17 13:03:45,936 INFO Generalized gene/taxon pipeline v2.0.0 | gene=GPRC6A | taxon=Ruminantia
+2026-08-17 13:03:45,936 WARNING RepeatMasker not found. Repeat family/class annotation will use conservative sequence-composition fallback only.
+2026-08-17 13:03:48,276 INFO Resolved taxon: Ruminantia (TaxID 9845; rank=SUBORDER)
+Traceback (most recent call last):
+  File "/media/disk2/Divya_Kirti_Project/GPRC6A_test/gene_taxon_comparative_pipeline_v2.0.0.py", line 3532, in <module>
+    main()
+  File "/media/disk2/Divya_Kirti_Project/GPRC6A_test/gene_taxon_comparative_pipeline_v2.0.0.py", line 3425, in main
+    all_targets,targets=discover_target_assemblies(
+  File "/media/disk2/Divya_Kirti_Project/GPRC6A_test/gene_taxon_comparative_pipeline_v2.0.0.py", line 412, in discover_target_assemblies
+    rows = datasets_json(datasets_exe, args, retries=4, backoff=4.0)
+  File "/media/disk2/Divya_Kirti_Project/GPRC6A_test/gene_taxon_comparative_pipeline_v2.0.0.py", line 280, in datasets_json
+    cp = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+  File "/home/ceglabd1/miniconda3/envs/gene_pipeline/lib/python3.10/subprocess.py", line 505, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+  File "/home/ceglabd1/miniconda3/envs/gene_pipeline/lib/python3.10/subprocess.py", line 1154, in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+  File "/home/ceglabd1/miniconda3/envs/gene_pipeline/lib/python3.10/subprocess.py", line 2021, in _communicate
+    ready = selector.select(timeout)
+  File "/home/ceglabd1/miniconda3/envs/gene_pipeline/lib/python3.10/selectors.py", line 416, in select
+    fd_event_list = self._selector.poll(timeout)
+KeyboardInterrupt
