@@ -1,0 +1,9 @@
+species	candidate	candidate_length_bp	human_reference_mismatches	comparable_ACGT_pairs	mismatches	coverage_percent	p_distance_percent
+Bos_taurus	CNE00829	413	0	413	12	100.0	2.9056
+Bos_taurus	CNE00830	902	0	897	37	99.446	4.1249
+Eschrichtius_robustus	CNE00829	413	0	413	412	100.0	99.7579
+Eschrichtius_robustus	CNE00830	902	0	900	894	99.778	99.3333
+Hippopotamus_amphibius	CNE00829	413	0	413	412	100.0	99.7579
+Hippopotamus_amphibius	CNE00830	902	0	901	892	99.889	99.0011
+Orcinus_orca	CNE00829	413	0	413	413	100.0	100.0
+Orcinus_orca	CNE00830	902	0	900	896	99.778	99.5556

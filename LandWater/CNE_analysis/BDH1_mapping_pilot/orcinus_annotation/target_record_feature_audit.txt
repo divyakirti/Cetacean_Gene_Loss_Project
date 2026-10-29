@@ -1,0 +1,25 @@
+BDH1 CNE PILOT: GENBANK FEATURE AUDIT
+Input: CNE_analysis/BDH1_mapping_pilot/orcinus_annotation/extracted/ncbi_dataset/data/GCA_937001465.1/genomic.gbff
+Nearby-feature window: +/- 200,000 bp
+
+
+===========================================================================
+TARGET RECORD: OW443362.1
+Description: Orcinus orca genome assembly, chromosome: 3
+Length: 185,155,944 bp
+Feature count: 9
+Annotated genes within 200 kb of pilot BLAST hits:
+
+===========================================================================
+TARGET RECORD: OW443370.1
+Description: Orcinus orca genome assembly, chromosome: 10
+Length: 105,965,762 bp
+Feature count: 8
+Annotated genes within 200 kb of pilot BLAST hits:
+
+
+SUMMARY
+GenBank records parsed: 448
+Target records found: 2
+Target accessions found: OW443362.1, OW443370.1
+Missing target accessions: 

@@ -1,0 +1,8 @@
+v3.19 consensus-report extraction
+Input root: /media/disk2/Dissertation/Divya_Kirti_Project/LandWater/cetacean_gene_loss_results
+Output directory: /media/disk2/Dissertation/Divya_Kirti_Project/LandWater/CNE_analysis/results_85gene_v319_v2
+Gene directories: 85
+Master-report genes: 29
+Genes without master reports: 56
+Event rows extracted: 9299
+Interpretation rule: consensus events alone do not establish gene-level loss.

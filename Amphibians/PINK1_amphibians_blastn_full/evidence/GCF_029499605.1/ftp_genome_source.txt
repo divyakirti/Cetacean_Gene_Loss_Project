@@ -1,0 +1,2 @@
+/media/disk2/Dissertation/Divya_Kirti_Project/Amphibians/PINK1_genome_cache/GCF_029499605.1/GCF_029499605.1_aHylSar1.hap1_genomic.fna.gz
+https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/029/499/605/GCF_029499605.1_aHylSar1.hap1/GCF_029499605.1_aHylSar1.hap1_genomic.fna.gz

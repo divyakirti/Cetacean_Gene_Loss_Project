@@ -1,0 +1,57 @@
+gene	report_path	report_status	event_rows_extracted	unique_event_keys	notes
+ACSM3	cetacean_gene_loss_results/ACSM3/msa_event_consensus_report.html	OK	307	97	
+ADGRG7	cetacean_gene_loss_results/ADGRG7/msa_event_consensus_report.html	OK	185	96	
+ANKZF1	cetacean_gene_loss_results/ANKZF1/msa_event_consensus_report.html	OK	282	100	
+ARHGAP8	cetacean_gene_loss_results/ARHGAP8/msa_event_consensus_report.html	MISSING	0	0	No master report or consensus report found
+ASIC5	cetacean_gene_loss_results/ASIC5/msa_event_consensus_report.html	OK	209	67	
+ATP13A5	cetacean_gene_loss_results/ATP13A5/msa_event_consensus_report.html	OK	397	151	
+C12ORF56	cetacean_gene_loss_results/C12ORF56/msa_event_consensus_report.html	MISSING	0	0	No master report or consensus report found
+C16ORF90	cetacean_gene_loss_results/C16ORF90/msa_event_consensus_report.html	MISSING	0	0	No master report or consensus report found
+C1ORF105	cetacean_gene_loss_results/C1ORF105/msa_event_consensus_report.html	MISSING	0	0	No master report or consensus report found
+CAPN13	cetacean_gene_loss_results/CAPN13/msa_event_consensus_report.html	MISSING	0	0	No master report or consensus report found
+CCDC129	cetacean_gene_loss_results/CCDC129/msa_event_consensus_report.html	MISSING	0	0	No master report or consensus report found
+CPA4	cetacean_gene_loss_results/CPA4/msa_event_consensus_report.html	OK	117	44	
+DDX58	cetacean_gene_loss_results/DDX58/msa_event_consensus_report.html	MISSING	0	0	No master report or consensus report found
+DGAT2L6	cetacean_gene_loss_results/DGAT2L6/msa_event_consensus_report.html	OK	130	41	
+DSG4	cetacean_gene_loss_results/DSG4/msa_event_consensus_report.html	OK	266	87	
+ECT2L	cetacean_gene_loss_results/ECT2L/msa_event_consensus_report.html	OK	335	130	
+ELOVL3	cetacean_gene_loss_results/ELOVL3/msa_event_consensus_report.html	OK	45	18	
+F12	cetacean_gene_loss_results/F12/msa_event_consensus_report.html	OK	206	70	
+FABP12	cetacean_gene_loss_results/FABP12/msa_event_consensus_report.html	OK	148	40	
+FAM149A	cetacean_gene_loss_results/FAM149A/msa_event_consensus_report.html	OK	36	8	
+FFAR3	cetacean_gene_loss_results/FFAR3/msa_event_consensus_report.html	OK	149	68	
+FMO1	cetacean_gene_loss_results/FMO1/msa_event_consensus_report.html	OK	245	93	
+GARIN1A	cetacean_gene_loss_results/GARIN1A/msa_event_consensus_report.html	OK	64	10	
+HERC6	cetacean_gene_loss_results/HERC6/msa_event_consensus_report.html	OK	401	152	
+HSD17B11	cetacean_gene_loss_results/HSD17B11/msa_event_consensus_report.html	OK	63	20	
+IL31RA	cetacean_gene_loss_results/IL31RA/msa_event_consensus_report.html	OK	203	55	
+IQCA1P1	cetacean_gene_loss_results/IQCA1P1/msa_event_consensus_report.html	MISSING	0	0	No master report or consensus report found
+IRGC	cetacean_gene_loss_results/IRGC/msa_event_consensus_report.html	OK	204	115	
+KLK11	cetacean_gene_loss_results/KLK11/msa_event_consensus_report.html	OK	293	84	
+KLKB1	cetacean_gene_loss_results/KLKB1/msa_event_consensus_report.html	OK	308	56	
+LYPD5	cetacean_gene_loss_results/LYPD5/msa_event_consensus_report.html	OK	81	38	
+MAP3K19	cetacean_gene_loss_results/MAP3K19/msa_event_consensus_report.html	OK	462	185	
+MGST2	cetacean_gene_loss_results/MGST2/msa_event_consensus_report.html	OK	34	13	
+MMP12	cetacean_gene_loss_results/MMP12/msa_event_consensus_report.html	OK	540	147	
+MSS51	cetacean_gene_loss_results/MSS51/msa_event_consensus_report.html	OK	111	39	
+NOX1	cetacean_gene_loss_results/NOX1/msa_event_consensus_report.html	OK	143	44	
+NR1I3	cetacean_gene_loss_results/NR1I3/msa_event_consensus_report.html	OK	281	74	
+PAPL	cetacean_gene_loss_results/PAPL/msa_event_consensus_report.html	MISSING	0	0	No master report or consensus report found
+PGLYRP1	cetacean_gene_loss_results/PGLYRP1/msa_event_consensus_report.html	OK	99	37	
+PGLYRP3	cetacean_gene_loss_results/PGLYRP3/msa_event_consensus_report.html	OK	78	29	
+POLM	cetacean_gene_loss_results/POLM/msa_event_consensus_report.html	OK	153	68	
+PON1	cetacean_gene_loss_results/PON1/msa_event_consensus_report.html	OK	228	50	
+PSORS1C2	cetacean_gene_loss_results/PSORS1C2/msa_event_consensus_report.html	OK	53	11	
+REG4	cetacean_gene_loss_results/REG4/msa_event_consensus_report.html	MISSING	0	0	No master report or consensus report found
+SEC14L3	cetacean_gene_loss_results/SEC14L3/msa_event_consensus_report.html	OK	161	42	
+SLC28A1	cetacean_gene_loss_results/SLC28A1/msa_event_consensus_report.html	OK	249	71	
+SLC47A1	cetacean_gene_loss_results/SLC47A1/msa_event_consensus_report.html	MISSING	0	0	No master report or consensus report found
+SLC4A9	cetacean_gene_loss_results/SLC4A9/msa_event_consensus_report.html	OK	218	83	
+SLC6A18	cetacean_gene_loss_results/SLC6A18/msa_event_consensus_report.html	OK	317	112	
+SPMIP5	cetacean_gene_loss_results/SPMIP5/msa_event_consensus_report.html	OK	98	36	
+TAS1R3	cetacean_gene_loss_results/TAS1R3/msa_event_consensus_report.html	OK	510	200	
+TGM5	cetacean_gene_loss_results/TGM5/msa_event_consensus_report.html	OK	211	102	
+TGM6	cetacean_gene_loss_results/TGM6/msa_event_consensus_report.html	OK	335	97	
+TRIM14	cetacean_gene_loss_results/TRIM14/msa_event_consensus_report.html	OK	113	45	
+TRIM34	cetacean_gene_loss_results/TRIM34/msa_event_consensus_report.html	MISSING	0	0	No master report or consensus report found
+WDR49	cetacean_gene_loss_results/WDR49/msa_event_consensus_report.html	OK	231	106	

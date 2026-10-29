@@ -1,0 +1,151 @@
+Command line: [exonerate --model protein2genome --query /media/disk2/Dissertation/Divya_Kirti_Project/LandWater/CNE_analysis/BDH1_mapping_pilot/orcinus_annotation/human_BDH1_NP_004042.1.faa --target /media/disk2/Dissertation/Divya_Kirti_Project/LandWater/CNE_analysis/BDH1_mapping_pilot/orcinus_annotation/BDH1_chr5_candidate_validation/Orcinus_BDH1_primary_candidate_57500bp.fa --showalignment yes --showvulgar yes --showtargetgff yes --ryo RESULT: %qi %ti\n]
+Hostname: [ceglabnewz-HP-Z4-G4-Workstation]
+
+C4 Alignment:
+------------
+         Query: NP_004042.1 D-beta-hydroxybutyrate dehydrogenase, mitochondrial precursor [Homo sapiens]
+        Target: OW443364.1:76362000-76419500
+         Model: protein2genome:local
+     Raw score: 725
+   Query range: 136 -> 342
+  Target range: 40498 -> 42492
+
+   137 : GlyMetTrpGlyLeuValAsnAsnAlaGlyIleSerThrPhe-GlyGluValGluPheTh :   156
+         |||:!!! !|||||||||||||||||||||||||||.!!|||#|||!!:|||||||||||
+         GlyLeu***GlyLeuValAsnAsnAlaGlyIleSerAlaPhe#GlyAspValGluPheTh
+ 40499 : GGCTTGTAGGGCCTGGTTAACAATGCGGGCATCTCAGCGTTTGGGGGATGTGGAGTTCAC : 40557
+
+   157 : rSerLeuGluThrTyrLysGlnValAlaGluValAsnLeuTrpGlyThrValArgMetTh :   176
+         ||||  !||||||||||||:!!|||!.!||||||!!.||||||||||||||||||  !||
+         rSerThrGluThrTyrLysGluValValGluValLysLeuTrpGlyThrValArgGlyTh
+ 40558 : CAGCACGGAGACCTACAAGGAGGTGGTGGAAGTAAAGCTCTGGGGCACAGTGCGGGGGAC : 40617
+
+   177 : rLysSerPheLeuProLeuIleArgArgAlaLys{G}  >>>> Target Intron 1  :   188
+         |||| !!! !||||||||||||  !||||||! !{|}           1377 bp     
+         rLysProCysLeuProLeuIle***ArgAlaThr{G}-+                     
+ 40618 : AAAACCCTGTCTCCCCCTCATTTAGAGGGCCACA{G}ct..................... : 40656
+
+   189 : >>>>  {ly}ArgValValAsnIleSerSerMetLeuGlyArgMetAlaAsnProAlaAr :   205
+               {||} !!|||||||||! !|||.!!||||||||||||||||||:!! !!||| !
+             ++{ly}CysValValAsnThrSerGlyMetLeuGlyArgMetAlaHisAlaAlaGl
+ 40657 : ....ag{GC}TGCGTGGTCAACACCAGCGGCATGCTGGGCCGCATGGCCCACGCGGCCGG : 42081
+
+   206 : gSerProTyrCysIleThrLysPheGlyValGluAlaPheSerAspCysLeuArgTyrGl :   225
+         !:!!|||||||||||||||!:!|||||||||   |||||||||||||||||||||:!!||
+         yAlaProTyrCysIleThrArgPheGlyVal---AlaPheSerAspCysLeuArgHisGl
+ 42082 : CGCCCCGTACTGCATCACCAGGTTTGGGGTG---GCTTTCTCCGACTGCCTGCGCCACGA : 42138
+
+   226 : uMetTyrProLeuGlyValLysValSerValValGluProGlyAsnPheIleAlaAlaTh :   245
+         |:!!:!!||||||||||||||||||.!!|||||||||||||||||||||||||||.!!||
+         uValHisProLeuGlyValLysValGlyValValGluProGlyAsnPheIleAlaThrTh
+ 42139 : GGTGCACCCACTGGGAGTGAAGGTCGGCGTGGTGGAACCCGGGAACTTCATCGCCACCAC : 42198
+
+   246 : rSerLeuTyrSerProGluSerIleGlnAlaIleAlaLysLysMetTrpGluGluLeuPr :   265
+         |||||||:!!.!! !!||| !!|||!!.|||||||||!..|||||||||!!:||||||||
+         rSerLeuHisGlyAlaGluArgIleHisAlaIleAlaSerLysMetTrpAspGluLeuPr
+ 42199 : CAGCCTCCACGGCGCTGAGCGCATCCATGCCATCGCCAGTAAAATGTGGGACGAGCTGCC : 42258
+
+   266 : oGluValValArgLysAspTyrGlyLysLysTyrPheAspGluLysIleAlaLysMetGl :   285
+         ||||! !||||||||||||||||||!:!|||||||||||||||!:!:!!|||||||||||
+         oGluGlyValArgLysAspTyrGlyArgLysTyrPheAspGluArgValAlaLysMetGl
+ 42259 : TGAGGGGGTGCGCAAGGACTACGGCAGGAAGTACTTTGACGAGAGGGTCGCGAAGATGGA : 42318
+
+   286 : uThrTyrCysSerSerGlySerThrAspThrSerProValIleAspAlaValThrHisAl :   305
+         ||||||||||!:!||||||||||||||||||||||||:!!|||..!||||||||||||.!
+         uThrTyrCysAsnSerGlySerThrAspThrSerProIleIleSerAlaValThrHisTh
+ 42319 : GACCTACTGCAACAGCGGCTCCACGGACACGTCCCCCATCATCAGCGCTGTCACCCACAC : 42378
+
+   306 : aLeuThrAla-ThrThrProTyrThrArgTyrHisProMetAspTyrTyrTrpTrpLeuA :   325
+         !||||||:!!#.!!||||||! !|||||||||||||||! !||||||! !!! |||:!!|
+         rLeuThrSer#AlaThrProCysThrArgTyrHisProThrAspTyrCysCysTrpValA
+ 42379 : CCTGACCTCCGGCTACCCCCTGCACTCGCTACCACCCCACGGACTACTGCTGTTGGGTGC : 42439
+
+   326 : rgMetGlnIleMetThrHisLeuProGlyAlaIleSerAspMetIleTyrIle :   342
+         |||||!:!|||! !|||||||||||||||||||||||||||! !|||||||||
+         rgMetArgIleThrThrHisLeuProGlyAlaIleSerAspArgIleTyrIle
+ 42440 : GAATGCGGATCACGACCCACTTGCCCGGAGCGATCTCCGACAGGATCTACATA : 42492
+
+vulgar: NP_004042.1 136 342 . OW443364.1:76362000-76419500 40498 42492 + 725 M 14 42 F 0 1 M 37 111 S 0 1 5 0 2 I 0 1373 3 0 2 S 1 2 M 27 81 G 1 0 M 92 276 F 0 1 M 34 102
+# --- START OF GFF DUMP ---
+#
+#
+##gff-version 2
+##source-version exonerate:protein2genome:local 2.4.0
+##date 2026-10-15
+##type DNA
+#
+#
+# seqname source feature start end score strand frame attributes
+#
+OW443364.1:76362000-76419500	exonerate:protein2genome:local	gene	40499	42492	725	+	.	gene_id 1 ; sequence NP_004042.1 ; gene_orientation + ; identity 75.00 ; similarity 84.31
+OW443364.1:76362000-76419500	exonerate:protein2genome:local	cds	40499	40653	.	+	.	
+OW443364.1:76362000-76419500	exonerate:protein2genome:local	exon	40499	40653	.	+	.	insertions 0 ; deletions 0 ; identity 74.51 ; similarity 80.39 ; frameshifts 1
+OW443364.1:76362000-76419500	exonerate:protein2genome:local	splice5	40654	40655	.	+	.	intron_id 1 ; splice_site "CT"
+OW443364.1:76362000-76419500	exonerate:protein2genome:local	intron	40654	42030	.	+	.	intron_id 1
+OW443364.1:76362000-76419500	exonerate:protein2genome:local	splice3	42029	42030	.	+	.	intron_id 0 ; splice_site "AG"
+OW443364.1:76362000-76419500	exonerate:protein2genome:local	cds	42031	42492	.	+	.	
+OW443364.1:76362000-76419500	exonerate:protein2genome:local	exon	42031	42492	.	+	.	insertions 0 ; deletions 1 ; identity 75.16 ; similarity 85.62 ; frameshifts 1
+OW443364.1:76362000-76419500	exonerate:protein2genome:local	similarity	40499	42492	725	+	.	alignment_id 1 ; Query NP_004042.1 ; Align 40499 137 42 ; Align 40542 151 111 ; Align 42033 189 81 ; Align 42114 217 276 ; Align 42391 309 102
+# --- END OF GFF DUMP ---
+#
+RESULT: NP_004042.1 OW443364.1:76362000-76419500
+
+C4 Alignment:
+------------
+         Query: NP_004042.1 D-beta-hydroxybutyrate dehydrogenase, mitochondrial precursor [Homo sapiens]
+        Target: OW443364.1:76362000-76419500
+         Model: protein2genome:local
+     Raw score: 209
+   Query range: 0 -> 89
+  Target range: 15028 -> 24554
+
+     1 : MetLeuAlaThrArgLeuSerArgProLeuSerArgLeuProGlyLysThrLeuSerAla :    20
+         :!!|||.!!.!!|||!!!|||||||||||||||!:!|||||| !!|||||||||!:!  !
+         ValLeuThrAlaArgPheSerArgProLeuSerGlnLeuProArgLysThrLeuAsnPhe
+ 15029 : GTGCTGACTGCCCGCTTCTCCAGACCCCTGTCACAGCTCCCGAGGAAAACCCTGAATTTC : 15086
+
+    21 : CysAspArgGluAsnGlyAla{Ar}  >>>> Target Intron 1 >>>>  {g}Arg :    29
+         ! !||||||! !|||||||||{||}           9265 bp           {|} !!
+         SerAspArgValAsnGlyAla{Ar}++                         ++{g}Gly
+ 15087 : TCTGATAGAGTAAATGGAGCA{AG}gt.........................ag{A}GGA : 24378
+
+    30 : ProLeuLeuLeuGlySerThrSerPheIleProIleGlyArgArgThrTyrAlaSerAla :    49
+           !|||:!!:!!  ! !!:!!.!!       !!   ! !! !!.!..!   :!!..!  !
+         GlyLeuValIleGlnProSerGly------SerTrpValProAsnValGlySerAspLeu
+ 24379 : GGCCTAGTCATTCAGCCCTCAGGA------TCCTGGGTTCCTAATGTGGGGTCTGACCTA : 24432
+
+    50 : AlaGluProValGlySerLysAlaValLeuValThrGlyCysAspSerGlyPheGlyPhe :    69
+           !:!!! !|||!.!|||||||||||||||||||||||||||||||||||||||||||||
+         LeuLysGlnValAlaSerLysAlaValLeuValThrGlyCysAspSerGlyPheGlyPhe
+ 24433 : TTAAAACAGGTTGCCAGCAAAGCTGTCTTGGTCACAGGCTGTGACTCTGGATTTGGGTTC : 24492
+
+    70 : SerLeuAlaLysHisLeuHisSerLysGlyPheLeuValPheAlaGlyCysLeuMetLys :    89
+         ||||||||||||:!!|||||||||||||||||||||||||||||||||! !|||||||||
+         SerLeuAlaLysTyrLeuHisSerLysGlyPheLeuValPheAlaGlyTyrLeuMetLys
+ 24493 : TCCTTGGCCAAGTATCTGCATTCAAAAGGCTTCCTTGTATTTGCTGGCTACTTGATGAAG : 24552
+
+vulgar: NP_004042.1 0 89 . OW443364.1:76362000-76419500 15028 24554 + 209 M 27 81 S 0 2 5 0 2 I 0 9261 3 0 2 S 1 1 M 9 27 G 2 0 M 50 150
+# --- START OF GFF DUMP ---
+#
+#
+##gff-version 2
+##source-version exonerate:protein2genome:local 2.4.0
+##date 2026-10-15
+##type DNA
+#
+#
+# seqname source feature start end score strand frame attributes
+#
+OW443364.1:76362000-76419500	exonerate:protein2genome:local	gene	15029	24554	209	+	.	gene_id 2 ; sequence NP_004042.1 ; gene_orientation + ; identity 60.47 ; similarity 70.93
+OW443364.1:76362000-76419500	exonerate:protein2genome:local	cds	15029	15111	.	+	.	
+OW443364.1:76362000-76419500	exonerate:protein2genome:local	exon	15029	15111	.	+	.	insertions 0 ; deletions 0 ; identity 62.96 ; similarity 74.07
+OW443364.1:76362000-76419500	exonerate:protein2genome:local	splice5	15112	15113	.	+	.	intron_id 1 ; splice_site "GT"
+OW443364.1:76362000-76419500	exonerate:protein2genome:local	intron	15112	24376	.	+	.	intron_id 1
+OW443364.1:76362000-76419500	exonerate:protein2genome:local	splice3	24375	24376	.	+	.	intron_id 0 ; splice_site "AG"
+OW443364.1:76362000-76419500	exonerate:protein2genome:local	cds	24377	24554	.	+	.	
+OW443364.1:76362000-76419500	exonerate:protein2genome:local	exon	24377	24554	.	+	.	insertions 0 ; deletions 2 ; identity 59.32 ; similarity 69.49
+OW443364.1:76362000-76419500	exonerate:protein2genome:local	similarity	15029	24554	209	+	.	alignment_id 2 ; Query NP_004042.1 ; Align 15029 1 81 ; Align 24378 29 27 ; Align 24405 40 150
+# --- END OF GFF DUMP ---
+#
+RESULT: NP_004042.1 OW443364.1:76362000-76419500
+-- completed exonerate analysis

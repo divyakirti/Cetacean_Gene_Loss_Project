@@ -1,0 +1,16 @@
+species	candidate_id	gene	cne_length_bp	cne_query_start0	cne_query_end0	query_aligned_cne_bp	query_cne_coverage_pct	exact_matches_in_cne	substitutions_in_cne	query_insertions_in_cne	target_deletions_in_cne	paired_bases	identity_pct_paired_bases	substitution_pct_paired_bases	alignment_columns_in_cne	alignment_column_identity_pct	alignment_column_divergence_pct	target	target_cne_start0	target_cne_end0	strand	mapq	cs_tag_parsed	all_alignment_checks_pass	deletion_assignment_rule
+Bos_taurus	CNE00050	ANKZF1	703	2000	2703	703	100.0	667	31	5	11	698	95.559	4.441	714	93.417	6.583	NC_037329.1	107081670	107082379	+	60	YES	YES	query_boundary_inside_CNE
+Bos_taurus	CNE00763	MGST2	348	2000	2348	348	100.0	329	19	0	2	348	94.54	5.46	350	94.0	6.0	NC_037344.1	18103502	18103852	-	60	YES	YES	query_boundary_inside_CNE
+Bos_taurus	CNE00894	PGLYRP1	380	2000	2380	380	100.0	354	24	2	8	378	93.651	6.349	388	91.237	8.763	NC_037345.1	53436703	53437089	+	60	YES	YES	query_boundary_inside_CNE
+Eschrichtius_robustus	CNE00050	ANKZF1	703	2000	2703	703	100.0	586	105	12	19	691	84.805	15.195	722	81.163	18.837	NC_090828.1	18938231	18938941	-	60	YES	YES	query_boundary_inside_CNE
+Eschrichtius_robustus	CNE00387	F12	60	2000	2060	60	100.0	59	1	0	0	60	98.333	1.667	60	98.333	1.667	NC_090825.1	158853713	158853773	+	60	YES	YES	query_boundary_inside_CNE
+Eschrichtius_robustus	CNE00763	MGST2	348	2000	2348	348	100.0	328	17	3	1	345	95.072	4.928	349	93.983	6.017	NC_090827.1	31717957	31718303	+	60	YES	YES	query_boundary_inside_CNE
+Eschrichtius_robustus	CNE00894	PGLYRP1	380	2000	2380	380	100.0	359	19	2	4	378	94.974	5.026	384	93.49	6.51	NC_090842.1	60552129	60552511	+	60	YES	YES	query_boundary_inside_CNE
+Hippopotamus_amphibius	CNE00050	ANKZF1	703	2000	2703	703	100.0	616	79	8	24	695	88.633	11.367	727	84.732	15.268	NC_080193.1	87956513	87957232	-	60	YES	YES	query_boundary_inside_CNE
+Hippopotamus_amphibius	CNE00387	F12	60	2000	2060	60	100.0	53	7	0	5	60	88.333	11.667	65	81.538	18.462	NC_080186.1	127690753	127690818	-	60	YES	YES	query_boundary_inside_CNE
+Hippopotamus_amphibius	CNE00763	MGST2	348	2000	2348	348	100.0	332	15	1	1	347	95.677	4.323	349	95.129	4.871	NC_080188.1	71872498	71872846	+	60	YES	YES	query_boundary_inside_CNE
+Hippopotamus_amphibius	CNE00894	PGLYRP1	380	2000	2380	380	100.0	356	23	1	8	379	93.931	6.069	388	91.753	8.247	NC_080201.1	55874343	55874730	+	60	YES	YES	query_boundary_inside_CNE
+Orcinus_orca	CNE00050	ANKZF1	703	2000	2703	703	100.0	675	26	2	9	701	96.291	3.709	712	94.803	5.197	NC_064565.1	102106847	102107557	+	60	YES	YES	query_boundary_inside_CNE
+Orcinus_orca	CNE00387	F12	60	2000	2060	60	100.0	53	7	0	0	60	88.333	11.667	60	88.333	11.667	NC_064561.1	19689345	19689405	-	60	YES	YES	query_boundary_inside_CNE
+Orcinus_orca	CNE00763	MGST2	348	2000	2348	348	100.0	329	16	3	1	345	95.362	4.638	349	94.269	5.731	NC_064562.1	22497168	22497514	+	60	YES	YES	query_boundary_inside_CNE
+Orcinus_orca	CNE00894	PGLYRP1	380	2000	2380	380	100.0	355	19	6	1	374	94.92	5.08	381	93.176	6.824	NC_064578.1	49856959	49857334	+	60	YES	YES	query_boundary_inside_CNE

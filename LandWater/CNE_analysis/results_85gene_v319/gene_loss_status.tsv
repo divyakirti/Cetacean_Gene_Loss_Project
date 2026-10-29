@@ -1,0 +1,86 @@
+gene	loss_status	loss_source	loss_detail	loss_evidence_excerpt	structured_tables_checked
+AADACL3	SUPPORTED_LOSS	/media/disk2/Dissertation/Divya_Kirti_Project/LandWater/cetacean_gene_loss_results/AADACL3/tables/relax_assisted_stem_loss_call.tsv	Explicit positive gene-level value found in relax_assisted_stem_loss_call.tsv: 1 value(s).		14
+AANAT	SUPPORTED_LOSS	/media/disk2/Dissertation/Divya_Kirti_Project/LandWater/cetacean_gene_loss_results/AANAT/tables/cetacean_stem_loss_call.tsv	Explicit positive gene-level value found in cetacean_stem_loss_call.tsv: 2 value(s).		14
+ACSM3	NO_GENE_LEVEL_LOSS_CALL_AVAILABLE		No decisive structured call and no gene_loss_master_report.html were available.		0
+ADGRG7	NO_GENE_LEVEL_LOSS_CALL_AVAILABLE		No decisive structured call and no gene_loss_master_report.html were available.		0
+ADH4	NO_EXPLICIT_GENE_LEVEL_CALL	/media/disk2/Dissertation/Divya_Kirti_Project/LandWater/cetacean_gene_loss_results/ADH4/gene_loss_master_report.html	No unambiguous gene-level call found; event-level evidence was not promoted to a gene-level call.		11
+AGBL3	SUPPORTED_LOSS	/media/disk2/Dissertation/Divya_Kirti_Project/LandWater/cetacean_gene_loss_results/AGBL3/tables/cetacean_stem_loss_call.tsv	Explicit positive gene-level value found in cetacean_stem_loss_call.tsv: 2 value(s).		14
+ANKZF1	NO_GENE_LEVEL_LOSS_CALL_AVAILABLE		No decisive structured call and no gene_loss_master_report.html were available.		0
+ANXA9	NO_EXPLICIT_GENE_LEVEL_CALL	/media/disk2/Dissertation/Divya_Kirti_Project/LandWater/cetacean_gene_loss_results/ANXA9/gene_loss_master_report.html	No unambiguous gene-level call found; event-level evidence was not promoted to a gene-level call.		11
+ARHGAP8	NO_GENE_LEVEL_LOSS_CALL_AVAILABLE		No decisive structured call and no gene_loss_master_report.html were available.		0
+ASIC5	NO_GENE_LEVEL_LOSS_CALL_AVAILABLE		No decisive structured call and no gene_loss_master_report.html were available.		0
+ATP13A5	NO_GENE_LEVEL_LOSS_CALL_AVAILABLE		No decisive structured call and no gene_loss_master_report.html were available.		0
+BDH1	SUPPORTED_LOSS	/media/disk2/Dissertation/Divya_Kirti_Project/LandWater/cetacean_gene_loss_results/BDH1/tables/cetacean_stem_loss_call.tsv	Explicit positive gene-level value found in cetacean_stem_loss_call.tsv: 2 value(s).		14
+C12ORF56	NO_GENE_LEVEL_LOSS_CALL_AVAILABLE		No decisive structured call and no gene_loss_master_report.html were available.		0
+C16ORF90	NO_GENE_LEVEL_LOSS_CALL_AVAILABLE		No decisive structured call and no gene_loss_master_report.html were available.		0
+C1ORF105	NO_GENE_LEVEL_LOSS_CALL_AVAILABLE		No decisive structured call and no gene_loss_master_report.html were available.		0
+CAPN13	NO_GENE_LEVEL_LOSS_CALL_AVAILABLE		No decisive structured call and no gene_loss_master_report.html were available.		0
+CCDC129	NO_GENE_LEVEL_LOSS_CALL_AVAILABLE		No decisive structured call and no gene_loss_master_report.html were available.		0
+CPA4	NO_GENE_LEVEL_LOSS_CALL_AVAILABLE		No decisive structured call and no gene_loss_master_report.html were available.		0
+CTBS	SUPPORTED_LOSS	/media/disk2/Dissertation/Divya_Kirti_Project/LandWater/cetacean_gene_loss_results/CTBS/tables/cetacean_stem_loss_call.tsv	Explicit positive gene-level value found in cetacean_stem_loss_call.tsv: 2 value(s).		14
+CYP4X1	NO_EXPLICIT_GENE_LEVEL_CALL	/media/disk2/Dissertation/Divya_Kirti_Project/LandWater/cetacean_gene_loss_results/CYP4X1/gene_loss_master_report.html	No unambiguous gene-level call found; event-level evidence was not promoted to a gene-level call.		11
+DDX58	NO_GENE_LEVEL_LOSS_CALL_AVAILABLE		No decisive structured call and no gene_loss_master_report.html were available.		0
+DEFB134	NO_EXPLICIT_GENE_LEVEL_CALL	/media/disk2/Dissertation/Divya_Kirti_Project/LandWater/cetacean_gene_loss_results/DEFB134/gene_loss_master_report.html	No unambiguous gene-level call found; event-level evidence was not promoted to a gene-level call.		11
+DGAT2L6	NO_GENE_LEVEL_LOSS_CALL_AVAILABLE		No decisive structured call and no gene_loss_master_report.html were available.		0
+DNAJC22	SUPPORTED_LOSS	/media/disk2/Dissertation/Divya_Kirti_Project/LandWater/cetacean_gene_loss_results/DNAJC22/tables/cetacean_stem_loss_call.tsv	Explicit positive gene-level value found in cetacean_stem_loss_call.tsv: 2 value(s).		11
+DSG4	NO_GENE_LEVEL_LOSS_CALL_AVAILABLE		No decisive structured call and no gene_loss_master_report.html were available.		0
+ECT2L	NO_GENE_LEVEL_LOSS_CALL_AVAILABLE		No decisive structured call and no gene_loss_master_report.html were available.		0
+ELOVL3	NO_GENE_LEVEL_LOSS_CALL_AVAILABLE		No decisive structured call and no gene_loss_master_report.html were available.		0
+F12	NO_GENE_LEVEL_LOSS_CALL_AVAILABLE		No decisive structured call and no gene_loss_master_report.html were available.		0
+FABP12	NO_GENE_LEVEL_LOSS_CALL_AVAILABLE		No decisive structured call and no gene_loss_master_report.html were available.		0
+FAM149A	NO_GENE_LEVEL_LOSS_CALL_AVAILABLE		No decisive structured call and no gene_loss_master_report.html were available.		0
+FCGR1A	NO_EXPLICIT_GENE_LEVEL_CALL	/media/disk2/Dissertation/Divya_Kirti_Project/LandWater/cetacean_gene_loss_results/FCGR1A/gene_loss_master_report.html	No unambiguous gene-level call found; event-level evidence was not promoted to a gene-level call.		11
+FFAR3	NO_GENE_LEVEL_LOSS_CALL_AVAILABLE		No decisive structured call and no gene_loss_master_report.html were available.		0
+FMO1	NO_GENE_LEVEL_LOSS_CALL_AVAILABLE		No decisive structured call and no gene_loss_master_report.html were available.		0
+GARIN1A	NO_GENE_LEVEL_LOSS_CALL_AVAILABLE		No decisive structured call and no gene_loss_master_report.html were available.		0
+GLYATL3	NO_EXPLICIT_GENE_LEVEL_CALL	/media/disk2/Dissertation/Divya_Kirti_Project/LandWater/cetacean_gene_loss_results/GLYATL3/gene_loss_master_report.html	No unambiguous gene-level call found; event-level evidence was not promoted to a gene-level call.		11
+HERC6	NO_GENE_LEVEL_LOSS_CALL_AVAILABLE		No decisive structured call and no gene_loss_master_report.html were available.		0
+HMGCS2	SUPPORTED_LOSS	/media/disk2/Dissertation/Divya_Kirti_Project/LandWater/cetacean_gene_loss_results/HMGCS2/tables/cetacean_stem_loss_call.tsv	Explicit positive gene-level value found in cetacean_stem_loss_call.tsv: 2 value(s).		14
+HSD17B11	NO_GENE_LEVEL_LOSS_CALL_AVAILABLE		No decisive structured call and no gene_loss_master_report.html were available.		0
+IL1F10	NO_EXPLICIT_GENE_LEVEL_CALL	/media/disk2/Dissertation/Divya_Kirti_Project/LandWater/cetacean_gene_loss_results/IL1F10/gene_loss_master_report.html	No unambiguous gene-level call found; event-level evidence was not promoted to a gene-level call.		11
+IL31RA	NO_GENE_LEVEL_LOSS_CALL_AVAILABLE		No decisive structured call and no gene_loss_master_report.html were available.		0
+IQCA1P1	NO_GENE_LEVEL_LOSS_CALL_AVAILABLE		No decisive structured call and no gene_loss_master_report.html were available.		0
+IRGC	NO_GENE_LEVEL_LOSS_CALL_AVAILABLE		No decisive structured call and no gene_loss_master_report.html were available.		0
+KLK11	NO_GENE_LEVEL_LOSS_CALL_AVAILABLE		No decisive structured call and no gene_loss_master_report.html were available.		0
+KLKB1	NO_GENE_LEVEL_LOSS_CALL_AVAILABLE		No decisive structured call and no gene_loss_master_report.html were available.		0
+LYPD2	NO_EXPLICIT_GENE_LEVEL_CALL	/media/disk2/Dissertation/Divya_Kirti_Project/LandWater/cetacean_gene_loss_results/LYPD2/gene_loss_master_report.html	No unambiguous gene-level call found; event-level evidence was not promoted to a gene-level call.		11
+LYPD5	NO_GENE_LEVEL_LOSS_CALL_AVAILABLE		No decisive structured call and no gene_loss_master_report.html were available.		0
+MAP3K19	NO_GENE_LEVEL_LOSS_CALL_AVAILABLE		No decisive structured call and no gene_loss_master_report.html were available.		0
+MGST2	NO_GENE_LEVEL_LOSS_CALL_AVAILABLE		No decisive structured call and no gene_loss_master_report.html were available.		0
+MMP12	NO_GENE_LEVEL_LOSS_CALL_AVAILABLE		No decisive structured call and no gene_loss_master_report.html were available.		0
+MS4A5	NO_EXPLICIT_GENE_LEVEL_CALL	/media/disk2/Dissertation/Divya_Kirti_Project/LandWater/cetacean_gene_loss_results/MS4A5/gene_loss_master_report.html	No unambiguous gene-level call found; event-level evidence was not promoted to a gene-level call.		11
+MSS51	NO_GENE_LEVEL_LOSS_CALL_AVAILABLE		No decisive structured call and no gene_loss_master_report.html were available.		0
+NOX1	NO_GENE_LEVEL_LOSS_CALL_AVAILABLE		No decisive structured call and no gene_loss_master_report.html were available.		0
+NQO1	NO_EXPLICIT_GENE_LEVEL_CALL	/media/disk2/Dissertation/Divya_Kirti_Project/LandWater/cetacean_gene_loss_results/NQO1/gene_loss_master_report.html	No unambiguous gene-level call found; event-level evidence was not promoted to a gene-level call.		11
+NR1I2	SUPPORTED_LOSS	/media/disk2/Dissertation/Divya_Kirti_Project/LandWater/cetacean_gene_loss_results/NR1I2/tables/cetacean_stem_loss_call.tsv	Explicit positive gene-level value found in cetacean_stem_loss_call.tsv: 2 value(s).		14
+NR1I3	NO_GENE_LEVEL_LOSS_CALL_AVAILABLE		No decisive structured call and no gene_loss_master_report.html were available.		0
+PAPL	NO_GENE_LEVEL_LOSS_CALL_AVAILABLE		No decisive structured call and no gene_loss_master_report.html were available.		0
+PGLYRP1	NO_GENE_LEVEL_LOSS_CALL_AVAILABLE		No decisive structured call and no gene_loss_master_report.html were available.		0
+PGLYRP3	NO_GENE_LEVEL_LOSS_CALL_AVAILABLE		No decisive structured call and no gene_loss_master_report.html were available.		0
+PGLYRP4	NO_EXPLICIT_GENE_LEVEL_CALL	/media/disk2/Dissertation/Divya_Kirti_Project/LandWater/cetacean_gene_loss_results/PGLYRP4/gene_loss_master_report.html	No unambiguous gene-level call found; event-level evidence was not promoted to a gene-level call.		11
+PLA2G2A	NO_EXPLICIT_GENE_LEVEL_CALL	/media/disk2/Dissertation/Divya_Kirti_Project/LandWater/cetacean_gene_loss_results/PLA2G2A/gene_loss_master_report.html	No unambiguous gene-level call found; event-level evidence was not promoted to a gene-level call.		11
+POLM	NO_GENE_LEVEL_LOSS_CALL_AVAILABLE		No decisive structured call and no gene_loss_master_report.html were available.		0
+PON1	NO_GENE_LEVEL_LOSS_CALL_AVAILABLE		No decisive structured call and no gene_loss_master_report.html were available.		0
+PPP3R2	NO_EXPLICIT_GENE_LEVEL_CALL	/media/disk2/Dissertation/Divya_Kirti_Project/LandWater/cetacean_gene_loss_results/PPP3R2/gene_loss_master_report.html	No unambiguous gene-level call found; event-level evidence was not promoted to a gene-level call.		11
+PSORS1C2	NO_GENE_LEVEL_LOSS_CALL_AVAILABLE		No decisive structured call and no gene_loss_master_report.html were available.		0
+PTGR1	SUPPORTED_LOSS	/media/disk2/Dissertation/Divya_Kirti_Project/LandWater/cetacean_gene_loss_results/PTGR1/tables/cetacean_stem_loss_call.tsv	Explicit positive gene-level value found in cetacean_stem_loss_call.tsv: 2 value(s).		14
+QRFPR	SUPPORTED_LOSS	/media/disk2/Dissertation/Divya_Kirti_Project/LandWater/cetacean_gene_loss_results/QRFPR/tables/cetacean_stem_loss_call.tsv	Explicit positive gene-level value found in cetacean_stem_loss_call.tsv: 2 value(s).		14
+REG4	NO_GENE_LEVEL_LOSS_CALL_AVAILABLE		No decisive structured call and no gene_loss_master_report.html were available.		0
+SEC14L3	NO_GENE_LEVEL_LOSS_CALL_AVAILABLE		No decisive structured call and no gene_loss_master_report.html were available.		0
+SERPINB12	NO_EXPLICIT_GENE_LEVEL_CALL	/media/disk2/Dissertation/Divya_Kirti_Project/LandWater/cetacean_gene_loss_results/SERPINB12/gene_loss_master_report.html	No unambiguous gene-level call found; event-level evidence was not promoted to a gene-level call.		14
+SERPINB7	NO_EXPLICIT_GENE_LEVEL_CALL	/media/disk2/Dissertation/Divya_Kirti_Project/LandWater/cetacean_gene_loss_results/SERPINB7/gene_loss_master_report.html	No unambiguous gene-level call found; event-level evidence was not promoted to a gene-level call.		11
+SLC28A1	NO_GENE_LEVEL_LOSS_CALL_AVAILABLE		No decisive structured call and no gene_loss_master_report.html were available.		0
+SLC47A1	NO_GENE_LEVEL_LOSS_CALL_AVAILABLE		No decisive structured call and no gene_loss_master_report.html were available.		0
+SLC4A9	NO_GENE_LEVEL_LOSS_CALL_AVAILABLE		No decisive structured call and no gene_loss_master_report.html were available.		0
+SLC6A18	NO_GENE_LEVEL_LOSS_CALL_AVAILABLE		No decisive structured call and no gene_loss_master_report.html were available.		0
+SPINK7	NO_EXPLICIT_GENE_LEVEL_CALL	/media/disk2/Dissertation/Divya_Kirti_Project/LandWater/cetacean_gene_loss_results/SPINK7/gene_loss_master_report.html	No unambiguous gene-level call found; event-level evidence was not promoted to a gene-level call.		11
+SPMIP5	NO_GENE_LEVEL_LOSS_CALL_AVAILABLE		No decisive structured call and no gene_loss_master_report.html were available.		0
+TAS1R3	NO_GENE_LEVEL_LOSS_CALL_AVAILABLE		No decisive structured call and no gene_loss_master_report.html were available.		0
+TGM5	NO_GENE_LEVEL_LOSS_CALL_AVAILABLE		No decisive structured call and no gene_loss_master_report.html were available.		0
+TGM6	NO_GENE_LEVEL_LOSS_CALL_AVAILABLE		No decisive structured call and no gene_loss_master_report.html were available.		0
+THRSP	SUPPORTED_LOSS	/media/disk2/Dissertation/Divya_Kirti_Project/LandWater/cetacean_gene_loss_results/THRSP/tables/cetacean_stem_loss_call.tsv	Explicit positive gene-level value found in cetacean_stem_loss_call.tsv: 2 value(s).		14
+TMPRSS11F	NO_EXPLICIT_GENE_LEVEL_CALL	/media/disk2/Dissertation/Divya_Kirti_Project/LandWater/cetacean_gene_loss_results/TMPRSS11F/gene_loss_master_report.html	No unambiguous gene-level call found; event-level evidence was not promoted to a gene-level call.		11
+TREM1	NO_EXPLICIT_GENE_LEVEL_CALL	/media/disk2/Dissertation/Divya_Kirti_Project/LandWater/cetacean_gene_loss_results/TREM1/gene_loss_master_report.html	No unambiguous gene-level call found; event-level evidence was not promoted to a gene-level call.		11
+TRIM14	NO_GENE_LEVEL_LOSS_CALL_AVAILABLE		No decisive structured call and no gene_loss_master_report.html were available.		0
+TRIM34	NO_GENE_LEVEL_LOSS_CALL_AVAILABLE		No decisive structured call and no gene_loss_master_report.html were available.		0
+WDR49	NO_GENE_LEVEL_LOSS_CALL_AVAILABLE		No decisive structured call and no gene_loss_master_report.html were available.		0

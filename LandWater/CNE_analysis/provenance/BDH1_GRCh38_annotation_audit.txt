@@ -1,0 +1,26 @@
+BDH1 GRCh38 ANNOTATION AUDIT
+============================
+
+Source: UCSC hg38 phastConsElements100way track
+Raw input: CNE_analysis/results_BDH1_phastCons_raw.tsv
+Annotated output: CNE_analysis/BDH1_all_phastCons_annotated_GRCh38_corrected.tsv
+Gene: BDH1 (NCBI Gene ID 622)
+Assembly: GRCh38.p14
+Gene interval (1-based inclusive): chr3:197509783-197573343
+Strand: minus (-)
+Transcript model: ENST00000392379; selected 8-exon model
+BED coordinate convention: 0-based, half-open
+
+Raw intervals annotated: 669
+Unique intervals: 669
+
+Region counts:
+  downstream_of_transcript: 374
+  exonic: 90
+  intronic: 72
+  upstream_of_transcript: 133
+
+Limitations:
+- Exon overlap is based on one selected transcript model.
+- This annotation does not establish CNE function.
+- This annotation does not independently validate cetacean gene loss.

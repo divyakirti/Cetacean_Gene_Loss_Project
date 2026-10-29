@@ -1,0 +1,4 @@
+39305bc1fdd7fe8ddccedacf36a2f5f3  ncbi_dataset/data/assembly_data_report.jsonl
+689762f267eafe361b6ee4b21638eb51  ncbi_dataset/data/GCF_000001405.40/GCF_000001405.40_GRCh38.p14_genomic.fna
+b16a006dda20fe668dc971a6940e520d  ncbi_dataset/data/GCF_000001405.40/sequence_report.jsonl
+45b9df9bb0231a76cbd290702c6830eb  ncbi_dataset/data/dataset_catalog.json

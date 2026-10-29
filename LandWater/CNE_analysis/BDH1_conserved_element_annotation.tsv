@@ -1,0 +1,20 @@
+chrom	start	end	length	LOD	score	exon_overlap	overlaps_BDH1_exon	region	distance_to_BDH1_transcript	rank_score
+chr3	197635742	197636469	727	2370.0	762		False	downstream_of_transcript	79774	553974
+chr3	197634497	197634711	214	1099.0	686		False	downstream_of_transcript	78529	146804
+chr3	197619742	197619890	148	1059.0	683		False	downstream_of_transcript	63774	101084
+chr3	197622214	197622343	129	901.0	667		False	downstream_of_transcript	66246	86043
+chr3	197621746	197621847	101	754.0	649		False	downstream_of_transcript	65778	65549
+chr3	197467068	197467225	157	686.0	640		False	upstream_of_transcript	42558	100480
+chr3	197580428	197580558	130	661.0	636		False	downstream_of_transcript	24460	82680
+chr3	197634386	197634496	110	612.0	628		False	downstream_of_transcript	78418	69080
+chr3	197467254	197467404	150	594.0	625		False	upstream_of_transcript	42379	93750
+chr3	197623301	197623397	96	582.0	623		False	downstream_of_transcript	67333	59808
+chr3	197635515	197635714	199	448.0	598		False	downstream_of_transcript	79547	119002
+chr3	197623204	197623270	66	442.0	596		False	downstream_of_transcript	67236	39336
+chr3	197635010	197635083	73	312.0	562		False	downstream_of_transcript	79042	41026
+chr3	197420264	197420364	100	288.0	554		False	upstream_of_transcript	89419	55400
+chr3	197634861	197634913	52	255.0	542		False	downstream_of_transcript	78893	28184
+chr3	197580341	197580394	53	248.0	539		False	downstream_of_transcript	24373	28567
+chr3	197635154	197635231	77	204.0	520		False	downstream_of_transcript	79186	40040
+chr3	197432197	197432324	127	190.0	513		False	upstream_of_transcript	77459	65151
+chr3	197465112	197465166	54	183.0	509		False	upstream_of_transcript	44617	27486

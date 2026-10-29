@@ -1,0 +1,2 @@
+/media/disk2/Dissertation/Divya_Kirti_Project/Amphibians/PINK1_genome_cache/GCF_040894005.1/GCF_040894005.1_aEngPut4.maternal_genomic.fna.gz
+https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/040/894/005/GCF_040894005.1_aEngPut4.maternal/GCF_040894005.1_aEngPut4.maternal_genomic.fna.gz

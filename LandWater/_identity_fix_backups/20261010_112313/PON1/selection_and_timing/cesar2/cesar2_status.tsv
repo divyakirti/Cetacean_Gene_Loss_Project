@@ -1,0 +1,25 @@
+species_key	assembly_accession	status	gene_mode_status	parsed_exon_count	frameshift_exon_count	internal_stop_exon_count	clean_intact_exon_count	all_parsed_exons_intact	schema
+Sus scrofa	GCA_000003025.7	GENE_MODE_ONLY	OK	0	0	0	0	False	v3.17-cesar2-gene-aware-v1
+Monodon monoceros	GCA_005190385.4	GENE_MODE_ONLY	OK	0	0	0	0	False	v3.17-cesar2-gene-aware-v1
+Phocoena sinus	GCA_008692025.1	GENE_MODE_ONLY	OK	0	0	0	0	False	v3.17-cesar2-gene-aware-v1
+Hexaprotodon liberiensis	GCA_023065765.1	GENE_MODE_ONLY	OK	0	0	0	0	False	v3.17-cesar2-gene-aware-v1
+Mesoplodon densirostris	GCA_025265405.1	GENE_MODE_ONLY	OK	0	0	0	0	False	v3.17-cesar2-gene-aware-v1
+Neophocaena sunameri	GCA_026225855.1	GENE_MODE_ONLY	OK	0	0	0	0	False	v3.17-cesar2-gene-aware-v1
+Kogia breviceps	GCA_026419985.1	GENE_MODE_ONLY	OK	0	0	0	0	False	v3.17-cesar2-gene-aware-v1
+Eschrichtius robustus	GCA_028021215.1	GENE_MODE_ONLY	OK	0	0	0	0	False	v3.17-cesar2-gene-aware-v1
+Balaenoptera ricei	GCA_028023285.1	GENE_MODE_ONLY	OK	0	0	0	0	False	v3.17-cesar2-gene-aware-v1
+Inia geoffrensis	GCA_036417435.1	GENE_MODE_ONLY	OK	0	0	0	0	False	v3.17-cesar2-gene-aware-v1
+Camelus bactrianus	GCA_036785785.1	GENE_MODE_ONLY	OK	0	0	0	0	False	v3.17-cesar2-gene-aware-v1
+Platanista gangetica	GCA_054084255.1	GENE_MODE_ONLY	OK	0	0	0	0	False	v3.17-cesar2-gene-aware-v1
+Orcinus orca	GCA_937001465.1	GENE_MODE_ONLY	OK	0	0	0	0	False	v3.17-cesar2-gene-aware-v1
+Balaenoptera acutorostrata	GCA_949987535.1	GENE_MODE_ONLY	OK	0	0	0	0	False	v3.17-cesar2-gene-aware-v1
+Stenella coeruleoalba	GCA_951394435.1	GENE_MODE_ONLY	OK	0	0	0	0	False	v3.17-cesar2-gene-aware-v1
+Physeter macrocephalus	GCA_978012005.1	GENE_MODE_ONLY	OK	0	0	0	0	False	v3.17-cesar2-gene-aware-v1
+Pontoporia blainvillei	GCA_987193245.1	GENE_MODE_ONLY	OK	0	0	0	0	False	v3.17-cesar2-gene-aware-v1
+Lipotes vexillifer	GCF_000442215.2	GENE_MODE_ONLY	OK	0	0	0	0	False	v3.17-cesar2-gene-aware-v1
+Bos taurus	GCF_002263795.3	GENE_MODE_ONLY	OK	0	0	0	0	False	v3.17-cesar2-gene-aware-v1
+Tursiops truncatus	GCF_011762595.2	GENE_MODE_ONLY	OK	0	0	0	0	False	v3.17-cesar2-gene-aware-v1
+Ovis aries	GCF_016772045.2	GENE_MODE_ONLY	OK	0	0	0	0	False	v3.17-cesar2-gene-aware-v1
+Eubalaena glacialis	GCF_028564815.1	GENE_MODE_ONLY	OK	0	0	0	0	False	v3.17-cesar2-gene-aware-v1
+Hippopotamus amphibius	GCF_030028045.1	GENE_MODE_ONLY	OK	0	0	0	0	False	v3.17-cesar2-gene-aware-v1
+Cervus elaphus	GCF_910594005.1	GENE_MODE_ONLY	OK	0	0	0	0	False	v3.17-cesar2-gene-aware-v1

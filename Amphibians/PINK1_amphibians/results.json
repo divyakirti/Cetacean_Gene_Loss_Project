@@ -1,0 +1,13 @@
+[
+  {
+    "accession": "GCF_965119305.1",
+    "species": "unknown",
+    "taxid": null,
+    "level": "",
+    "name": "",
+    "evidence_folder": "evidence/GCF_965119305.1",
+    "tool_status": {},
+    "classification": "Unprocessed / technical failure",
+    "error": "Command '['tblastn', '-query', '/media/disk2/Dissertation/Divya_Kirti_Project/Amphibians/PINK1_amphibians/orthologs/selected_proteins.faa', '-db', '/media/disk2/Dissertation/Divya_Kirti_Project/Amphibians/PINK1_amphibians/evidence/GCF_965119305.1/blastdb', '-outfmt', '6 qseqid sseqid pident length qstart qend sstart send evalue bitscore qlen slen', '-evalue', '0.001', '-num_threads', '4', '-max_target_seqs', '30']' timed out after 3600 seconds"
+  }
+]

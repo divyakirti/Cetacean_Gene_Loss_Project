@@ -1,0 +1,5 @@
+species	comparison_count	unique_candidates	mean_p_distance_pct	median_p_distance_pct	min_p_distance_pct	max_p_distance_pct	mean_comparable_coverage_pct
+Orcinus_orca	21	21	4.47947619047619	4.059	1.887	11.29	97.36871428571428
+Eschrichtius_robustus	23	23	4.663304347826087	4.601	1.678	11.327	97.44260869565217
+Hippopotamus_amphibius	20	20	4.95425	4.263	1.576	11.156	97.0815
+Bos_taurus	10	10	5.5073	5.136	2.736	8.968	97.3419

@@ -1,0 +1,5 @@
+species	assembly_accession	assembly_label_from_filename	fasta_path
+Orcinus orca	GCF_937001465.1	mOrcOrc1.1	/media/disk2/Dissertation/Divya_Kirti_Project/genomes/fasta/ncbi_dataset/data/GCF_937001465.1/GCF_937001465.1_mOrcOrc1.1_genomic.fna
+Eschrichtius robustus	GCF_028021215.1	mEscRob2.pri	/media/disk2/Dissertation/Divya_Kirti_Project/genomes/fasta/ncbi_dataset/data/GCF_028021215.1/GCF_028021215.1_mEscRob2.pri_genomic.fna
+Hippopotamus amphibius kiboko	GCF_030028045.1	mHipAmp2.hap2	/media/disk2/Dissertation/Divya_Kirti_Project/genomes/fasta/ncbi_dataset/data/GCF_030028045.1/GCF_030028045.1_mHipAmp2.hap2_genomic.fna
+Bos taurus	GCF_002263795.3	ARS-UCD2.0	/media/disk2/Dissertation/Divya_Kirti_Project/genomes/fasta/ncbi_dataset/data/GCF_002263795.3/GCF_002263795.3_ARS-UCD2.0_genomic.fna

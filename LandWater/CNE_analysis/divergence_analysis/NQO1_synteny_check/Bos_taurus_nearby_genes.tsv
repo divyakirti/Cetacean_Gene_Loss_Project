@@ -1,0 +1,5 @@
+seqid	start	end	strand	attributes
+NC_037345.1	36660661	36780351	+	ID=gene-NFAT5;Dbxref=BGD:BT11036,GeneID:538523,VGNC:VGNC:32029;Name=NFAT5;description=nuclear factor of activated T cells 5;gbkey=Gene;gene=NFAT5;gene_biotype=protein_coding
+NC_037345.1	36784718	36798053	-	ID=gene-NQO1;Dbxref=BGD:BT25441,GeneID:519632,VGNC:VGNC:57053;Name=NQO1;description=NAD(P)H quinone dehydrogenase 1;gbkey=Gene;gene=NQO1;gene_biotype=protein_coding;gene_synonym=DIA4
+NC_037345.1	36812458	36829147	-	ID=gene-NOB1;Dbxref=BGD:BT25408,GeneID:360191,VGNC:VGNC:32144;Name=NOB1;description=NIN1 (RPN12) binding protein 1 homolog;gbkey=Gene;gene=NOB1;gene_biotype=protein_coding;gene_synonym=NOB1P
+NC_037345.1	36825956	36970786	+	ID=gene-WWP2;Dbxref=GeneID:512457,VGNC:VGNC:36979;Name=WWP2;description=WW domain containing E3 ubiquitin protein ligase 2;gbkey=Gene;gene=WWP2;gene_biotype=protein_coding

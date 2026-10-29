@@ -42,3 +42,74 @@ reference/genes/
 #Temporary script editing backups
 scripts/*.before_*
 scripts/*.no_coordinate_backup
+
+# ============================================================
+# Large generated genomic analysis data
+# ============================================================
+
+# Downloaded genome assemblies and caches
+**/assemblies/
+**/cache/
+**/genomes/
+
+# BLAST / alignment intermediate files
+*.blast
+*.blast.gz
+**/blast.tsv.gz
+*.sam
+*.bam
+*.bai
+
+# Batch logs / run logs
+**/_batch_logs/
+nohup.out
+
+# Large generated result directories
+LandWater/cetacean_gene_loss_results/
+LandWater/cetacean_gene_loss_results_v20/
+LandWater/cetacean_gene_loss_v3.19/
+
+# Large/temporary test outputs
+TOGA2_test_output/
+
+# Python cache
+__pycache__/
+**/__pycache__/
+
+# Temporary pipeline files
+*.before_*
+*.no_coordinate_backup
+
+# Validation genomic sequences
+validation/genomic_regions/
+
+# CESAR installation / generated data
+LandWater/CESAR2.0/
+
+# Large FASTA/sequence files anywhere in project
+**/*.fa
+**/*.fasta
+**/*.fna
+**/*.fa.gz
+**/*.fasta.gz
+**/*.fna.gz
+
+# Additional genomic reference data and generated databases
+**/*genome_cache/
+**/blastdb.*
+**/blastdb/
+**/assemblies/
+**/annotation_GCF_*/
+**/annotations/*/ncbi_dataset/
+*.fna
+*.fna.gz
+*.fa.gz
+*.fasta.gz
+*.gbff
+*.gff
+*.gff3
+*.mpi
+*.gz.part
+*.bam
+*.bai
+*.sam

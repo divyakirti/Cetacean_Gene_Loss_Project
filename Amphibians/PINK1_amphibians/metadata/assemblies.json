@@ -1,0 +1,332 @@
+[
+  {
+    "accession": "GCF_965119305.1",
+    "species": "unknown",
+    "taxid": null,
+    "level": "",
+    "name": "",
+    "raw": {
+      "accession": "GCF_965119305.1",
+      "annotation_info": {
+        "busco": {
+          "busco_lineage": "tetrapoda_odb10",
+          "busco_ver": "5.7.1",
+          "complete": 0.9566855,
+          "duplicated": 0.026930321,
+          "fragmented": 0.0077212807,
+          "missing": 0.03559322,
+          "single_copy": 0.92975515,
+          "total_count": "5310"
+        },
+        "method": "Gnomon",
+        "name": "GCF_965119305.1-RS_2025_08",
+        "pipeline": "NCBI EGAPx",
+        "provider": "Vertebrate Genome Laboratory",
+        "release_date": "2025-08-26",
+        "software_version": "0.4.1-alpha",
+        "stats": {
+          "gene_counts": {
+            "non_coding": 946,
+            "other": 26,
+            "protein_coding": 24180,
+            "pseudogene": 1699,
+            "total": 26851
+          }
+        },
+        "status": "Full annotation"
+      },
+      "assembly_info": {
+        "assembly_level": "Chromosome",
+        "assembly_method": "various",
+        "assembly_name": "aPelLes1.hap1.1",
+        "assembly_status": "current",
+        "assembly_type": "haploid",
+        "bioproject_accession": "PRJEB85310",
+        "bioproject_lineage": [
+          {
+            "bioprojects": [
+              {
+                "accession": "PRJEB85310",
+                "parent_accessions": [
+                  "PRJEB80341"
+                ],
+                "title": "Pelophylax lessonae (pool frog) genome assembly, aPelLes1 haplotype 1"
+              },
+              {
+                "accession": "PRJEB80341",
+                "parent_accessions": [
+                  "PRJNA489243",
+                  "PRJEB40665",
+                  "PRJEB43745",
+                  "PRJEB80366"
+                ],
+                "title": "Pelophylax lessonae (pool frog)"
+              },
+              {
+                "accession": "PRJNA489243",
+                "parent_accessions": [
+                  "PRJNA533106"
+                ],
+                "title": "Vertebrate Genomes Project"
+              },
+              {
+                "accession": "PRJEB40665",
+                "parent_accessions": [
+                  "PRJNA533106",
+                  "PRJEB43510"
+                ],
+                "title": "Darwin Tree of Life Project: Genome Data and Assemblies"
+              },
+              {
+                "accession": "PRJEB43745",
+                "title": "Sanger Institute Tree of Life Programme: Data and Assemblies"
+              },
+              {
+                "accession": "PRJEB80366",
+                "parent_accessions": [
+                  "PRJNA533106",
+                  "PRJEB125134"
+                ],
+                "title": "AEGIS (Ancient Environmental Genomics Initiative for Sustainability)"
+              },
+              {
+                "accession": "PRJNA533106",
+                "title": "Earth BioGenome Project (EBP)"
+              },
+              {
+                "accession": "PRJEB43510",
+                "parent_accessions": [
+                  "PRJNA533106"
+                ],
+                "title": "The European Reference Genome Atlas (ERGA)"
+              },
+              {
+                "accession": "PRJEB125134",
+                "title": "Ancient Environmental Genomics Initiative for Sustainability"
+              }
+            ]
+          }
+        ],
+        "biosample": {
+          "accession": "SAMEA112468029",
+          "attributes": [
+            {
+              "name": "ENA-CHECKLIST",
+              "value": "ERC000053"
+            },
+            {
+              "name": "ENA-FIRST-PUBLIC",
+              "value": "2023-02-03T15:01:09Z"
+            },
+            {
+              "name": "ENA-LAST-UPDATE",
+              "value": "2023-02-03T15:01:09Z"
+            },
+            {
+              "name": "External Id",
+              "value": "SAMEA112468029"
+            },
+            {
+              "name": "GAL",
+              "value": "Natural History Museum"
+            },
+            {
+              "name": "GAL_sample_id",
+              "value": "not provided"
+            },
+            {
+              "name": "INSDC center name",
+              "value": "EarlhamInstitute"
+            },
+            {
+              "name": "INSDC first public",
+              "value": "2023-02-03T15:01:09Z"
+            },
+            {
+              "name": "INSDC last update",
+              "value": "2023-02-03T15:01:09Z"
+            },
+            {
+              "name": "INSDC status",
+              "value": "public"
+            },
+            {
+              "name": "Submitter Id",
+              "value": "63dd21b5b2d1291627d5ea66"
+            },
+            {
+              "name": "barcoding center",
+              "value": "not collected"
+            },
+            {
+              "name": "broker name",
+              "value": "COPO"
+            },
+            {
+              "name": "collected_by",
+              "value": "MICHELLE O'BRIEN"
+            },
+            {
+              "name": "collecting institution",
+              "value": "Wildfowl & Wetlands Trust"
+            },
+            {
+              "name": "collection_date",
+              "value": "2021-12-22"
+            },
+            {
+              "name": "common name",
+              "value": "pool frog"
+            },
+            {
+              "name": "geo_loc_name",
+              "value": "United Kingdom"
+            },
+            {
+              "name": "geographic location (latitude)",
+              "value": "51.73"
+            },
+            {
+              "name": "geographic location (longitude)",
+              "value": "-2.4"
+            },
+            {
+              "name": "geographic location (region and locality)",
+              "value": "England|Gloucester|Newgounds"
+            },
+            {
+              "name": "habitat",
+              "value": "not collected"
+            },
+            {
+              "name": "identified_by",
+              "value": "MICHELLE O'BRIEN"
+            },
+            {
+              "name": "identifier_affiliation",
+              "value": "Wildfowl & Wetlands Trust"
+            },
+            {
+              "name": "life_stage",
+              "value": "adult"
+            },
+            {
+              "name": "tissue",
+              "value": "WHOLE ORGANISM"
+            },
+            {
+              "name": "project_name",
+              "value": "DTOL"
+            },
+            {
+              "name": "samp_collect_device",
+              "value": "Hand Picked"
+            },
+            {
+              "name": "sample_name",
+              "value": "63dd21b5b2d1291627d5ea66"
+            },
+            {
+              "name": "scientific_name",
+              "value": "Pelophylax lessonae"
+            },
+            {
+              "name": "sex",
+              "value": "female"
+            },
+            {
+              "name": "specimen_id",
+              "value": "NHMUK014561634"
+            },
+            {
+              "name": "tolid",
+              "value": "aPelLes1"
+            }
+          ],
+          "collected_by": "MICHELLE O'BRIEN",
+          "collection_date": "2021-12-22",
+          "description": {
+            "organism": {
+              "organism_name": "Pelophylax lessonae",
+              "tax_id": 45623
+            },
+            "title": "82ba05e8-f52d-43d4-8dfb-420137f16f12-DTOL-specimen"
+          },
+          "geo_loc_name": "United Kingdom",
+          "identified_by": "MICHELLE O'BRIEN",
+          "last_updated": "2026-08-30T16:20:40.077",
+          "models": [
+            "Generic"
+          ],
+          "owner": {
+            "name": "EBI"
+          },
+          "package": "Generic.1.0",
+          "project_name": "DTOL",
+          "publication_date": "2023-02-03T00:00:00.000",
+          "sample_ids": [
+            {
+              "db": "SRA",
+              "value": "ERS14578078"
+            }
+          ],
+          "sample_name": "63dd21b5b2d1291627d5ea66",
+          "sex": "female",
+          "status": {
+            "status": "live",
+            "when": "2023-02-07T10:01:05.710"
+          },
+          "submission_date": "2023-02-06T19:09:44.530",
+          "tissue": "WHOLE ORGANISM"
+        },
+        "blast_url": "https://blast.ncbi.nlm.nih.gov/Blast.cgi?PAGE_TYPE=BlastSearch&PROG_DEF=blastn&BLAST_SPEC=GDH_GCF_965119305.1",
+        "comments": "The assembly aPelLes1.hap1.1 is based on 35x PacBio data and Arima2 Hi-C data generated by the Darwin Tree of Life Project\n(https://www.darwintreeoflife.org/). The assembly process included the following sequence of steps: initial PacBio assembly generation with Hifiasm in Hi-C integrated assembly mode, and Hi-C based scaffolding with YaHS. The mitochondrial genome was assembled using MitoHiFi. Finally, each haplotype assembly was analysed and manually improved using TreeVal. Chromosome-scale scaffolds confirmed by the Hi-C data have been named in order of size. There is a heterozygous inversion in Chromosome 10 from\n11 Mbp to\n36 Mbp.\n\nStructural annotation is propagated from INSDC submissions or other annotation providers and processed to follow RefSeq standards. Functional annotation is provided by RefSeq, and is derived from model organism databases, orthologous species, curation, domain architecture analysis, and submitted information.",
+        "paired_assembly": {
+          "accession": "GCA_965119305.1",
+          "status": "current"
+        },
+        "refseq_category": "reference genome",
+        "release_date": "2025-02-11",
+        "sequencing_tech": "PacBio,Arima2",
+        "submitter": "WELLCOME SANGER INSTITUTE"
+      },
+      "assembly_stats": {
+        "atgc_count": "5810618658",
+        "contig_l50": 455,
+        "contig_n50": 3786355,
+        "gc_count": "2542093917",
+        "gc_percent": 43.5,
+        "genome_coverage": "35",
+        "number_of_component_sequences": 1327,
+        "number_of_contigs": 4371,
+        "number_of_organelles": 1,
+        "number_of_scaffolds": 1327,
+        "scaffold_l50": 4,
+        "scaffold_n50": 677924506,
+        "total_number_of_chromosomes": 13,
+        "total_sequence_length": "5811227458",
+        "total_ungapped_length": "5810618658"
+      },
+      "current_accession": "GCF_965119305.1",
+      "organelle_info": [
+        {
+          "description": "Mitochondrion",
+          "submitter": "WELLCOME SANGER INSTITUTE",
+          "total_seq_length": "18717"
+        }
+      ],
+      "organism": {
+        "common_name": "pool frog",
+        "organism_name": "Pelophylax lessonae",
+        "tax_id": 45623
+      },
+      "paired_accession": "GCA_965119305.1",
+      "source_database": "SOURCE_DATABASE_REFSEQ",
+      "wgs_info": {
+        "master_wgs_url": "https://www.ncbi.nlm.nih.gov/nuccore/CBCPMK000000000.1",
+        "wgs_contigs_url": "https://www.ncbi.nlm.nih.gov/Traces/wgs/CBCPMK01",
+        "wgs_project_accession": "CBCPMK01"
+      }
+    }
+  }
+]

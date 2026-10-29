@@ -1,0 +1,38 @@
+Merged input: results_35gene_batch_v6/cne_regions_merged.tsv
+Annotated input: results_35gene_batch_v6/cne_elements_annotated.tsv
+
+Merged source columns:
+gene
+chrom
+start
+end
+n_elements
+length
+max_score
+mean_score
+max_lod
+mean_lod
+relation
+strong_candidate
+
+Annotated source columns:
+gene
+chrom
+start
+end
+score_numeric
+lod_numeric
+source_length
+distance_to_gene_bp
+relation
+length
+strong_candidate
+
+Gene column: gene
+Chromosome column: chrom
+Start column: start
+End column: end
+Length column: length
+Maximum-score column: max_score
+Strong-candidate column: strong_candidate
+Relationship column: relation

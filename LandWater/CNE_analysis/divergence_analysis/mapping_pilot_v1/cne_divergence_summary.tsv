@@ -1,0 +1,16 @@
+candidate_id	gene	species	cne_length_bp	query_cne_coverage_pct	identity_pct_paired_bases	substitution_pct_paired_bases	alignment_column_identity_pct	alignment_column_divergence_pct
+CNE00050	ANKZF1	Orcinus_orca	703	100.0	96.291	3.709	94.803	5.197
+CNE00050	ANKZF1	Bos_taurus	703	100.0	95.559	4.441	93.417	6.583
+CNE00050	ANKZF1	Hippopotamus_amphibius	703	100.0	88.633	11.367	84.732	15.268
+CNE00050	ANKZF1	Eschrichtius_robustus	703	100.0	84.805	15.195	81.163	18.837
+CNE00387	F12	Eschrichtius_robustus	60	100.0	98.333	1.667	98.333	1.667
+CNE00387	F12	Orcinus_orca	60	100.0	88.333	11.667	88.333	11.667
+CNE00387	F12	Hippopotamus_amphibius	60	100.0	88.333	11.667	81.538	18.462
+CNE00763	MGST2	Hippopotamus_amphibius	348	100.0	95.677	4.323	95.129	4.871
+CNE00763	MGST2	Orcinus_orca	348	100.0	95.362	4.638	94.269	5.731
+CNE00763	MGST2	Bos_taurus	348	100.0	94.54	5.46	94.0	6.0
+CNE00763	MGST2	Eschrichtius_robustus	348	100.0	95.072	4.928	93.983	6.017
+CNE00894	PGLYRP1	Eschrichtius_robustus	380	100.0	94.974	5.026	93.49	6.51
+CNE00894	PGLYRP1	Orcinus_orca	380	100.0	94.92	5.08	93.176	6.824
+CNE00894	PGLYRP1	Hippopotamus_amphibius	380	100.0	93.931	6.069	91.753	8.247
+CNE00894	PGLYRP1	Bos_taurus	380	100.0	93.651	6.349	91.237	8.763

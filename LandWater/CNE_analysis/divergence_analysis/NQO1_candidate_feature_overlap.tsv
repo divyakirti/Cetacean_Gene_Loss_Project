@@ -1,0 +1,144 @@
+candidate	seqid	candidate_start	candidate_end	feature	feature_start	feature_end	overlap_bp	strand	gene	gene_id	feature_id	parent	product
+Homo_sapiens	NC_000016.10	69646323	69647891	gene	69565966	69704654	1569	+	NFAT5		gene-NFAT5		nuclear factor of activated T cells 5
+Homo_sapiens	NC_000016.10	69646323	69647891	transcript	69565966	69704654	1569	+	NFAT5		rna-XR_007064848.1	gene-NFAT5	nuclear factor of activated T cells 5%2C transcript variant X4
+Homo_sapiens	NC_000016.10	69646323	69647891	exon	69647028	69647586	559	+	NFAT5		exon-XR_007064848.1-4	rna-XR_007064848.1	nuclear factor of activated T cells 5%2C transcript variant X4
+Homo_sapiens	NC_000016.10	69646323	69647891	mRNA	69565966	69704654	1569	+	NFAT5		rna-NM_138714.4	gene-NFAT5	nuclear factor of activated T cells 5%2C transcript variant 1
+Homo_sapiens	NC_000016.10	69646323	69647891	exon	69646517	69646578	62	+	NFAT5		exon-NM_138714.4-4	rna-NM_138714.4	nuclear factor of activated T cells 5%2C transcript variant 1
+Homo_sapiens	NC_000016.10	69646323	69647891	exon	69647028	69647586	559	+	NFAT5		exon-NM_138714.4-5	rna-NM_138714.4	nuclear factor of activated T cells 5%2C transcript variant 1
+Homo_sapiens	NC_000016.10	69646323	69647891	CDS	69647057	69647586	530	+	NFAT5		cds-NP_619728.2	rna-NM_138714.4	nuclear factor of activated T-cells 5 isoform a
+Homo_sapiens	NC_000016.10	69646323	69647891	mRNA	69565966	69704654	1569	+	NFAT5		rna-NM_138713.4	gene-NFAT5	nuclear factor of activated T cells 5%2C transcript variant 2
+Homo_sapiens	NC_000016.10	69646323	69647891	exon	69647028	69647586	559	+	NFAT5		exon-NM_138713.4-4	rna-NM_138713.4	nuclear factor of activated T cells 5%2C transcript variant 2
+Homo_sapiens	NC_000016.10	69646323	69647891	CDS	69647028	69647586	559	+	NFAT5		cds-NP_619727.2	rna-NM_138713.4	nuclear factor of activated T-cells 5 isoform b
+Homo_sapiens	NC_000016.10	69646323	69647891	mRNA	69565966	69704654	1569	+	NFAT5		rna-NM_001113178.3	gene-NFAT5	nuclear factor of activated T cells 5%2C transcript variant 6
+Homo_sapiens	NC_000016.10	69646323	69647891	exon	69647028	69647586	559	+	NFAT5		exon-NM_001113178.3-4	rna-NM_001113178.3	nuclear factor of activated T cells 5%2C transcript variant 6
+Homo_sapiens	NC_000016.10	69646323	69647891	CDS	69647028	69647586	559	+	NFAT5		cds-NP_001106649.1	rna-NM_001113178.3	nuclear factor of activated T-cells 5 isoform d
+Homo_sapiens	NC_000016.10	69646323	69647891	mRNA	69565966	69704654	1569	+	NFAT5		rna-NM_173214.3	gene-NFAT5	nuclear factor of activated T cells 5%2C transcript variant 4
+Homo_sapiens	NC_000016.10	69646323	69647891	exon	69646517	69646578	62	+	NFAT5		exon-NM_173214.3-3	rna-NM_173214.3	nuclear factor of activated T cells 5%2C transcript variant 4
+Homo_sapiens	NC_000016.10	69646323	69647891	exon	69647028	69647586	559	+	NFAT5		exon-NM_173214.3-4	rna-NM_173214.3	nuclear factor of activated T cells 5%2C transcript variant 4
+Homo_sapiens	NC_000016.10	69646323	69647891	CDS	69647057	69647586	530	+	NFAT5		cds-NP_775321.1	rna-NM_173214.3	nuclear factor of activated T-cells 5 isoform a
+Homo_sapiens	NC_000016.10	69646323	69647891	mRNA	69565966	69704654	1569	+	NFAT5		rna-NM_006599.4	gene-NFAT5	nuclear factor of activated T cells 5%2C transcript variant 3
+Homo_sapiens	NC_000016.10	69646323	69647891	exon	69647028	69647586	559	+	NFAT5		exon-NM_006599.4-3	rna-NM_006599.4	nuclear factor of activated T cells 5%2C transcript variant 3
+Homo_sapiens	NC_000016.10	69646323	69647891	CDS	69647028	69647586	559	+	NFAT5		cds-NP_006590.1	rna-NM_006599.4	nuclear factor of activated T-cells 5 isoform c
+Homo_sapiens	NC_000016.10	69646323	69647891	mRNA	69565966	69704654	1569	+	NFAT5		rna-XM_011522817.4	gene-NFAT5	nuclear factor of activated T cells 5%2C transcript variant X1
+Homo_sapiens	NC_000016.10	69646323	69647891	exon	69647028	69647586	559	+	NFAT5		exon-XM_011522817.4-3	rna-XM_011522817.4	nuclear factor of activated T cells 5%2C transcript variant X1
+Homo_sapiens	NC_000016.10	69646323	69647891	CDS	69647028	69647586	559	+	NFAT5		cds-XP_011521119.1	rna-XM_011522817.4	nuclear factor of activated T-cells 5 isoform X1
+Homo_sapiens	NC_000016.10	69646323	69647891	mRNA	69565966	69704654	1569	+	NFAT5		rna-NM_001367709.1	gene-NFAT5	nuclear factor of activated T cells 5%2C transcript variant 7
+Homo_sapiens	NC_000016.10	69646323	69647891	exon	69647028	69647167	140	+	NFAT5		exon-NM_001367709.1-3	rna-NM_001367709.1	nuclear factor of activated T cells 5%2C transcript variant 7
+Homo_sapiens	NC_000016.10	69646323	69647891	CDS	69647028	69647167	140	+	NFAT5		cds-NP_001354638.1	rna-NM_001367709.1	nuclear factor of activated T-cells 5 isoform e
+Homo_sapiens	NC_000016.10	69646323	69647891	mRNA	69565966	69695703	1569	+	NFAT5		rna-NM_173215.3	gene-NFAT5	nuclear factor of activated T cells 5%2C transcript variant 5
+Homo_sapiens	NC_000016.10	69646323	69647891	exon	69646517	69646578	62	+	NFAT5		exon-NM_173215.3-3	rna-NM_173215.3	nuclear factor of activated T cells 5%2C transcript variant 5
+Homo_sapiens	NC_000016.10	69646323	69647891	exon	69647028	69647586	559	+	NFAT5		exon-NM_173215.3-4	rna-NM_173215.3	nuclear factor of activated T cells 5%2C transcript variant 5
+Homo_sapiens	NC_000016.10	69646323	69647891	CDS	69647057	69647586	530	+	NFAT5		cds-NP_775322.1	rna-NM_173215.3	nuclear factor of activated T-cells 5 isoform a
+Homo_sapiens	NC_000016.10	69646323	69647891	mRNA	69626426	69704654	1569	+	NFAT5		rna-XM_011522822.4	gene-NFAT5	nuclear factor of activated T cells 5%2C transcript variant X10
+Homo_sapiens	NC_000016.10	69646323	69647891	exon	69647028	69647167	140	+	NFAT5		exon-XM_011522822.4-2	rna-XM_011522822.4	nuclear factor of activated T cells 5%2C transcript variant X10
+Homo_sapiens	NC_000016.10	69646323	69647891	CDS	69647028	69647167	140	+	NFAT5		cds-XP_011521124.1	rna-XM_011522822.4	nuclear factor of activated T-cells 5 isoform X5
+Homo_sapiens	NC_000016.10	69646323	69647891	mRNA	69626436	69704654	1569	+	NFAT5		rna-XM_047433511.1	gene-NFAT5	nuclear factor of activated T cells 5%2C transcript variant X3
+Homo_sapiens	NC_000016.10	69646323	69647891	exon	69646517	69647586	1070	+	NFAT5		exon-XM_047433511.1-2	rna-XM_047433511.1	nuclear factor of activated T cells 5%2C transcript variant X3
+Homo_sapiens	NC_000016.10	69646323	69647891	CDS	69646961	69647586	626	+	NFAT5		cds-XP_047289467.1	rna-XM_047433511.1	nuclear factor of activated T-cells 5 isoform X2
+Homo_sapiens	NC_000016.10	69646323	69647891	mRNA	69626436	69704654	1569	+	NFAT5		rna-XM_011522820.4	gene-NFAT5	nuclear factor of activated T cells 5%2C transcript variant X8
+Homo_sapiens	NC_000016.10	69646323	69647891	exon	69646517	69646578	62	+	NFAT5		exon-XM_011522820.4-2	rna-XM_011522820.4	nuclear factor of activated T cells 5%2C transcript variant X8
+Homo_sapiens	NC_000016.10	69646323	69647891	exon	69647028	69647167	140	+	NFAT5		exon-XM_011522820.4-3	rna-XM_011522820.4	nuclear factor of activated T cells 5%2C transcript variant X8
+Homo_sapiens	NC_000016.10	69646323	69647891	CDS	69647028	69647167	140	+	NFAT5		cds-XP_011521122.1	rna-XM_011522820.4	nuclear factor of activated T-cells 5 isoform X5
+Homo_sapiens	NC_000016.10	69646323	69647891	mRNA	69631672	69704654	1569	+	NFAT5		rna-XM_047433510.1	gene-NFAT5	nuclear factor of activated T cells 5%2C transcript variant X2
+Homo_sapiens	NC_000016.10	69646323	69647891	exon	69646517	69647586	1070	+	NFAT5		exon-XM_047433510.1-2	rna-XM_047433510.1	nuclear factor of activated T cells 5%2C transcript variant X2
+Homo_sapiens	NC_000016.10	69646323	69647891	CDS	69646961	69647586	626	+	NFAT5		cds-XP_047289466.1	rna-XM_047433510.1	nuclear factor of activated T-cells 5 isoform X2
+Homo_sapiens	NC_000016.10	69646323	69647891	mRNA	69631672	69704654	1569	+	NFAT5		rna-XM_047433513.1	gene-NFAT5	nuclear factor of activated T cells 5%2C transcript variant X6
+Homo_sapiens	NC_000016.10	69646323	69647891	exon	69646517	69647586	1070	+	NFAT5		exon-XM_047433513.1-2	rna-XM_047433513.1	nuclear factor of activated T cells 5%2C transcript variant X6
+Homo_sapiens	NC_000016.10	69646323	69647891	CDS	69646961	69647586	626	+	NFAT5		cds-XP_047289469.1	rna-XM_047433513.1	nuclear factor of activated T-cells 5 isoform X4
+Homo_sapiens	NC_000016.10	69646323	69647891	mRNA	69631672	69704654	1569	+	NFAT5		rna-XM_047433512.1	gene-NFAT5	nuclear factor of activated T cells 5%2C transcript variant X5
+Homo_sapiens	NC_000016.10	69646323	69647891	exon	69646517	69646578	62	+	NFAT5		exon-XM_047433512.1-2	rna-XM_047433512.1	nuclear factor of activated T cells 5%2C transcript variant X5
+Homo_sapiens	NC_000016.10	69646323	69647891	exon	69647028	69647586	559	+	NFAT5		exon-XM_047433512.1-3	rna-XM_047433512.1	nuclear factor of activated T cells 5%2C transcript variant X5
+Homo_sapiens	NC_000016.10	69646323	69647891	CDS	69647057	69647586	530	+	NFAT5		cds-XP_047289468.1	rna-XM_047433512.1	nuclear factor of activated T-cells 5 isoform X3
+Homo_sapiens	NC_000016.10	69646323	69647891	mRNA	69631672	69704654	1569	+	NFAT5		rna-XM_047433514.1	gene-NFAT5	nuclear factor of activated T cells 5%2C transcript variant X7
+Homo_sapiens	NC_000016.10	69646323	69647891	exon	69646517	69646578	62	+	NFAT5		exon-XM_047433514.1-2	rna-XM_047433514.1	nuclear factor of activated T cells 5%2C transcript variant X7
+Homo_sapiens	NC_000016.10	69646323	69647891	exon	69647028	69647167	140	+	NFAT5		exon-XM_047433514.1-3	rna-XM_047433514.1	nuclear factor of activated T cells 5%2C transcript variant X7
+Homo_sapiens	NC_000016.10	69646323	69647891	CDS	69647028	69647167	140	+	NFAT5		cds-XP_047289470.1	rna-XM_047433514.1	nuclear factor of activated T-cells 5 isoform X5
+Homo_sapiens	NC_000016.10	69646323	69647891	mRNA	69631672	69704654	1569	+	NFAT5		rna-XM_047433515.1	gene-NFAT5	nuclear factor of activated T cells 5%2C transcript variant X11
+Homo_sapiens	NC_000016.10	69646323	69647891	exon	69646517	69646578	62	+	NFAT5		exon-XM_047433515.1-2	rna-XM_047433515.1	nuclear factor of activated T cells 5%2C transcript variant X11
+Homo_sapiens	NC_000016.10	69646323	69647891	exon	69647028	69647167	140	+	NFAT5		exon-XM_047433515.1-3	rna-XM_047433515.1	nuclear factor of activated T cells 5%2C transcript variant X11
+Homo_sapiens	NC_000016.10	69646323	69647891	CDS	69647028	69647167	140	+	NFAT5		cds-XP_047289471.1	rna-XM_047433515.1	nuclear factor of activated T-cells 5 isoform X6
+Homo_sapiens	NC_000016.10	69646323	69647891	mRNA	69631672	69704654	1569	+	NFAT5		rna-XM_017022872.3	gene-NFAT5	nuclear factor of activated T cells 5%2C transcript variant X9
+Homo_sapiens	NC_000016.10	69646323	69647891	exon	69646517	69646578	62	+	NFAT5		exon-XM_017022872.3-2	rna-XM_017022872.3	nuclear factor of activated T cells 5%2C transcript variant X9
+Homo_sapiens	NC_000016.10	69646323	69647891	exon	69647028	69647167	140	+	NFAT5		exon-XM_017022872.3-3	rna-XM_017022872.3	nuclear factor of activated T cells 5%2C transcript variant X9
+Homo_sapiens	NC_000016.10	69646323	69647891	CDS	69647028	69647167	140	+	NFAT5		cds-XP_016878361.1	rna-XM_017022872.3	nuclear factor of activated T-cells 5 isoform X5
+Orcinus_orca	NC_064578.1	17158402	17159621	gene	17113495	17246040	1220	-	NFAT5		gene-NFAT5		nuclear factor of activated T cells 5
+Orcinus_orca	NC_064578.1	17158402	17159621	mRNA	17113495	17246040	1220	-	NFAT5		rna-XM_033434271.2	gene-NFAT5	nuclear factor of activated T cells 5%2C transcript variant X4
+Orcinus_orca	NC_064578.1	17158402	17159621	exon	17158422	17158980	559	-	NFAT5		exon-XM_033434271.2-3	rna-XM_033434271.2	nuclear factor of activated T cells 5%2C transcript variant X4
+Orcinus_orca	NC_064578.1	17158402	17159621	CDS	17158422	17158980	559	-	NFAT5		cds-XP_033290162.2	rna-XM_033434271.2	nuclear factor of activated T-cells 5 isoform X4
+Orcinus_orca	NC_064578.1	17158402	17159621	mRNA	17113495	17246040	1220	-	NFAT5		rna-XM_012534319.3	gene-NFAT5	nuclear factor of activated T cells 5%2C transcript variant X2
+Orcinus_orca	NC_064578.1	17158402	17159621	exon	17158422	17158980	559	-	NFAT5		exon-XM_012534319.3-4	rna-XM_012534319.3	nuclear factor of activated T cells 5%2C transcript variant X2
+Orcinus_orca	NC_064578.1	17158402	17159621	CDS	17158422	17158980	559	-	NFAT5		cds-XP_012389773.2	rna-XM_012534319.3	nuclear factor of activated T-cells 5 isoform X2
+Orcinus_orca	NC_064578.1	17158402	17159621	mRNA	17113495	17246040	1220	-	NFAT5		rna-XM_033434270.2	gene-NFAT5	nuclear factor of activated T cells 5%2C transcript variant X1
+Orcinus_orca	NC_064578.1	17158402	17159621	exon	17158422	17158980	559	-	NFAT5		exon-XM_033434270.2-4	rna-XM_033434270.2	nuclear factor of activated T cells 5%2C transcript variant X1
+Orcinus_orca	NC_064578.1	17158402	17159621	CDS	17158422	17158980	559	-	NFAT5		cds-XP_033290161.2	rna-XM_033434270.2	nuclear factor of activated T-cells 5 isoform X1
+Orcinus_orca	NC_064578.1	17158402	17159621	mRNA	17113495	17246039	1220	-	NFAT5		rna-XM_004273214.3	gene-NFAT5	nuclear factor of activated T cells 5%2C transcript variant X3
+Orcinus_orca	NC_064578.1	17158402	17159621	exon	17158422	17158980	559	-	NFAT5		exon-XM_004273214.3-3	rna-XM_004273214.3	nuclear factor of activated T cells 5%2C transcript variant X3
+Orcinus_orca	NC_064578.1	17158402	17159621	CDS	17158422	17158980	559	-	NFAT5		cds-XP_004273262.2	rna-XM_004273214.3	nuclear factor of activated T-cells 5 isoform X3
+Orcinus_orca	NC_064578.1	17158402	17159621	mRNA	17113495	17246038	1220	-	NFAT5		rna-XM_049703954.1	gene-NFAT5	nuclear factor of activated T cells 5%2C transcript variant X6
+Orcinus_orca	NC_064578.1	17158402	17159621	exon	17158422	17158980	559	-	NFAT5		exon-XM_049703954.1-4	rna-XM_049703954.1	nuclear factor of activated T cells 5%2C transcript variant X6
+Orcinus_orca	NC_064578.1	17158402	17159621	CDS	17158422	17158980	559	-	NFAT5		cds-XP_049559911.1	rna-XM_049703954.1	nuclear factor of activated T-cells 5 isoform X5
+Orcinus_orca	NC_064578.1	17158402	17159621	mRNA	17113495	17192579	1220	-	NFAT5		rna-XM_033434273.2	gene-NFAT5	nuclear factor of activated T cells 5%2C transcript variant X5
+Orcinus_orca	NC_064578.1	17158402	17159621	exon	17158422	17158980	559	-	NFAT5		exon-XM_033434273.2-3	rna-XM_033434273.2	nuclear factor of activated T cells 5%2C transcript variant X5
+Orcinus_orca	NC_064578.1	17158402	17159621	CDS	17158422	17158980	559	-	NFAT5		cds-XP_033290164.2	rna-XM_033434273.2	nuclear factor of activated T-cells 5 isoform X5
+Orcinus_orca	NC_064578.1	17158402	17159621	mRNA	17113495	17173050	1220	-	NFAT5		rna-XM_049703955.1	gene-NFAT5	nuclear factor of activated T cells 5%2C transcript variant X7
+Orcinus_orca	NC_064578.1	17158402	17159621	exon	17159433	17159494	62	-	NFAT5		exon-XM_049703955.1-2	rna-XM_049703955.1	nuclear factor of activated T cells 5%2C transcript variant X7
+Orcinus_orca	NC_064578.1	17158402	17159621	exon	17158422	17158980	559	-	NFAT5		exon-XM_049703955.1-3	rna-XM_049703955.1	nuclear factor of activated T cells 5%2C transcript variant X7
+Orcinus_orca	NC_064578.1	17158402	17159621	CDS	17158422	17158951	530	-	NFAT5		cds-XP_049559912.1	rna-XM_049703955.1	nuclear factor of activated T-cells 5 isoform X6
+Eschrichtius_robustus	NC_090842.1	17849441	17850661	gene	17804811	17938858	1221	-	NFAT5		gene-NFAT5		nuclear factor of activated T cells 5
+Eschrichtius_robustus	NC_090842.1	17849441	17850661	mRNA	17804811	17938858	1221	-	NFAT5		rna-XM_068529405.1	gene-NFAT5	nuclear factor of activated T cells 5%2C transcript variant X5
+Eschrichtius_robustus	NC_090842.1	17849441	17850661	exon	17849461	17850019	559	-	NFAT5		exon-XM_068529405.1-2	rna-XM_068529405.1	nuclear factor of activated T cells 5%2C transcript variant X5
+Eschrichtius_robustus	NC_090842.1	17849441	17850661	CDS	17849461	17850019	559	-	NFAT5		cds-XP_068385506.1	rna-XM_068529405.1	nuclear factor of activated T-cells 5 isoform X5
+Eschrichtius_robustus	NC_090842.1	17849441	17850661	mRNA	17804811	17938858	1221	-	NFAT5		rna-XM_068529404.1	gene-NFAT5	nuclear factor of activated T cells 5%2C transcript variant X4
+Eschrichtius_robustus	NC_090842.1	17849441	17850661	exon	17849461	17850019	559	-	NFAT5		exon-XM_068529404.1-3	rna-XM_068529404.1	nuclear factor of activated T cells 5%2C transcript variant X4
+Eschrichtius_robustus	NC_090842.1	17849441	17850661	CDS	17849461	17850019	559	-	NFAT5		cds-XP_068385505.1	rna-XM_068529404.1	nuclear factor of activated T-cells 5 isoform X4
+Eschrichtius_robustus	NC_090842.1	17849441	17850661	mRNA	17804811	17938858	1221	-	NFAT5		rna-XM_068529403.1	gene-NFAT5	nuclear factor of activated T cells 5%2C transcript variant X3
+Eschrichtius_robustus	NC_090842.1	17849441	17850661	exon	17849461	17850019	559	-	NFAT5		exon-XM_068529403.1-3	rna-XM_068529403.1	nuclear factor of activated T cells 5%2C transcript variant X3
+Eschrichtius_robustus	NC_090842.1	17849441	17850661	CDS	17849461	17850019	559	-	NFAT5		cds-XP_068385504.1	rna-XM_068529403.1	nuclear factor of activated T-cells 5 isoform X3
+Eschrichtius_robustus	NC_090842.1	17849441	17850661	mRNA	17804811	17938858	1221	-	NFAT5		rna-XM_068529402.1	gene-NFAT5	nuclear factor of activated T cells 5%2C transcript variant X2
+Eschrichtius_robustus	NC_090842.1	17849441	17850661	exon	17849461	17850019	559	-	NFAT5		exon-XM_068529402.1-4	rna-XM_068529402.1	nuclear factor of activated T cells 5%2C transcript variant X2
+Eschrichtius_robustus	NC_090842.1	17849441	17850661	CDS	17849461	17850019	559	-	NFAT5		cds-XP_068385503.1	rna-XM_068529402.1	nuclear factor of activated T-cells 5 isoform X2
+Eschrichtius_robustus	NC_090842.1	17849441	17850661	mRNA	17804811	17938858	1221	-	NFAT5		rna-XM_068529401.1	gene-NFAT5	nuclear factor of activated T cells 5%2C transcript variant X1
+Eschrichtius_robustus	NC_090842.1	17849441	17850661	exon	17849461	17850019	559	-	NFAT5		exon-XM_068529401.1-4	rna-XM_068529401.1	nuclear factor of activated T cells 5%2C transcript variant X1
+Eschrichtius_robustus	NC_090842.1	17849441	17850661	CDS	17849461	17850019	559	-	NFAT5		cds-XP_068385502.1	rna-XM_068529401.1	nuclear factor of activated T-cells 5 isoform X1
+Eschrichtius_robustus	NC_090842.1	17849441	17850661	mRNA	17804811	17864005	1221	-	NFAT5		rna-XM_068529406.1	gene-NFAT5	nuclear factor of activated T cells 5%2C transcript variant X6
+Eschrichtius_robustus	NC_090842.1	17849441	17850661	exon	17850473	17850534	62	-	NFAT5		exon-XM_068529406.1-2	rna-XM_068529406.1	nuclear factor of activated T cells 5%2C transcript variant X6
+Eschrichtius_robustus	NC_090842.1	17849441	17850661	exon	17849461	17850019	559	-	NFAT5		exon-XM_068529406.1-3	rna-XM_068529406.1	nuclear factor of activated T cells 5%2C transcript variant X6
+Eschrichtius_robustus	NC_090842.1	17849441	17850661	CDS	17849461	17849990	530	-	NFAT5		cds-XP_068385507.1	rna-XM_068529406.1	nuclear factor of activated T-cells 5 isoform X6
+Bos_taurus_hit1	NC_037345.1	36731851	36732159	gene	36660661	36780351	309	+	NFAT5		gene-NFAT5		nuclear factor of activated T cells 5
+Bos_taurus_hit1	NC_037345.1	36731851	36732159	mRNA	36660661	36780351	309	+	NFAT5		rna-XM_002694839.7	gene-NFAT5	nuclear factor of activated T cells 5
+Bos_taurus_hit2	NC_037345.1	36732443	36733031	gene	36660661	36780351	589	+	NFAT5		gene-NFAT5		nuclear factor of activated T cells 5
+Bos_taurus_hit2	NC_037345.1	36732443	36733031	mRNA	36660661	36780351	589	+	NFAT5		rna-XM_002694839.7	gene-NFAT5	nuclear factor of activated T cells 5
+Bos_taurus_hit2	NC_037345.1	36732443	36733031	exon	36732492	36733050	540	+	NFAT5		exon-XM_002694839.7-4	rna-XM_002694839.7	nuclear factor of activated T cells 5
+Bos_taurus_hit2	NC_037345.1	36732443	36733031	CDS	36732492	36733050	540	+	NFAT5		cds-XP_002694885.2	rna-XM_002694839.7	LOW QUALITY PROTEIN: nuclear factor of activated T-cells 5
+Hippopotamus_amphibius	NC_080201.1	17164559	17165751	gene	17114998	17235805	1193	-	NFAT5		gene-NFAT5		nuclear factor of activated T cells 5
+Hippopotamus_amphibius	NC_080201.1	17164559	17165751	mRNA	17114998	17235805	1193	-	NFAT5		rna-XM_057713282.1	gene-NFAT5	nuclear factor of activated T cells 5%2C transcript variant X4
+Hippopotamus_amphibius	NC_080201.1	17164559	17165751	exon	17164551	17165109	551	-	NFAT5		exon-XM_057713282.1-3	rna-XM_057713282.1	nuclear factor of activated T cells 5%2C transcript variant X4
+Hippopotamus_amphibius	NC_080201.1	17164559	17165751	CDS	17164551	17165109	551	-	NFAT5		cds-XP_057569265.1	rna-XM_057713282.1	nuclear factor of activated T-cells 5 isoform X4
+Hippopotamus_amphibius	NC_080201.1	17164559	17165751	mRNA	17114998	17235805	1193	-	NFAT5		rna-XM_057713281.1	gene-NFAT5	nuclear factor of activated T cells 5%2C transcript variant X3
+Hippopotamus_amphibius	NC_080201.1	17164559	17165751	exon	17164551	17165109	551	-	NFAT5		exon-XM_057713281.1-3	rna-XM_057713281.1	nuclear factor of activated T cells 5%2C transcript variant X3
+Hippopotamus_amphibius	NC_080201.1	17164559	17165751	CDS	17164551	17165109	551	-	NFAT5		cds-XP_057569264.1	rna-XM_057713281.1	nuclear factor of activated T-cells 5 isoform X3
+Hippopotamus_amphibius	NC_080201.1	17164559	17165751	mRNA	17114998	17235805	1193	-	NFAT5		rna-XM_057713284.1	gene-NFAT5	nuclear factor of activated T cells 5%2C transcript variant X6
+Hippopotamus_amphibius	NC_080201.1	17164559	17165751	exon	17164551	17165109	551	-	NFAT5		exon-XM_057713284.1-4	rna-XM_057713284.1	nuclear factor of activated T cells 5%2C transcript variant X6
+Hippopotamus_amphibius	NC_080201.1	17164559	17165751	CDS	17164551	17165109	551	-	NFAT5		cds-XP_057569267.1	rna-XM_057713284.1	nuclear factor of activated T-cells 5 isoform X6
+Hippopotamus_amphibius	NC_080201.1	17164559	17165751	mRNA	17114998	17235805	1193	-	NFAT5		rna-XM_057713280.1	gene-NFAT5	nuclear factor of activated T cells 5%2C transcript variant X2
+Hippopotamus_amphibius	NC_080201.1	17164559	17165751	exon	17164551	17165109	551	-	NFAT5		exon-XM_057713280.1-4	rna-XM_057713280.1	nuclear factor of activated T cells 5%2C transcript variant X2
+Hippopotamus_amphibius	NC_080201.1	17164559	17165751	CDS	17164551	17165109	551	-	NFAT5		cds-XP_057569263.1	rna-XM_057713280.1	nuclear factor of activated T-cells 5 isoform X2
+Hippopotamus_amphibius	NC_080201.1	17164559	17165751	mRNA	17114998	17235805	1193	-	NFAT5		rna-XM_057713283.1	gene-NFAT5	nuclear factor of activated T cells 5%2C transcript variant X5
+Hippopotamus_amphibius	NC_080201.1	17164559	17165751	exon	17164551	17165109	551	-	NFAT5		exon-XM_057713283.1-4	rna-XM_057713283.1	nuclear factor of activated T cells 5%2C transcript variant X5
+Hippopotamus_amphibius	NC_080201.1	17164559	17165751	CDS	17164551	17165109	551	-	NFAT5		cds-XP_057569266.1	rna-XM_057713283.1	nuclear factor of activated T-cells 5 isoform X5
+Hippopotamus_amphibius	NC_080201.1	17164559	17165751	mRNA	17114998	17235805	1193	-	NFAT5		rna-XM_057713279.1	gene-NFAT5	nuclear factor of activated T cells 5%2C transcript variant X1
+Hippopotamus_amphibius	NC_080201.1	17164559	17165751	exon	17164551	17165109	551	-	NFAT5		exon-XM_057713279.1-4	rna-XM_057713279.1	nuclear factor of activated T cells 5%2C transcript variant X1
+Hippopotamus_amphibius	NC_080201.1	17164559	17165751	CDS	17164551	17165109	551	-	NFAT5		cds-XP_057569262.1	rna-XM_057713279.1	nuclear factor of activated T-cells 5 isoform X1
+Hippopotamus_amphibius	NC_080201.1	17164559	17165751	mRNA	17114998	17178702	1193	-	NFAT5		rna-XM_057713285.1	gene-NFAT5	nuclear factor of activated T cells 5%2C transcript variant X7
+Hippopotamus_amphibius	NC_080201.1	17164559	17165751	exon	17165563	17165624	62	-	NFAT5		exon-XM_057713285.1-2	rna-XM_057713285.1	nuclear factor of activated T cells 5%2C transcript variant X7
+Hippopotamus_amphibius	NC_080201.1	17164559	17165751	exon	17164551	17165109	551	-	NFAT5		exon-XM_057713285.1-3	rna-XM_057713285.1	nuclear factor of activated T cells 5%2C transcript variant X7
+Hippopotamus_amphibius	NC_080201.1	17164559	17165751	CDS	17164551	17165080	522	-	NFAT5		cds-XP_057569268.1	rna-XM_057713285.1	nuclear factor of activated T-cells 5 isoform X7
+Hippopotamus_amphibius	NC_080201.1	17164559	17165751	mRNA	17114998	17176324	1193	-	NFAT5		rna-XM_057713286.1	gene-NFAT5	nuclear factor of activated T cells 5%2C transcript variant X8
+Hippopotamus_amphibius	NC_080201.1	17164559	17165751	exon	17165563	17165624	62	-	NFAT5		exon-XM_057713286.1-2	rna-XM_057713286.1	nuclear factor of activated T cells 5%2C transcript variant X8
+Hippopotamus_amphibius	NC_080201.1	17164559	17165751	exon	17164551	17165109	551	-	NFAT5		exon-XM_057713286.1-3	rna-XM_057713286.1	nuclear factor of activated T cells 5%2C transcript variant X8
+Hippopotamus_amphibius	NC_080201.1	17164559	17165751	CDS	17164551	17165080	522	-	NFAT5		cds-XP_057569269.1	rna-XM_057713286.1	nuclear factor of activated T-cells 5 isoform X7
+Hippopotamus_amphibius	NC_080201.1	17164559	17165751	mRNA	17114998	17164870	312	-	NFAT5		rna-XM_057713287.1	gene-NFAT5	nuclear factor of activated T cells 5%2C transcript variant X9
+Hippopotamus_amphibius	NC_080201.1	17164559	17165751	exon	17164721	17164870	150	-	NFAT5		exon-XM_057713287.1-1	rna-XM_057713287.1	nuclear factor of activated T cells 5%2C transcript variant X9
+Hippopotamus_amphibius	NC_080201.1	17164559	17165751	exon	17164551	17164622	64	-	NFAT5		exon-XM_057713287.1-2	rna-XM_057713287.1	nuclear factor of activated T cells 5%2C transcript variant X9
+Hippopotamus_amphibius	NC_080201.1	17164559	17165751	CDS	17164721	17164734	14	-	NFAT5		cds-XP_057569270.1	rna-XM_057713287.1	nuclear factor of activated T-cells 5 isoform X8
+Hippopotamus_amphibius	NC_080201.1	17164559	17165751	CDS	17164551	17164622	64	-	NFAT5		cds-XP_057569270.1	rna-XM_057713287.1	nuclear factor of activated T-cells 5 isoform X8

@@ -1,0 +1,43 @@
+{
+  "pipeline_version": "2.0.0",
+  "gene": "GPRC6A",
+  "target_taxon": "Ruminantia",
+  "target_taxid": 9845,
+  "primary_reference": {
+    "gene_id": 100152099,
+    "symbol": "GPRC6A",
+    "tax_id": 9823,
+    "taxname": "Sus scrofa",
+    "gene_type": "PROTEIN_CODING",
+    "transcript_accession": "XM_021089187.2",
+    "transcript_name": "transcript variant X1",
+    "transcript_type": "PROTEIN_CODING_MODEL",
+    "select_category": "",
+    "score": 77.0,
+    "accepted": true,
+    "reject_reasons": "",
+    "qc_notes": "",
+    "query_species": "Sus scrofa",
+    "taxonomic_distance": 5,
+    "inside_target_taxon": false,
+    "cds_length_ratio_to_median": 1.0,
+    "primary_reference": true,
+    "reference_directory": "/media/disk2/Divya_Kirti_Project/GPRC6A_test/GPRC6A_Ruminantia/references/R01_Sus_scrofa",
+    "coding_exon_count": 6,
+    "cds_length": 2787,
+    "genomic_accession": "NC_139383.1",
+    "orientation": "plus"
+  },
+  "reference_count": 3,
+  "assembly_targets": 672,
+  "analysis_json_files": 672,
+  "status_counts": {
+    "ok": 671,
+    "no_primary_reference_hit": 1
+  },
+  "species_keys": 112,
+  "species_event_calls": 3331,
+  "phylogenetic_event_groups": 651,
+  "repeat_insertions": 892,
+  "disk_policy": "download package ZIP deleted after extraction; successful genome FASTA deleted unless --keep-genomes"
+}

@@ -1,0 +1,49 @@
+cne_id	species	status	cne_length_bp	identity_pct	divergence_pct	cne_coverage_pct	qc_flag	paf_file	paf_line	cs_consistency	cne_overlaps_intron_skip	cs_error
+CNE00001	Orcinus orca	NO_PAF_HIT	87				NO_PAF_HIT					
+CNE00001	Eschrichtius robustus	NO_PAF_HIT	87				NO_PAF_HIT					
+CNE00001	Hippopotamus amphibius kiboko	NO_PAF_HIT	87				NO_PAF_HIT					
+CNE00001	Bos taurus	NO_PAF_HIT	87				NO_PAF_HIT					
+CNE00050	Orcinus orca	ALIGNMENT_FOUND		94.8034	5.1966	100.0	PASS	Orcinus_orca.paf	1	PASS	NO	
+CNE00050	Eschrichtius robustus	ALIGNMENT_FOUND		95.0774	4.9226	100.0	PASS	Eschrichtius_robustus.paf	1	PASS	NO	
+CNE00050	Hippopotamus amphibius kiboko	ALIGNMENT_FOUND		94.5225	5.4775	100.0	PASS	Hippopotamus_amphibius.paf	1	PASS	NO	
+CNE00050	Bos taurus	ALIGNMENT_FOUND		93.4174	6.5826	100.0	PASS	Bos_taurus.paf	1	PASS	NO	
+CNE00192	Orcinus orca	NO_PAF_HIT	217				NO_PAF_HIT					
+CNE00192	Eschrichtius robustus	NO_PAF_HIT	217				NO_PAF_HIT					
+CNE00192	Hippopotamus amphibius kiboko	NO_PAF_HIT	217				NO_PAF_HIT					
+CNE00192	Bos taurus	NO_PAF_HIT	217				NO_PAF_HIT					
+CNE00327	Orcinus orca	NO_PAF_HIT	241				NO_PAF_HIT					
+CNE00327	Eschrichtius robustus	NO_PAF_HIT	241				NO_PAF_HIT					
+CNE00327	Hippopotamus amphibius kiboko	NO_PAF_HIT	241				NO_PAF_HIT					
+CNE00327	Bos taurus	NO_PAF_HIT	241				NO_PAF_HIT					
+CNE00387	Orcinus orca	ALIGNMENT_FOUND		100.0	0.0	100.0	PASS	Orcinus_orca.paf	2	PASS	NO	
+CNE00387	Eschrichtius robustus	ALIGNMENT_FOUND		98.3333	1.6667	100.0	PASS	Eschrichtius_robustus.paf	2	PASS	NO	
+CNE00387	Hippopotamus amphibius kiboko	ALIGNMENT_FOUND		100.0	0.0	100.0	PASS	Hippopotamus_amphibius.paf	2	PASS	NO	
+CNE00387	Bos taurus	NO_PAF_HIT	60				NO_PAF_HIT					
+CNE00488	Orcinus orca	NO_PAF_HIT	113				NO_PAF_HIT					
+CNE00488	Eschrichtius robustus	NO_PAF_HIT	113				NO_PAF_HIT					
+CNE00488	Hippopotamus amphibius kiboko	NO_PAF_HIT	113				NO_PAF_HIT					
+CNE00488	Bos taurus	NO_PAF_HIT	113				NO_PAF_HIT					
+CNE00578	Orcinus orca	NO_PAF_HIT	132				NO_PAF_HIT					
+CNE00578	Eschrichtius robustus	NO_PAF_HIT	132				NO_PAF_HIT					
+CNE00578	Hippopotamus amphibius kiboko	NO_PAF_HIT	132				NO_PAF_HIT					
+CNE00578	Bos taurus	NO_PAF_HIT	132				NO_PAF_HIT					
+CNE00607	Orcinus orca	NO_PAF_HIT	195				NO_PAF_HIT					
+CNE00607	Eschrichtius robustus	NO_PAF_HIT	195				NO_PAF_HIT					
+CNE00607	Hippopotamus amphibius kiboko	NO_PAF_HIT	195				NO_PAF_HIT					
+CNE00607	Bos taurus	NO_PAF_HIT	195				NO_PAF_HIT					
+CNE00763	Orcinus orca	ALIGNMENT_FOUND		94.2693	5.7307	100.0	PASS	Orcinus_orca.paf	3	PASS	NO	
+CNE00763	Eschrichtius robustus	ALIGNMENT_FOUND		93.9828	6.0172	100.0	PASS	Eschrichtius_robustus.paf	3	PASS	NO	
+CNE00763	Hippopotamus amphibius kiboko	ALIGNMENT_FOUND		95.1289	4.8711	100.0	PASS	Hippopotamus_amphibius.paf	3	PASS	NO	
+CNE00763	Bos taurus	ALIGNMENT_FOUND		94.0	6.0	100.0	PASS	Bos_taurus.paf	2	PASS	NO	
+CNE00818	Orcinus orca	NO_PAF_HIT	171				NO_PAF_HIT					
+CNE00818	Eschrichtius robustus	NO_PAF_HIT	171				NO_PAF_HIT					
+CNE00818	Hippopotamus amphibius kiboko	NO_PAF_HIT	171				NO_PAF_HIT					
+CNE00818	Bos taurus	NO_PAF_HIT	171				NO_PAF_HIT					
+CNE00894	Orcinus orca	ALIGNMENT_FOUND		93.1759	6.8241	100.0	PASS	Orcinus_orca.paf	4	PASS	NO	
+CNE00894	Eschrichtius robustus	ALIGNMENT_FOUND		93.4896	6.5104	100.0	PASS	Eschrichtius_robustus.paf	4	PASS	NO	
+CNE00894	Hippopotamus amphibius kiboko	ALIGNMENT_FOUND		91.7526	8.2474	100.0	PASS	Hippopotamus_amphibius.paf	4	PASS	NO	
+CNE00894	Bos taurus	ALIGNMENT_FOUND		91.2371	8.7629	100.0	PASS	Bos_taurus.paf	3	PASS	NO	
+CNE01082	Orcinus orca	NO_PAF_HIT	143				NO_PAF_HIT					
+CNE01082	Eschrichtius robustus	NO_PAF_HIT	143				NO_PAF_HIT					
+CNE01082	Hippopotamus amphibius kiboko	NO_PAF_HIT	143				NO_PAF_HIT					
+CNE01082	Bos taurus	NO_PAF_HIT	143				NO_PAF_HIT					

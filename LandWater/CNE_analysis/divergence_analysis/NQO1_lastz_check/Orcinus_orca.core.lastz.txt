@@ -1,0 +1,2 @@
+#name1	start1	end1	name2	start2	end2	identity	idPct	coverage	covPct
+NC_064578.1	4717	6285	NC_000016.10	8	1569	1477/1556	94.9%	1562/1569	99.6%

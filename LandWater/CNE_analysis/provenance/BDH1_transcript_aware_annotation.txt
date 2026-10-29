@@ -1,0 +1,25 @@
+BDH1 transcript-aware CNE annotation
+====================================
+Assembly: hg38
+Source: UCSC Genome Browser API, ncbiRefSeq track
+UCSC dataTime: 2025-08-13T08:30:38
+Input: CNE_analysis/results_BDH1_phastCons_raw.tsv
+Output: CNE_analysis/BDH1_phastCons_transcript_aware_annotation.tsv
+Input intervals annotated: 669
+BDH1 transcript records retrieved: 10
+Primary annotation transcript: NM_004051.5
+Primary transcript coordinates are UCSC BED 0-based, half-open.
+Upstream/downstream classifications account for the minus strand.
+Exon overlap is interval overlap; conservation alone does not establish regulatory function or a causal link to gene loss.
+
+Retrieved transcripts:
+NM_004051.5	txStart=197509782	txEnd=197555968	exons=7
+NM_203314.3	txStart=197509782	txEnd=197555968	exons=8
+NM_203315.3	txStart=197509782	txEnd=197573343	exons=7
+XM_005269352.4	txStart=197509782	txEnd=197573235	exons=7
+XM_011513067.4	txStart=197509782	txEnd=197538297	exons=6
+XM_017007015.2	txStart=197509782	txEnd=197529446	exons=4
+XM_047448679.1	txStart=197509782	txEnd=197573343	exons=8
+XM_047448680.1	txStart=197509782	txEnd=197573343	exons=13
+XM_047448681.1	txStart=197509782	txEnd=197546450	exons=7
+XM_047448682.1	txStart=197509782	txEnd=197555968	exons=6

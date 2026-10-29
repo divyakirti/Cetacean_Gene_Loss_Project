@@ -1,0 +1,14 @@
+check	observed	expected	result	notes
+Human candidate rows	1190	1190	PASS	
+Orthology review rows	4760	4760	PASS	Expected 1,190 candidates x 4 species if all are represented.
+Unique candidate IDs in coordinate table	1190	1190	PASS	
+Duplicate candidate-species orthology keys	0	0	PASS	
+Duplicate candidate-species divergence keys	0	0	PASS	
+Missing p-distance values	0	0	PASS	
+P-distance outside 0-100 percent	0	0	PASS	
+Comparable coverage outside 0-100 percent	0	0	PASS	
+Human calculated vs declared length mismatches	1190	0	REVIEW	
+Human coordinate validation statuses	{'PASS': 1190}	All statuses reviewed	PASS	Status labels are reported exactly as present in the input table.
+Divergence interpretation statuses	{'PASS': 74}	All statuses reviewed	PASS	PASS is the pipeline's QC label, not evidence of biological function.
+MAFFT alignment file count	28	28	PASS	Counts files, not alignment sequence quality.
+Extracted FASTA file count	28	28	PASS	

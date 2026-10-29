@@ -1,0 +1,2 @@
+/media/disk2/Dissertation/Divya_Kirti_Project/Amphibians/PINK1_genome_cache/GCA_900303285.2/GCA_900303285.2_aRhiMar1.3_genomic.fna.gz
+https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/900/303/285/GCA_900303285.2_aRhiMar1.3/GCA_900303285.2_aRhiMar1.3_genomic.fna.gz

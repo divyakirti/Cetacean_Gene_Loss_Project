@@ -1,0 +1,1120 @@
+alignment_column_1based	reference_position	reference_base	ancestral_aligned_state	informative_anchor_count	consensus_agreement	anchor_gap_fraction	anchor_bases
+1		-	N	4	0.5	0.5	Bos taurus:-;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:-
+2		-	N	4	0.5	0.5	Bos taurus:-;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:-
+3		-	N	4	0.5	0.5	Bos taurus:-;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:-
+4		-	N	4	0.5	0.5	Bos taurus:-;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:-
+5		-	N	4	0.5	0.5	Bos taurus:-;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:-
+6		-	N	4	0.5	0.5	Bos taurus:-;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:-
+7		-	N	4	0.5	0.5	Bos taurus:-;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:-
+8		-	N	4	0.5	0.5	Bos taurus:-;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:-
+9		-	N	4	0.5	0.5	Bos taurus:-;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:-
+10		-	N	4	0.5	0.5	Bos taurus:-;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:-
+11		-	N	4	0.5	0.5	Bos taurus:-;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:-
+12		-	N	4	0.5	0.5	Bos taurus:-;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:-
+13		-	N	4	0.5	0.5	Bos taurus:-;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:-
+14		-	N	4	0.5	0.5	Bos taurus:-;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:-
+15		-	N	4	0.5	0.5	Bos taurus:-;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:-
+16		-	N	4	0.5	0.5	Bos taurus:-;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:-
+17		-	N	4	0.5	0.5	Bos taurus:-;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:-
+18		-	N	4	0.5	0.5	Bos taurus:-;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:-
+19		-	N	4	0.5	0.5	Bos taurus:-;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:-
+20		-	N	4	0.5	0.5	Bos taurus:-;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:-
+21		-	N	4	0.5	0.5	Bos taurus:-;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:-
+22		-	N	4	0.5	0.5	Bos taurus:-;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:-
+23		-	N	4	0.5	0.5	Bos taurus:-;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:-
+24		-	N	4	0.5	0.5	Bos taurus:-;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:-
+25		-	N	4	0.5	0.5	Bos taurus:-;Camelus bactrianus:A;Cervus elaphus:C;Sus scrofa:-
+26		-	N	4	0.5	0.5	Bos taurus:-;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:-
+27		-	N	4	0.5	0.5	Bos taurus:-;Camelus bactrianus:T;Cervus elaphus:C;Sus scrofa:-
+28		-	N	4	0.5	0.5	Bos taurus:-;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:-
+29		-	N	4	0.5	0.5	Bos taurus:-;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:-
+30		-	N	4	0.5	0.5	Bos taurus:-;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:-
+31		-	N	4	0.5	0.5	Bos taurus:-;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:-
+32		-	N	4	0.5	0.5	Bos taurus:-;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:-
+33		-	N	4	0.5	0.5	Bos taurus:-;Camelus bactrianus:A;Cervus elaphus:G;Sus scrofa:-
+34		-	N	4	0.5	0.5	Bos taurus:-;Camelus bactrianus:G;Cervus elaphus:C;Sus scrofa:-
+35		-	N	4	0.5	0.5	Bos taurus:-;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:-
+36		-	N	4	0.5	0.5	Bos taurus:-;Camelus bactrianus:G;Cervus elaphus:A;Sus scrofa:-
+37		-	N	4	0.5	0.5	Bos taurus:-;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:-
+38		-	N	4	0.5	0.5	Bos taurus:-;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:-
+39		-	N	4	0.5	0.5	Bos taurus:-;Camelus bactrianus:A;Cervus elaphus:G;Sus scrofa:-
+40		-	N	4	0.5	0.5	Bos taurus:-;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:-
+41		-	N	4	0.5	0.5	Bos taurus:-;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:-
+42		-	N	4	0.5	0.5	Bos taurus:-;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:-
+43		-	N	4	0.5	0.5	Bos taurus:-;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:-
+44		-	N	4	0.5	0.5	Bos taurus:-;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:-
+45		-	N	4	0.5	0.5	Bos taurus:-;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:-
+46		-	N	4	0.5	0.5	Bos taurus:-;Camelus bactrianus:C;Cervus elaphus:T;Sus scrofa:-
+47		-	N	4	0.5	0.5	Bos taurus:-;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:-
+48		-	N	4	0.5	0.5	Bos taurus:-;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:-
+49		-	N	4	0.5	0.5	Bos taurus:-;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:-
+50		-	N	4	0.5	0.5	Bos taurus:-;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:-
+51		-	N	4	0.5	0.5	Bos taurus:-;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:-
+52		-	N	4	0.5	0.5	Bos taurus:-;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:-
+53		-	N	4	0.5	0.5	Bos taurus:-;Camelus bactrianus:G;Cervus elaphus:A;Sus scrofa:-
+54		-	N	4	0.5	0.5	Bos taurus:-;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:-
+55		-	N	4	0.5	0.5	Bos taurus:-;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:-
+56		-	N	4	0.5	0.5	Bos taurus:-;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:-
+57		-	N	4	0.5	0.5	Bos taurus:-;Camelus bactrianus:C;Cervus elaphus:T;Sus scrofa:-
+58		-	N	4	0.5	0.5	Bos taurus:-;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:-
+59		-	N	4	0.5	0.5	Bos taurus:-;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:-
+60		-	N	4	0.5	0.5	Bos taurus:-;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:-
+61		-	N	4	0.5	0.5	Bos taurus:-;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:-
+62		-	N	4	0.5	0.5	Bos taurus:-;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:-
+63		-	N	4	0.5	0.5	Bos taurus:-;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:-
+64		-	N	4	0.5	0.5	Bos taurus:-;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:-
+65		-	N	4	0.5	0.5	Bos taurus:-;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:-
+66		-	N	4	0.5	0.5	Bos taurus:-;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:-
+67		-	N	4	0.5	0.5	Bos taurus:-;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:-
+68		-	N	4	0.5	0.5	Bos taurus:-;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:-
+69		-	N	4	0.5	0.5	Bos taurus:-;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:-
+70		-	N	4	0.5	0.5	Bos taurus:-;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:-
+71		-	N	4	0.5	0.5	Bos taurus:-;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:-
+72		-	N	4	0.5	0.5	Bos taurus:-;Camelus bactrianus:C;Cervus elaphus:T;Sus scrofa:-
+73		-	N	4	0.5	0.5	Bos taurus:-;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:-
+74		-	N	4	0.5	0.5	Bos taurus:-;Camelus bactrianus:A;Cervus elaphus:T;Sus scrofa:-
+75		-	N	4	0.5	0.5	Bos taurus:-;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:-
+76		-	N	4	0.5	0.5	Bos taurus:-;Camelus bactrianus:A;Cervus elaphus:G;Sus scrofa:-
+77		-	N	4	0.5	0.5	Bos taurus:-;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:-
+78		-	N	4	0.5	0.5	Bos taurus:-;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:-
+79		-	N	4	0.5	0.5	Bos taurus:-;Camelus bactrianus:C;Cervus elaphus:A;Sus scrofa:-
+80		-	N	4	0.5	0.5	Bos taurus:-;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:-
+81		-	N	4	0.5	0.5	Bos taurus:-;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:-
+82	1	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+83	2	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+84	3	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+85	4	A	A	4	0.75	0.0	Bos taurus:A;Camelus bactrianus:G;Cervus elaphus:A;Sus scrofa:A
+86	5	A	A	4	0.75	0.0	Bos taurus:A;Camelus bactrianus:C;Cervus elaphus:A;Sus scrofa:A
+87	6	T	N	4	0.5	0.0	Bos taurus:C;Camelus bactrianus:T;Cervus elaphus:C;Sus scrofa:T
+88	7	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+89	8	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+90	9	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+91	10	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+92	11	T	N	4	0.5	0.0	Bos taurus:C;Camelus bactrianus:T;Cervus elaphus:C;Sus scrofa:T
+93	12	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+94	13	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+95	14	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+96	15	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+97	16	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+98	17	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+99	18	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+100	19	A	N	4	0.5	0.0	Bos taurus:G;Camelus bactrianus:A;Cervus elaphus:G;Sus scrofa:A
+101	20	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+102	21	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+103	22	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+104	23	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+105	24	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+106	25	C	N	4	0.5	0.0	Bos taurus:T;Camelus bactrianus:C;Cervus elaphus:T;Sus scrofa:C
+107	26	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+108	27	A	N	4	0.5	0.0	Bos taurus:G;Camelus bactrianus:A;Cervus elaphus:G;Sus scrofa:A
+109	28	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+110	29	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+111	30	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+112	31	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+113	32	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+114	33	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+115	34	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+116	35	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+117	36	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+118	37	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+119	38	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+120	39	T	T	4	0.75	0.0	Bos taurus:T;Camelus bactrianus:C;Cervus elaphus:T;Sus scrofa:T
+121	40	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+122	41	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+123	42	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+124	43	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+125	44	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+126	45	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+127	46	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+128	47	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+129	48	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+130	49	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+131	50	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+132	51	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+133	52	G	N	4	0.5	0.0	Bos taurus:A;Camelus bactrianus:G;Cervus elaphus:A;Sus scrofa:G
+134	53	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+135	54	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+136	55	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+137	56	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+138	57	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+139	58	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+140	59	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+141	60	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+142	61	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+143	62	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+144	63	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+145	64	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+146	65	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+147	66	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+148	67	T	N	4	0.5	0.0	Bos taurus:A;Camelus bactrianus:G;Cervus elaphus:A;Sus scrofa:T
+149	68	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+150	69	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+151	70	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+152	71	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+153	72	C	C	4	0.75	0.0	Bos taurus:T;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+154	73	T	N	4	0.5	0.0	Bos taurus:G;Camelus bactrianus:T;Cervus elaphus:G;Sus scrofa:T
+155	74	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+156	75	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+157	76	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+158	77	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+159	78	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+160	79	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+161	80	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+162	81	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+163	82	T	T	4	0.75	0.0	Bos taurus:C;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+164	83	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+165	84	A	G	4	0.75	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:A
+166	85	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+167	86	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+168	87	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+169	88	G	A	4	0.75	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:G
+170	89	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+171	90	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+172	91	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+173	92	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+174	93	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+175	94	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+176	95	A	N	4	0.5	0.0	Bos taurus:C;Camelus bactrianus:G;Cervus elaphus:A;Sus scrofa:A
+177	96	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+178	97	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+179	98	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+180	99	T	T	4	0.75	0.0	Bos taurus:T;Camelus bactrianus:C;Cervus elaphus:T;Sus scrofa:T
+181	100	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+182	101	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+183	102	A	A	4	0.75	0.0	Bos taurus:A;Camelus bactrianus:T;Cervus elaphus:A;Sus scrofa:A
+184	103	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+185	104	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+186	105	G	N	4	0.5	0.0	Bos taurus:C;Camelus bactrianus:G;Cervus elaphus:T;Sus scrofa:G
+187	106	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+188	107	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+189	108	T	T	4	0.75	0.0	Bos taurus:T;Camelus bactrianus:C;Cervus elaphus:T;Sus scrofa:T
+190	109	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+191	110	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+192	111	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+193	112	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+194	113	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+195	114	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+196	115	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+197	116	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+198	117	C	C	3	1.0	0.0	Bos taurus:N;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+199	118	A	N	3	0.3333333333333333	0.0	Bos taurus:N;Camelus bactrianus:T;Cervus elaphus:G;Sus scrofa:A
+200	119	C	C	3	1.0	0.0	Bos taurus:N;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+201	120	T	N	3	0.3333333333333333	0.0	Bos taurus:N;Camelus bactrianus:A;Cervus elaphus:C;Sus scrofa:T
+202	121	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+203	122	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+204	123	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+205	124	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+206	125	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+207	126	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+208	127	A	N	4	0.5	0.0	Bos taurus:C;Camelus bactrianus:A;Cervus elaphus:C;Sus scrofa:A
+209	128	A	N	4	0.5	0.0	Bos taurus:G;Camelus bactrianus:A;Cervus elaphus:G;Sus scrofa:A
+210	129	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+211	130	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+212	131	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+213	132	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+214	133	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+215	134	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+216	135	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+217	136	G	G	4	0.75	0.0	Bos taurus:G;Camelus bactrianus:C;Cervus elaphus:G;Sus scrofa:G
+218	137	G	G	4	0.75	0.0	Bos taurus:G;Camelus bactrianus:A;Cervus elaphus:G;Sus scrofa:G
+219	138	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+220	139	A	A	4	0.75	0.0	Bos taurus:G;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+221	140	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+222	141	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+223		-	-	4	1.0	1.0	Bos taurus:-;Camelus bactrianus:-;Cervus elaphus:-;Sus scrofa:-
+224		-	-	4	1.0	1.0	Bos taurus:-;Camelus bactrianus:-;Cervus elaphus:-;Sus scrofa:-
+225		-	-	4	1.0	1.0	Bos taurus:-;Camelus bactrianus:-;Cervus elaphus:-;Sus scrofa:-
+226	142	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+227	143	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+228	144	G	N	4	0.5	0.0	Bos taurus:A;Camelus bactrianus:G;Cervus elaphus:A;Sus scrofa:G
+229	145	G	A	4	0.75	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:G
+230	146	T	G	4	0.75	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:T
+231	147	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+232	148	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+233	149	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+234	150	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+235	151	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+236	152	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+237	153	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+238	154	C	C	4	0.75	0.0	Bos taurus:C;Camelus bactrianus:T;Cervus elaphus:C;Sus scrofa:C
+239	155	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+240	156	C	N	4	0.5	0.0	Bos taurus:T;Camelus bactrianus:C;Cervus elaphus:T;Sus scrofa:C
+241	157	G	G	4	0.75	0.0	Bos taurus:G;Camelus bactrianus:A;Cervus elaphus:G;Sus scrofa:G
+242	158	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+243	159	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+244	160	A	A	4	0.75	0.0	Bos taurus:A;Camelus bactrianus:G;Cervus elaphus:A;Sus scrofa:A
+245	161	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+246	162	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+247	163	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+248	164	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+249	165	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+250	166	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+251	167	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+252	168	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+253	169	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+254	170	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+255	171	A	A	4	0.75	0.0	Bos taurus:A;Camelus bactrianus:G;Cervus elaphus:A;Sus scrofa:A
+256	172	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+257	173	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+258	174	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+259	175	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+260	176	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+261	177	T	T	4	0.75	0.0	Bos taurus:G;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+262	178	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+263	179	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+264	180	G	G	4	0.75	0.0	Bos taurus:T;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+265		-	-	4	1.0	1.0	Bos taurus:-;Camelus bactrianus:-;Cervus elaphus:-;Sus scrofa:-
+266		-	-	4	1.0	1.0	Bos taurus:-;Camelus bactrianus:-;Cervus elaphus:-;Sus scrofa:-
+267		-	-	4	1.0	1.0	Bos taurus:-;Camelus bactrianus:-;Cervus elaphus:-;Sus scrofa:-
+268		-	-	4	1.0	1.0	Bos taurus:-;Camelus bactrianus:-;Cervus elaphus:-;Sus scrofa:-
+269		-	-	4	1.0	1.0	Bos taurus:-;Camelus bactrianus:-;Cervus elaphus:-;Sus scrofa:-
+270		-	-	4	1.0	1.0	Bos taurus:-;Camelus bactrianus:-;Cervus elaphus:-;Sus scrofa:-
+271		-	-	4	1.0	1.0	Bos taurus:-;Camelus bactrianus:-;Cervus elaphus:-;Sus scrofa:-
+272		-	-	4	1.0	1.0	Bos taurus:-;Camelus bactrianus:-;Cervus elaphus:-;Sus scrofa:-
+273		-	-	4	1.0	1.0	Bos taurus:-;Camelus bactrianus:-;Cervus elaphus:-;Sus scrofa:-
+274		-	-	4	1.0	1.0	Bos taurus:-;Camelus bactrianus:-;Cervus elaphus:-;Sus scrofa:-
+275		-	-	4	1.0	1.0	Bos taurus:-;Camelus bactrianus:-;Cervus elaphus:-;Sus scrofa:-
+276		-	-	4	1.0	1.0	Bos taurus:-;Camelus bactrianus:-;Cervus elaphus:-;Sus scrofa:-
+277		-	-	4	1.0	1.0	Bos taurus:-;Camelus bactrianus:-;Cervus elaphus:-;Sus scrofa:-
+278		-	-	4	1.0	1.0	Bos taurus:-;Camelus bactrianus:-;Cervus elaphus:-;Sus scrofa:-
+279		-	-	4	1.0	1.0	Bos taurus:-;Camelus bactrianus:-;Cervus elaphus:-;Sus scrofa:-
+280		-	-	4	1.0	1.0	Bos taurus:-;Camelus bactrianus:-;Cervus elaphus:-;Sus scrofa:-
+281		-	-	4	1.0	1.0	Bos taurus:-;Camelus bactrianus:-;Cervus elaphus:-;Sus scrofa:-
+282		-	-	4	1.0	1.0	Bos taurus:-;Camelus bactrianus:-;Cervus elaphus:-;Sus scrofa:-
+283		-	-	3	1.0	1.0	Bos taurus:!;Camelus bactrianus:-;Cervus elaphus:-;Sus scrofa:-
+284		-	-	3	1.0	1.0	Bos taurus:!;Camelus bactrianus:-;Cervus elaphus:-;Sus scrofa:-
+285		-	-	4	0.75	0.75	Bos taurus:G;Camelus bactrianus:-;Cervus elaphus:-;Sus scrofa:-
+286	181	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+287	182	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+288	183	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+289	184	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+290	185	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+291	186	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+292	187	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+293	188	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+294	189	G	G	4	0.75	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:A;Sus scrofa:G
+295	190	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+296	191	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+297	192	T	C	4	0.75	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:T
+298	193	G	G	4	0.75	0.0	Bos taurus:A;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+299	194	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+300	195	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+301	196	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+302	197	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+303	198	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+304	199	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+305	200	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+306	201	T	T	4	0.75	0.0	Bos taurus:T;Camelus bactrianus:G;Cervus elaphus:T;Sus scrofa:T
+307	202	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+308	203	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+309	204	A	N	4	0.5	0.0	Bos taurus:T;Camelus bactrianus:G;Cervus elaphus:T;Sus scrofa:A
+310	205	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+311	206	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+312	207	G	N	4	0.5	0.0	Bos taurus:A;Camelus bactrianus:C;Cervus elaphus:A;Sus scrofa:G
+313	208	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+314	209	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+315	210	G	G	4	0.75	0.0	Bos taurus:G;Camelus bactrianus:T;Cervus elaphus:G;Sus scrofa:G
+316	211	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+317	212	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+318	213	A	G	4	0.75	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:A
+319	214	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+320	215	A	A	4	0.75	0.0	Bos taurus:A;Camelus bactrianus:T;Cervus elaphus:A;Sus scrofa:A
+321	216	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+322	217	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+323	218	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+324	219	A	G	4	0.75	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:A
+325	220	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+326	221	G	A	4	0.75	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:G
+327	222	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+328	223	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+329	224	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+330	225	C	N	4	0.5	0.0	Bos taurus:G;Camelus bactrianus:C;Cervus elaphus:G;Sus scrofa:C
+331	226	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+332	227	C	C	4	0.75	0.0	Bos taurus:C;Camelus bactrianus:A;Cervus elaphus:C;Sus scrofa:C
+333	228	T	T	4	0.75	0.0	Bos taurus:T;Camelus bactrianus:G;Cervus elaphus:T;Sus scrofa:T
+334	229	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+335	230	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+336	231	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+337	232	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+338	233	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+339	234	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+340	235	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+341	236	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+342	237	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+343	238	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+344	239	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+345	240	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+346	241	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+347	242	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+348	243	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+349	244	T	N	4	0.5	0.0	Bos taurus:G;Camelus bactrianus:T;Cervus elaphus:G;Sus scrofa:T
+350	245	T	N	4	0.5	0.0	Bos taurus:C;Camelus bactrianus:T;Cervus elaphus:C;Sus scrofa:T
+351	246	G	G	4	0.75	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:A;Sus scrofa:G
+352	247	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+353	248	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+354	249	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+355	250	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+356	251	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+357	252	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+358	253	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+359	254	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+360	255	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+361	256	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+362	257	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+363	258	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+364	259	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+365	260	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+366	261	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+367	262	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+368	263	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+369	264	T	T	4	0.75	0.0	Bos taurus:C;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+370	265	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+371	266	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+372	267	A	N	4	0.5	0.0	Bos taurus:C;Camelus bactrianus:G;Cervus elaphus:C;Sus scrofa:A
+373	268	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+374	269	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+375	270	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+376	271	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+377	272	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+378	273	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+379	274	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+380	275	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+381	276	C	A	4	0.75	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:C
+382	277	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+383	278	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+384	279	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+385	280	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+386	281	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+387	282	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+388	283	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+389	284	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+390	285	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+391	286	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+392	287	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+393	288	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+394	289	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+395	290	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+396	291	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+397	292	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+398	293	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+399	294	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+400	295	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+401	296	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+402	297	C	T	4	0.75	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:C
+403	298	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+404	299	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+405	300	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+406	301	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+407	302	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+408	303	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+409	304	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+410	305	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+411	306	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+412	307	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+413	308	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+414	309	A	G	4	0.75	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:A
+415	310	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+416	311	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+417	312	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+418	313	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+419	314	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+420	315	G	G	4	0.75	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:A;Sus scrofa:G
+421	316	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+422	317	G	G	4	0.75	0.0	Bos taurus:G;Camelus bactrianus:A;Cervus elaphus:G;Sus scrofa:G
+423	318	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+424	319	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+425	320	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+426	321	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+427	322	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+428	323	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+429	324	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+430	325	G	G	4	0.75	0.0	Bos taurus:G;Camelus bactrianus:T;Cervus elaphus:G;Sus scrofa:G
+431	326	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+432	327	T	T	4	0.75	0.0	Bos taurus:C;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+433	328	T	T	4	0.75	0.0	Bos taurus:G;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+434	329	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+435	330	G	N	4	0.5	0.0	Bos taurus:T;Camelus bactrianus:G;Cervus elaphus:T;Sus scrofa:G
+436	331	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+437	332	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+438	333	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+439	334	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+440	335	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+441	336	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+442	337	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+443	338	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+444	339	G	G	4	0.75	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:A;Sus scrofa:G
+445	340	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+446	341	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+447	342	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+448	343	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+449	344	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+450	345	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+451	346	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+452	347	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+453	348	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+454	349	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+455	350	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+456	351	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+457	352	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+458	353	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+459	354	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+460	355	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+461	356	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+462	357	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+463	358	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+464	359	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+465	360	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+466	361	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+467	362	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+468	363	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+469	364	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+470	365	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+471	366	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+472	367	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+473	368	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+474	369	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+475	370	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+476	371	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+477	372	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+478	373	A	T	4	0.75	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:A
+479	374	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+480	375	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+481	376	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+482	377	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+483	378	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+484		-	-	4	1.0	1.0	Bos taurus:-;Camelus bactrianus:-;Cervus elaphus:-;Sus scrofa:-
+485		-	-	4	1.0	1.0	Bos taurus:-;Camelus bactrianus:-;Cervus elaphus:-;Sus scrofa:-
+486		-	-	4	1.0	1.0	Bos taurus:-;Camelus bactrianus:-;Cervus elaphus:-;Sus scrofa:-
+487	379	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+488	380	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+489	381	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+490	382	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+491	383	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+492	384	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+493		-	-	3	1.0	1.0	Bos taurus:!;Camelus bactrianus:-;Cervus elaphus:-;Sus scrofa:-
+494		-	-	4	0.75	0.75	Bos taurus:A;Camelus bactrianus:-;Cervus elaphus:-;Sus scrofa:-
+495		-	-	4	0.75	0.75	Bos taurus:C;Camelus bactrianus:-;Cervus elaphus:-;Sus scrofa:-
+496	385	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+497	386	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+498	387	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+499	388	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+500	389	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+501	390	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+502	391	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+503	392	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+504	393	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+505	394	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+506	395	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+507	396	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+508	397	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+509	398	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+510	399	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+511	400	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+512	401	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+513	402	C	N	4	0.5	0.0	Bos taurus:T;Camelus bactrianus:C;Cervus elaphus:T;Sus scrofa:C
+514	403	A	N	4	0.5	0.0	Bos taurus:G;Camelus bactrianus:C;Cervus elaphus:G;Sus scrofa:A
+515	404	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+516	405	A	A	4	0.75	0.0	Bos taurus:A;Camelus bactrianus:G;Cervus elaphus:A;Sus scrofa:A
+517	406	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+518	407	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+519	408	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+520	409	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+521	410	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+522	411	G	G	4	0.75	0.0	Bos taurus:G;Camelus bactrianus:C;Cervus elaphus:G;Sus scrofa:G
+523	412	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+524	413	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+525	414	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+526	415	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+527	416	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+528	417	A	N	3	0.6666666666666666	0.0	Bos taurus:N;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:A
+529	418	A	N	3	0.3333333333333333	0.0	Bos taurus:N;Camelus bactrianus:G;Cervus elaphus:T;Sus scrofa:A
+530	419	T	T	3	1.0	0.0	Bos taurus:N;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+531	420	A	N	3	0.6666666666666666	0.0	Bos taurus:N;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:A
+532	421	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+533	422	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+534	423	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+535	424	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+536	425	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+537	426	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+538	427	A	N	4	0.5	0.0	Bos taurus:C;Camelus bactrianus:A;Cervus elaphus:C;Sus scrofa:A
+539	428	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+540	429	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+541	430	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+542	431	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+543	432	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+544	433	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+545	434	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+546	435	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+547	436	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+548	437	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+549	438	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+550	439	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+551	440	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+552	441	A	N	4	0.5	0.0	Bos taurus:C;Camelus bactrianus:G;Cervus elaphus:C;Sus scrofa:A
+553	442	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+554	443	C	C	4	0.75	0.0	Bos taurus:G;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+555	444	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+556	445	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+557	446	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+558	447	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+559	448	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+560	449	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+561	450	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+562	451	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+563	452	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+564	453	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+565	454	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+566	455	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+567	456	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+568	457	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+569	458	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+570	459	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+571	460	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+572	461	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+573	462	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+574	463	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+575	464	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+576	465	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+577	466	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+578	467	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+579	468	T	T	4	0.75	0.0	Bos taurus:C;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+580	469	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+581	470	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+582	471	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+583	472	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+584	473	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+585	474	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+586	475	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+587	476	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+588	477	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+589	478	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+590	479	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+591	480	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+592	481	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+593	482	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+594	483	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+595		-	-	4	1.0	1.0	Bos taurus:-;Camelus bactrianus:-;Cervus elaphus:-;Sus scrofa:-
+596		-	-	4	1.0	1.0	Bos taurus:-;Camelus bactrianus:-;Cervus elaphus:-;Sus scrofa:-
+597		-	-	4	1.0	1.0	Bos taurus:-;Camelus bactrianus:-;Cervus elaphus:-;Sus scrofa:-
+598	484	A	C	4	0.75	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:A
+599	485	C	N	4	0.5	0.0	Bos taurus:A;Camelus bactrianus:C;Cervus elaphus:A;Sus scrofa:C
+600	486	T	N	4	0.5	0.0	Bos taurus:G;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:T
+601	487	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+602	488	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+603	489	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+604	490	C	N	4	0.5	0.0	Bos taurus:A;Camelus bactrianus:T;Cervus elaphus:A;Sus scrofa:C
+605	491	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+606	492	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+607	493	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+608	494	C	G	4	0.75	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:C
+609	495	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+610	496	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+611	497	T	C	4	0.75	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:T
+612	498	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+613	499	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+614	500	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+615	501	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+616	502	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+617	503	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+618	504	G	N	4	0.5	0.0	Bos taurus:A;Camelus bactrianus:G;Cervus elaphus:A;Sus scrofa:G
+619	505	A	N	4	0.5	0.0	Bos taurus:T;Camelus bactrianus:A;Cervus elaphus:T;Sus scrofa:A
+620	506	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+621	507	G	A	4	0.75	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:G
+622	508	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+623	509	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+624	510	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+625	511	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+626	512	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+627	513	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+628	514	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+629	515	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+630	516	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+631	517	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+632	518	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+633	519	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+634	520	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+635	521	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+636	522	A	A	4	0.75	0.0	Bos taurus:A;Camelus bactrianus:G;Cervus elaphus:A;Sus scrofa:A
+637		-	-	4	1.0	1.0	Bos taurus:-;Camelus bactrianus:-;Cervus elaphus:-;Sus scrofa:-
+638		-	-	4	1.0	1.0	Bos taurus:-;Camelus bactrianus:-;Cervus elaphus:-;Sus scrofa:-
+639		-	-	4	1.0	1.0	Bos taurus:-;Camelus bactrianus:-;Cervus elaphus:-;Sus scrofa:-
+640	523	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+641	524	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+642	525	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+643		-	-	3	1.0	1.0	Bos taurus:!;Camelus bactrianus:-;Cervus elaphus:-;Sus scrofa:-
+644		-	-	4	0.75	0.75	Bos taurus:A;Camelus bactrianus:-;Cervus elaphus:-;Sus scrofa:-
+645		-	-	4	0.75	0.75	Bos taurus:C;Camelus bactrianus:-;Cervus elaphus:-;Sus scrofa:-
+646	526	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+647	527	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+648	528	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+649	529	T	A	4	0.75	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:T
+650	530	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+651	531	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+652	532	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+653	533	C	T	4	0.75	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:C
+654	534	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+655	535	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+656	536	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+657	537	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+658	538	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+659	539	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+660	540	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+661	541	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+662	542	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+663	543	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+664	544	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+665	545	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+666	546	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+667	547	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+668	548	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+669	549	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+670	550	A	N	4	0.5	0.0	Bos taurus:G;Camelus bactrianus:A;Cervus elaphus:G;Sus scrofa:A
+671	551	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+672	552	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+673	553	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+674	554	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+675	555	A	N	4	0.5	0.0	Bos taurus:C;Camelus bactrianus:A;Cervus elaphus:C;Sus scrofa:A
+676	556	G	G	4	0.75	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:A;Sus scrofa:G
+677	557	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+678	558	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+679	559	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+680	560	A	G	4	0.75	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:A
+681	561	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+682	562	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+683	563	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+684	564	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+685	565	A	G	4	0.75	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:A
+686	566	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+687	567	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+688	568	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+689	569	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+690	570	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+691	571	A	A	4	0.75	0.0	Bos taurus:A;Camelus bactrianus:G;Cervus elaphus:A;Sus scrofa:A
+692	572	G	G	4	0.75	0.0	Bos taurus:G;Camelus bactrianus:A;Cervus elaphus:G;Sus scrofa:G
+693	573	T	T	4	0.75	0.0	Bos taurus:T;Camelus bactrianus:C;Cervus elaphus:T;Sus scrofa:T
+694	574	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+695	575	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+696	576	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+697	577	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+698	578	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+699	579	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+700	580	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+701	581	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+702	582	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+703	583	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+704	584	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+705	585	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+706	586	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+707	587	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+708	588	T	T	4	0.75	0.0	Bos taurus:T;Camelus bactrianus:A;Cervus elaphus:T;Sus scrofa:T
+709	589	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+710	590	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+711	591	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+712	592	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+713	593	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+714	594	A	A	4	0.75	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:G;Sus scrofa:A
+715	595	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+716	596	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+717	597	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+718	598	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+719	599	A	N	4	0.5	0.0	Bos taurus:G;Camelus bactrianus:A;Cervus elaphus:G;Sus scrofa:A
+720	600	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+721	601	A	A	4	0.75	0.0	Bos taurus:A;Camelus bactrianus:G;Cervus elaphus:A;Sus scrofa:A
+722	602	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+723	603	C	N	4	0.5	0.0	Bos taurus:G;Camelus bactrianus:T;Cervus elaphus:G;Sus scrofa:C
+724	604	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+725	605	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+726	606	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+727	607	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+728	608	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+729	609	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+730	610	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+731	611	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+732	612	T	C	4	0.75	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:T
+733	613	G	N	4	0.5	0.0	Bos taurus:C;Camelus bactrianus:G;Cervus elaphus:A;Sus scrofa:G
+734	614	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+735	615	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+736	616	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+737	617	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+738	618	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+739	619	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+740	620	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+741	621	T	T	4	0.75	0.0	Bos taurus:T;Camelus bactrianus:C;Cervus elaphus:T;Sus scrofa:T
+742	622	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+743	623	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+744	624	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+745	625	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+746	626	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+747	627	T	T	4	0.75	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:C;Sus scrofa:T
+748	628	A	A	4	0.75	0.0	Bos taurus:A;Camelus bactrianus:G;Cervus elaphus:A;Sus scrofa:A
+749	629	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+750	630	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+751	631	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+752	632	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+753	633	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+754	634	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+755	635	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+756	636	A	A	4	0.75	0.0	Bos taurus:A;Camelus bactrianus:G;Cervus elaphus:A;Sus scrofa:A
+757	637	T	T	4	0.75	0.0	Bos taurus:C;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+758	638	C	T	4	0.75	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:C
+759	639	G	G	4	0.75	0.0	Bos taurus:T;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+760	640	A	C	4	0.75	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:A
+761	641	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+762	642	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+763	643	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+764	644	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+765	645	T	T	4	0.75	0.0	Bos taurus:T;Camelus bactrianus:G;Cervus elaphus:T;Sus scrofa:T
+766	646	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+767	647	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+768	648	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+769	649	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+770	650	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+771	651	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+772	652	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+773	653	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+774	654	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+775	655	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+776	656	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+777	657	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+778	658	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+779	659	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+780	660	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+781	661	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+782	662	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+783	663	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+784	664	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+785	665	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+786	666	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+787	667	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+788	668	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+789	669	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+790	670	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+791	671	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+792	672	T	T	4	0.75	0.0	Bos taurus:T;Camelus bactrianus:C;Cervus elaphus:T;Sus scrofa:T
+793	673	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+794	674	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+795	675	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+796	676	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+797	677	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+798	678	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+799	679	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+800	680	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+801	681	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+802	682	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+803	683	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+804	684	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+805	685	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+806	686	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+807	687	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+808	688	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+809	689	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+810	690	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+811	691	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+812	692	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+813	693	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+814	694	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+815	695	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+816	696	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+817	697	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+818	698	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+819	699	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+820	700	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+821	701	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+822	702	T	T	4	0.75	0.0	Bos taurus:T;Camelus bactrianus:C;Cervus elaphus:T;Sus scrofa:T
+823	703	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+824	704	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+825	705	A	G	4	0.75	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:A
+826	706	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+827	707	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+828	708	T	C	4	0.75	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:T
+829	709	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+830	710	T	N	4	0.5	0.0	Bos taurus:G;Camelus bactrianus:T;Cervus elaphus:G;Sus scrofa:T
+831	711	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+832	712	G	G	4	0.75	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:A;Sus scrofa:G
+833	713	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+834	714	T	C	4	0.75	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:T
+835	715	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+836	716	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+837	717	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+838	718	A	C	4	0.75	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:A
+839	719	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+840	720	T	C	4	0.75	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:T
+841	721	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+842	722	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+843	723	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+844	724	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+845	725	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+846	726	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+847	727	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+848	728	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+849	729	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+850	730	A	A	4	0.75	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:T;Sus scrofa:A
+851	731	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+852	732	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+853	733	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+854	734	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+855	735	T	T	4	0.75	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:C;Sus scrofa:T
+856	736	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+857	737	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+858	738	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+859	739	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+860	740	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+861	741	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+862	742	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+863	743	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+864	744	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+865	745	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+866	746	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+867	747	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+868	748	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+869	749	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+870	750	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+871	751	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+872	752	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+873	753	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+874	754	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+875	755	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+876	756	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+877	757	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+878	758	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+879	759	T	T	4	0.75	0.0	Bos taurus:G;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+880	760	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+881	761	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+882	762	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+883	763	A	N	4	0.5	0.0	Bos taurus:G;Camelus bactrianus:A;Cervus elaphus:G;Sus scrofa:A
+884	764	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+885	765	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+886	766	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+887	767	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+888	768	A	N	4	0.5	0.0	Bos taurus:C;Camelus bactrianus:A;Cervus elaphus:C;Sus scrofa:A
+889	769	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+890	770	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+891	771	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+892	772	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+893	773	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+894	774	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+895	775	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+896	776	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+897	777	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+898	778	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+899	779	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+900	780	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+901	781	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+902	782	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+903	783	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+904	784	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+905	785	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+906	786	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+907	787	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+908	788	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+909	789	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+910	790	G	A	4	0.75	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:G
+911	791	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+912	792	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+913	793	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+914	794	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+915	795	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+916	796	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+917	797	T	N	4	0.5	0.0	Bos taurus:C;Camelus bactrianus:T;Cervus elaphus:C;Sus scrofa:T
+918	798	T	C	4	0.75	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:T
+919	799	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+920	800	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+921	801	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+922	802	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+923	803	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+924	804	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+925	805	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+926	806	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+927	807	A	N	4	0.5	0.0	Bos taurus:A;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:A
+928	808	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+929	809	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+930	810	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+931	811	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+932	812	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+933	813	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+934	814	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+935	815	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+936	816	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+937	817	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+938	818	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+939	819	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+940	820	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+941	821	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+942	822	G	A	4	0.75	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:G
+943	823	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+944	824	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+945	825	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+946	826	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+947	827	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+948	828	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+949	829	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+950	830	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+951	831	G	N	4	0.5	0.0	Bos taurus:G;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:G
+952	832	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+953	833	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+954	834	C	C	4	0.75	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:G;Sus scrofa:C
+955	835	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+956	836	G	N	4	0.5	0.0	Bos taurus:A;Camelus bactrianus:G;Cervus elaphus:A;Sus scrofa:G
+957	837	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+958	838	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+959	839	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+960	840	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+961	841	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+962	842	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+963	843	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+964	844	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+965	845	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+966	846	C	C	4	0.75	0.0	Bos taurus:T;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+967	847	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+968	848	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+969	849	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+970	850	C	T	4	0.75	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:C
+971	851	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+972	852	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+973	853	A	A	4	0.75	0.0	Bos taurus:G;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+974	854	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+975	855	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+976	856	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+977	857	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+978	858	A	A	4	0.75	0.0	Bos taurus:A;Camelus bactrianus:G;Cervus elaphus:A;Sus scrofa:A
+979	859	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+980	860	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+981	861	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+982	862	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+983	863	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+984	864	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+985	865	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+986	866	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+987	867	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+988	868	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+989	869	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+990	870	T	T	4	0.75	0.0	Bos taurus:T;Camelus bactrianus:G;Cervus elaphus:T;Sus scrofa:T
+991	871	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+992	872	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+993	873	A	A	4	0.75	0.0	Bos taurus:G;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+994		-	-	4	1.0	1.0	Bos taurus:-;Camelus bactrianus:-;Cervus elaphus:-;Sus scrofa:-
+995		-	-	4	1.0	1.0	Bos taurus:-;Camelus bactrianus:-;Cervus elaphus:-;Sus scrofa:-
+996		-	-	4	1.0	1.0	Bos taurus:-;Camelus bactrianus:-;Cervus elaphus:-;Sus scrofa:-
+997	874	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+998	875	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+999	876	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+1000	877	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+1001	878	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+1002	879	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+1003	880	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+1004	881	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+1005	882	T	T	4	0.75	0.0	Bos taurus:T;Camelus bactrianus:C;Cervus elaphus:T;Sus scrofa:T
+1006	883	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+1007	884	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+1008	885	A	A	4	0.75	0.0	Bos taurus:A;Camelus bactrianus:G;Cervus elaphus:A;Sus scrofa:A
+1009	886	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+1010	887	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+1011	888	C	N	4	0.5	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:G;Sus scrofa:C
+1012	889	A	N	4	0.5	0.0	Bos taurus:G;Camelus bactrianus:A;Cervus elaphus:G;Sus scrofa:A
+1013	890	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+1014	891	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+1015	892	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+1016	893	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+1017	894	C	N	4	0.5	0.0	Bos taurus:T;Camelus bactrianus:A;Cervus elaphus:T;Sus scrofa:C
+1018		-	-	4	1.0	1.0	Bos taurus:-;Camelus bactrianus:-;Cervus elaphus:-;Sus scrofa:-
+1019		-	-	4	1.0	1.0	Bos taurus:-;Camelus bactrianus:-;Cervus elaphus:-;Sus scrofa:-
+1020		-	-	4	1.0	1.0	Bos taurus:-;Camelus bactrianus:-;Cervus elaphus:-;Sus scrofa:-
+1021	895	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+1022	896	C	N	4	0.5	0.0	Bos taurus:A;Camelus bactrianus:C;Cervus elaphus:A;Sus scrofa:C
+1023	897	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+1024	898	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+1025	899	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+1026	900	T	G	4	0.75	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:T
+1027	901	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+1028	902	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+1029	903	A	A	4	0.75	0.0	Bos taurus:G;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+1030	904	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+1031	905	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+1032	906	A	N	4	0.5	0.0	Bos taurus:T;Camelus bactrianus:A;Cervus elaphus:T;Sus scrofa:A
+1033	907	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+1034	908	C	G	4	0.75	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:C
+1035	909	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+1036	910	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+1037	911	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+1038	912	T	T	4	0.75	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:C;Sus scrofa:T
+1039	913	A	A	4	0.75	0.0	Bos taurus:A;Camelus bactrianus:T;Cervus elaphus:A;Sus scrofa:A
+1040	914	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+1041	915	G	G	4	0.75	0.0	Bos taurus:G;Camelus bactrianus:A;Cervus elaphus:G;Sus scrofa:G
+1042	916	A	G	4	0.75	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:A
+1043	917	C	T	4	0.75	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:C
+1044	918	T	T	4	0.75	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:G;Sus scrofa:T
+1045	919	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+1046	920	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+1047	921	T	T	4	0.75	0.0	Bos taurus:T;Camelus bactrianus:C;Cervus elaphus:T;Sus scrofa:T
+1048	922	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+1049	923	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+1050	924	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+1051	925	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+1052	926	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+1053	927	A	G	4	0.75	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:A
+1054	928	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+1055	929	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+1056	930	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+1057	931	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+1058	932	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+1059	933	A	N	4	0.5	0.0	Bos taurus:G;Camelus bactrianus:A;Cervus elaphus:G;Sus scrofa:A
+1060	934	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+1061	935	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+1062	936	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+1063	937	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+1064	938	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+1065	939	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+1066	940	C	N	4	0.5	0.0	Bos taurus:A;Camelus bactrianus:C;Cervus elaphus:A;Sus scrofa:C
+1067	941	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+1068	942	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+1069		-	-	4	1.0	1.0	Bos taurus:-;Camelus bactrianus:-;Cervus elaphus:-;Sus scrofa:-
+1070		-	-	4	1.0	1.0	Bos taurus:-;Camelus bactrianus:-;Cervus elaphus:-;Sus scrofa:-
+1071		-	-	4	1.0	1.0	Bos taurus:-;Camelus bactrianus:-;Cervus elaphus:-;Sus scrofa:-
+1072		-	-	4	1.0	1.0	Bos taurus:-;Camelus bactrianus:-;Cervus elaphus:-;Sus scrofa:-
+1073		-	-	4	1.0	1.0	Bos taurus:-;Camelus bactrianus:-;Cervus elaphus:-;Sus scrofa:-
+1074		-	-	4	1.0	1.0	Bos taurus:-;Camelus bactrianus:-;Cervus elaphus:-;Sus scrofa:-
+1075	943	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+1076	944	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+1077	945	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+1078	946	A	N	4	0.5	0.0	Bos taurus:G;Camelus bactrianus:A;Cervus elaphus:G;Sus scrofa:A
+1079	947	T	T	4	0.75	0.0	Bos taurus:T;Camelus bactrianus:C;Cervus elaphus:T;Sus scrofa:T
+1080	948	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+1081	949	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+1082	950	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+1083	951	C	N	4	0.5	0.0	Bos taurus:A;Camelus bactrianus:T;Cervus elaphus:A;Sus scrofa:C
+1084	952	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+1085	953	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+1086	954	T	T	4	0.75	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:C;Sus scrofa:T
+1087	955	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+1088	956	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+1089	957	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+1090	958	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+1091	959	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+1092	960	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+1093	961	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+1094	962	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+1095	963	C	C	4	0.75	0.0	Bos taurus:G;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+1096	964	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+1097	965	G	A	4	0.75	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:G
+1098	966	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+1099	967	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+1100	968	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+1101	969	T	T	4	0.75	0.0	Bos taurus:T;Camelus bactrianus:C;Cervus elaphus:T;Sus scrofa:T
+1102	970	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+1103	971	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+1104	972	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+1105	973	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+1106	974	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+1107	975	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+1108	976	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+1109	977	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+1110	978	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+1111	979	G	G	4	0.75	0.0	Bos taurus:G;Camelus bactrianus:A;Cervus elaphus:G;Sus scrofa:G
+1112	980	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A
+1113	981	G	G	4	1.0	0.0	Bos taurus:G;Camelus bactrianus:G;Cervus elaphus:G;Sus scrofa:G
+1114	982	C	C	4	0.75	0.0	Bos taurus:T;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+1115	983	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+1116	984	C	C	4	1.0	0.0	Bos taurus:C;Camelus bactrianus:C;Cervus elaphus:C;Sus scrofa:C
+1117	985	T	T	4	1.0	0.0	Bos taurus:T;Camelus bactrianus:T;Cervus elaphus:T;Sus scrofa:T
+1118	986	A	A	4	0.75	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:G;Sus scrofa:A
+1119	987	A	A	4	1.0	0.0	Bos taurus:A;Camelus bactrianus:A;Cervus elaphus:A;Sus scrofa:A

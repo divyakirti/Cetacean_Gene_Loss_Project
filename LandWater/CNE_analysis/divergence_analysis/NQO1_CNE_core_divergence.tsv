@@ -1,0 +1,5 @@
+species	human_core_length_bp	human_core_bases_aligned	human_core_coverage_pct	comparable_ACGT_bases	mismatches	p_distance	p_distance_pct	gap_columns	ambiguous_columns	alignment_columns	target_sequence	target_strand
+Orcinus_orca	1569	1562	99.554	1556	79	0.050771	5.077	19	0	1575	NC_064578.1	+
+Eschrichtius_robustus	1569	1562	99.554	1556	78	0.050129	5.013	20	0	1576	NC_090842.1	+
+Bos_taurus	1569	1560	99.426	1552	98	0.063144	6.314	24	0	1576	NC_037345.1	+
+Hippopotamus_amphibius	1569	1561	99.49	1560	98	0.062821	6.282	15	0	1575	NC_080201.1	+

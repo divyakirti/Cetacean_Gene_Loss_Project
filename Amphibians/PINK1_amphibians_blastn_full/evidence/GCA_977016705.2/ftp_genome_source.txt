@@ -1,0 +1,2 @@
+/media/disk2/Dissertation/Divya_Kirti_Project/Amphibians/PINK1_genome_cache/GCA_977016705.2/GCA_977016705.2_Naquilonius_102474.1_v1_genomic.fna.gz
+https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/977/016/705/GCA_977016705.2_Naquilonius_102474.1_v1/GCA_977016705.2_Naquilonius_102474.1_v1_genomic.fna.gz

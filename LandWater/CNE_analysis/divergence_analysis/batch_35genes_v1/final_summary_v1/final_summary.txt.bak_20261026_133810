@@ -1,0 +1,64 @@
+CNE LARGE-SCALE VALIDATION: SUMMARY AND QC REPORT
+==========================================================
+
+Input directory: divergence_analysis/batch_35genes_v1/full_run
+Output directory: divergence_analysis/batch_35genes_v1/final_summary_v1
+
+DATASET SIZE
+----------------------------------------------------------
+Human candidate rows: 1190
+Unique CNE candidates: 1190
+Unique genes in coordinate table: 35
+Orthology-review rows: 4760
+Mapping-hit records: 2527
+Sequence-provenance records: 74
+Divergence records (candidate-species comparisons): 74
+Unique CNEs with divergence estimates: 28
+Genes with divergence estimates: 11
+Species represented in divergence table: 4
+MAFFT alignments found: 28
+Extracted FASTA files found: 28
+
+ORTHOLOGY STATUS COUNTS
+----------------------------------------------------------
+UNRESOLVED: 4460
+PROVISIONAL: 226
+HIGH_CONFIDENCE: 74
+
+DIVERGENCE BY SPECIES
+----------------------------------------------------------
+Bos_taurus: n=10, unique CNEs=10, mean p-distance=5.507%, median=5.136%, mean comparable coverage=97.342%
+Eschrichtius_robustus: n=23, unique CNEs=23, mean p-distance=4.663%, median=4.601%, mean comparable coverage=97.443%
+Hippopotamus_amphibius: n=20, unique CNEs=20, mean p-distance=4.954%, median=4.263%, mean comparable coverage=97.082%
+Orcinus_orca: n=21, unique CNEs=21, mean p-distance=4.479%, median=4.059%, mean comparable coverage=97.369%
+
+DATA-QUALITY CHECKS
+----------------------------------------------------------
+PASS: Human candidate rows | observed=1190 | expected=1190
+PASS: Orthology review rows | observed=4760 | expected=4760
+PASS: Unique candidate IDs in coordinate table | observed=1190 | expected=1190
+PASS: Duplicate candidate-species orthology keys | observed=0 | expected=0
+PASS: Duplicate candidate-species divergence keys | observed=0 | expected=0
+PASS: Missing p-distance values | observed=0 | expected=0
+PASS: P-distance outside 0-100 percent | observed=0 | expected=0
+PASS: Comparable coverage outside 0-100 percent | observed=0 | expected=0
+REVIEW: Human calculated vs declared length mismatches | observed=1190 | expected=0
+PASS: Human coordinate validation statuses | observed={'PASS': 1190} | expected=All statuses reviewed
+PASS: Divergence interpretation statuses | observed={'PASS': 74} | expected=All statuses reviewed
+PASS: MAFFT alignment file count | observed=28 | expected=28
+PASS: Extracted FASTA file count | observed=28 | expected=28
+
+INTERPRETATION NOTES
+----------------------------------------------------------
+1. Orthology status counts describe mapping and locus evidence.
+2. UNRESOLVED does not mean the CNE is biologically absent.
+3. Provisional mappings should not be treated as confirmed orthologs.
+4. P-distance is calculated over comparable unambiguous alignment
+   columns under the existing pipeline's definition.
+5. A divergence interpretation status of PASS means the record passed
+   the pipeline's QC criteria; it does not establish function.
+6. Mean divergence across species can reflect different CNE subsets.
+   Compare species-level means cautiously if the CNE sets differ.
+7. Any QC item marked REVIEW should be inspected before final reporting.
+
+Files in this report are summaries; original pipeline outputs were not modified.

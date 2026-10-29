@@ -1,0 +1,2 @@
+/media/disk2/Dissertation/Divya_Kirti_Project/Amphibians/PINK1_genome_cache/GCA_024363595.1/GCA_024363595.1_UCB_Xborealis_1_genomic.fna.gz
+https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/024/363/595/GCA_024363595.1_UCB_Xborealis_1/GCA_024363595.1_UCB_Xborealis_1_genomic.fna.gz

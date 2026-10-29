@@ -1,0 +1,25 @@
+assembly_accession	species_key	panel_analysis_tier	panel_qc_tier	compressed_genome_path	compressed_bytes	compressed_gib	present
+GCF_910594005.1	Cervus elaphus	PRIMARY	A	/home/ceglabd1/.cache/cetacean_gene_loss/genomes/GCF_910594005.1/GCF_910594005.1.genomic.fna.gz	913614429	0.8508697422221303	True
+GCF_030028045.1	Hippopotamus amphibius	PRIMARY	A	/home/ceglabd1/.cache/cetacean_gene_loss/genomes/GCF_030028045.1/GCF_030028045.1.genomic.fna.gz	848542144	0.7902664542198181	True
+GCF_016772045.2	Ovis aries	PRIMARY	A	/home/ceglabd1/.cache/cetacean_gene_loss/genomes/GCF_016772045.2/GCF_016772045.2.genomic.fna.gz	902637191	0.8406463926658034	True
+GCF_028564815.1	Eubalaena glacialis	PRIMARY	A	/home/ceglabd1/.cache/cetacean_gene_loss/genomes/GCF_028564815.1/GCF_028564815.1.genomic.fna.gz	880855398	0.820360517129302	True
+GCF_002263795.3	Bos taurus	PRIMARY	A	/home/ceglabd1/.cache/cetacean_gene_loss/genomes/GCF_002263795.3/GCF_002263795.3.genomic.fna.gz	929739440	0.8658873289823532	True
+GCF_011762595.2	Tursiops truncatus	PRIMARY	A	/home/ceglabd1/.cache/cetacean_gene_loss/genomes/GCF_011762595.2/GCF_011762595.2.genomic.fna.gz	803098603	0.7479438586160541	True
+GCA_026225855.1	Neophocaena sunameri	PRIMARY	A	/home/ceglabd1/.cache/cetacean_gene_loss/genomes/GCA_026225855.1/GCA_026225855.1.genomic.fna.gz	825130451	0.7684626160189509	True
+GCA_025265405.1	Mesoplodon densirostris	PRIMARY	A	/home/ceglabd1/.cache/cetacean_gene_loss/genomes/GCA_025265405.1/GCA_025265405.1.genomic.fna.gz	857782393	0.7988721067085862	True
+GCA_937001465.1	Orcinus orca	PRIMARY	A	/home/ceglabd1/.cache/cetacean_gene_loss/genomes/GCA_937001465.1/GCA_937001465.1.genomic.fna.gz	853484015	0.7948689302429557	True
+GCA_036417435.1	Inia geoffrensis	PRIMARY	A	/home/ceglabd1/.cache/cetacean_gene_loss/genomes/GCA_036417435.1/GCA_036417435.1.genomic.fna.gz	873241536	0.8132695555686951	True
+GCA_028021215.1	Eschrichtius robustus	PRIMARY	A	/home/ceglabd1/.cache/cetacean_gene_loss/genomes/GCA_028021215.1/GCA_028021215.1.genomic.fna.gz	894584548	0.8331467844545841	True
+GCA_028023285.1	Balaenoptera ricei	PRIMARY	A	/home/ceglabd1/.cache/cetacean_gene_loss/genomes/GCA_028023285.1/GCA_028023285.1.genomic.fna.gz	855124057	0.7963963383808732	True
+GCA_005190385.4	Monodon monoceros	PRIMARY	A	/home/ceglabd1/.cache/cetacean_gene_loss/genomes/GCA_005190385.4/GCA_005190385.4.genomic.fna.gz	797096529	0.7423539916053414	True
+GCA_023065765.1	Hexaprotodon liberiensis	PRIMARY	A	/home/ceglabd1/.cache/cetacean_gene_loss/genomes/GCA_023065765.1/GCA_023065765.1.genomic.fna.gz	811421077	0.7556947665289044	True
+GCA_008692025.1	Phocoena sinus	PRIMARY	A	/home/ceglabd1/.cache/cetacean_gene_loss/genomes/GCA_008692025.1/GCA_008692025.1.genomic.fna.gz	804834418	0.7495604623109102	True
+GCA_951394435.1	Stenella coeruleoalba	PRIMARY	A	/home/ceglabd1/.cache/cetacean_gene_loss/genomes/GCA_951394435.1/GCA_951394435.1.genomic.fna.gz	844833157	0.7868121908977628	True
+GCA_949987535.1	Balaenoptera acutorostrata	PRIMARY	A	/home/ceglabd1/.cache/cetacean_gene_loss/genomes/GCA_949987535.1/GCA_949987535.1.genomic.fna.gz	869980647	0.8102326160296798	True
+GCA_000003025.7	Sus scrofa	PRIMARY	A	/home/ceglabd1/.cache/cetacean_gene_loss/genomes/GCA_000003025.7/GCA_000003025.7.genomic.fna.gz	871274743	0.8114378368481994	True
+GCA_036785785.1	Camelus bactrianus	PRIMARY	A	/home/ceglabd1/.cache/cetacean_gene_loss/genomes/GCA_036785785.1/GCA_036785785.1.genomic.fna.gz	772756125	0.7196852238848805	True
+GCA_978012005.1	Physeter macrocephalus	PRIMARY	A	/home/ceglabd1/.cache/cetacean_gene_loss/genomes/GCA_978012005.1/GCA_978012005.1.genomic.fna.gz	884796224	0.8240306973457336	True
+GCA_026419985.1	Kogia breviceps	PRIMARY	A	/home/ceglabd1/.cache/cetacean_gene_loss/genomes/GCA_026419985.1/GCA_026419985.1.genomic.fna.gz	835207689	0.7778477752581239	True
+GCA_987193245.1	Pontoporia blainvillei	VALIDATION	A	/home/ceglabd1/.cache/cetacean_gene_loss/genomes/GCA_987193245.1/GCA_987193245.1.genomic.fna.gz	873974706	0.8139523733407259	True
+GCF_000442215.2	Lipotes vexillifer	VALIDATION	C	/home/ceglabd1/.cache/cetacean_gene_loss/genomes/GCF_000442215.2/GCF_000442215.2.genomic.fna.gz	813755119	0.7578685125336051	True
+GCA_054084255.1	Platanista gangetica	VALIDATION	C	/home/ceglabd1/.cache/cetacean_gene_loss/genomes/GCA_054084255.1/GCA_054084255.1.genomic.fna.gz	828286503	0.7714019184932113	True

@@ -1,0 +1,2 @@
+/media/disk2/Dissertation/Divya_Kirti_Project/Amphibians/PINK1_genome_cache/GCF_902459505.2/GCF_902459505.2_aGeoSer1.2_genomic.fna.gz
+https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/902/459/505/GCF_902459505.2_aGeoSer1.2/GCF_902459505.2_aGeoSer1.2_genomic.fna.gz

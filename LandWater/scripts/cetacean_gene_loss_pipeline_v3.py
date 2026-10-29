@@ -1,0 +1,4811 @@
+#!/usr/bin/env python3
+"""
+Cetacean stem-lineage gene-loss and comparative-genomics pipeline (v3).
+
+Built on the generalized v2 evidence engine below.
+
+Given a protein-coding gene symbol and an NCBI taxonomic group, this pipeline:
+  1. resolves the target taxon with NCBI Datasets;
+  2. discovers all current genome assemblies in that taxon and records assembly QC metadata;
+  3. automatically finds high-quality orthologous transcript/CDS records in phylogenetically
+     close species, rejects partial/incomplete/suspicious references, and derives coding exons;
+  4. uses one primary reference for a stable coordinate system and optional additional close
+     references as rescue queries for divergent targets;
+  5. downloads and analyzes target genomes one at a time, conservatively reconstructing exons
+     and calling substitutions, premature stops, start/stop loss, frameshifting/in-frame indels,
+     candidate exon loss, splice-site changes, assembly gaps, and repeat insertions;
+  6. aggregates assembly results to species consensus and maps shared events onto an NCBI
+     Taxonomy-derived topology or a user-supplied Newick tree; and
+  7. writes compact TSV/JSON/FASTA outputs plus a self-contained HTML report.
+
+The pipeline is deliberately conservative: failure to recover sequence is not called biological
+gene loss without coherent flanking/locus evidence and an assembled low-N genomic interval.
+
+Required external programs for a full run:
+  - datasets (NCBI Datasets CLI)
+  - blastn (NCBI BLAST+)
+Optional:
+  - RepeatMasker
+  - dustmasker
+
+Python packages: pandas, biopython
+
+Typical use:
+  python gene_taxon_comparative_pipeline.py \
+      --gene GPRC6A --taxon Ruminantia --outdir GPRC6A_Ruminantia --resume
+
+Small validation run:
+  python gene_taxon_comparative_pipeline.py \
+      --gene GPRC6A --taxon Ruminantia --outdir test --max-assemblies 3 --resume
+"""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import gzip
+import hashlib
+import html
+import json
+import logging
+import math
+import os
+import re
+import shutil
+import statistics
+import subprocess
+import sys
+import tempfile
+import textwrap
+import time
+import zipfile
+import urllib.error
+import urllib.parse
+import urllib.request
+from collections import Counter, defaultdict
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from dataclasses import dataclass, asdict
+from pathlib import Path
+from typing import Dict, Iterable, List, Optional, Sequence, Tuple, Any
+
+import pandas as pd
+from Bio import Phylo, SeqIO
+from Bio.Seq import Seq
+
+
+VERSION = "3.0.0-cetacean"
+BLAST_COLUMNS = [
+    "qseqid", "sseqid", "pident", "length", "mismatch", "gapopen",
+    "qstart", "qend", "sstart", "send", "evalue", "bitscore",
+    "qlen", "slen", "qseq", "sseq",
+]
+DNA = set("ACGT")
+DNA_N = set("ACGTN")
+
+
+# -----------------------------------------------------------------------------
+# Utilities
+# -----------------------------------------------------------------------------
+
+def safe_name(s: str) -> str:
+    return re.sub(r"[^A-Za-z0-9_.-]+", "_", str(s)).strip("_") or "unnamed"
+
+
+def anchor_id(s: str) -> str:
+    return safe_name(s).lower()
+
+
+def run_cmd(cmd: Sequence[str], *, cwd: Optional[Path] = None,
+            stdout=None, stderr=None, check: bool = True) -> subprocess.CompletedProcess:
+    logging.debug("RUN: %s", " ".join(map(str, cmd)))
+    return subprocess.run(
+        list(map(str, cmd)), cwd=str(cwd) if cwd else None,
+        stdout=stdout, stderr=stderr, check=check, text=False,
+    )
+
+
+def require_exe(name: str, required: bool = True) -> Optional[str]:
+    p = shutil.which(name)
+    if not p and required:
+        raise RuntimeError(f"Required executable not found on PATH: {name}")
+    return p
+
+
+def md5_text(s: str) -> str:
+    return hashlib.md5(s.encode("utf-8")).hexdigest()
+
+
+def median_or_nan(xs: Iterable[float]) -> float:
+    vals = [float(x) for x in xs if x is not None and not pd.isna(x)]
+    return statistics.median(vals) if vals else float("nan")
+
+
+def mean_or_nan(xs: Iterable[float]) -> float:
+    vals = [float(x) for x in xs if x is not None and not pd.isna(x)]
+    return statistics.mean(vals) if vals else float("nan")
+
+
+def frac(n: int, d: int) -> float:
+    return n / d if d else float("nan")
+
+
+def reverse_complement(seq: str) -> str:
+    return str(Seq(seq).reverse_complement())
+
+
+def species_key(name: str) -> str:
+    """Collapse subspecies/infraspecific labels to binomial; retain hybrids as explicit labels."""
+    name = str(name).strip()
+    if " x " in name or " × " in name:
+        return name.replace(" × ", " x ")
+    p = name.split()
+    return " ".join(p[:2]) if len(p) >= 2 else name
+
+
+def confidence_grade(score: float) -> str:
+    if score >= 0.85:
+        return "HIGH"
+    if score >= 0.65:
+        return "MEDIUM"
+    if score >= 0.40:
+        return "LOW"
+    return "UNRESOLVED"
+
+
+def quote_tsv(v: Any) -> Any:
+    if isinstance(v, (dict, list, tuple)):
+        return json.dumps(v, sort_keys=True)
+    return v
+
+
+# -----------------------------------------------------------------------------
+# Generalized NCBI discovery, reference selection, QC, and taxonomy topology
+# -----------------------------------------------------------------------------
+
+SUSPICIOUS_REFERENCE_RE = re.compile(
+    r"(?:partial|incomplete|low[- ]quality|pseudogene|unverified|truncat(?:ed|ion)|fragment|frameshift)",
+    re.I,
+)
+
+
+def _as_int(v: Any, default: Optional[int] = None) -> Optional[int]:
+    try:
+        if v is None or v == "":
+            return default
+        return int(v)
+    except (TypeError, ValueError):
+        try:
+            return int(float(v))
+        except (TypeError, ValueError):
+            return default
+
+
+def _as_float(v: Any, default: float = float("nan")) -> float:
+    try:
+        return float(v)
+    except (TypeError, ValueError):
+        return default
+
+
+def _dict_get_ci(d: Any, *names: str, default=None):
+    if not isinstance(d, dict):
+        return default
+    lower = {str(k).lower(): k for k in d}
+    for n in names:
+        k = lower.get(str(n).lower())
+        if k is not None:
+            return d[k]
+    return default
+
+
+def _recursive_first(obj: Any, names: Sequence[str], default=None):
+    wanted = {str(n).lower() for n in names}
+    if isinstance(obj, dict):
+        for k, v in obj.items():
+            if str(k).lower() in wanted and v not in (None, "", [], {}):
+                return v
+        for v in obj.values():
+            hit = _recursive_first(v, names, None)
+            if hit not in (None, "", [], {}):
+                return hit
+    elif isinstance(obj, list):
+        for v in obj:
+            hit = _recursive_first(v, names, None)
+            if hit not in (None, "", [], {}):
+                return hit
+    return default
+
+
+def _recursive_dict(obj: Any, names: Sequence[str]) -> Dict[str, Any]:
+    wanted = {str(n).lower() for n in names}
+    if isinstance(obj, dict):
+        for k, v in obj.items():
+            if str(k).lower() in wanted and isinstance(v, dict):
+                return v
+        for v in obj.values():
+            hit = _recursive_dict(v, names)
+            if hit:
+                return hit
+    elif isinstance(obj, list):
+        for v in obj:
+            hit = _recursive_dict(v, names)
+            if hit:
+                return hit
+    return {}
+
+
+def _iter_report_objects(text: str) -> List[Dict[str, Any]]:
+    """Parse either JSON Lines or the ordinary Datasets JSON envelope."""
+    text = (text or "").strip()
+    if not text:
+        return []
+    rows: List[Dict[str, Any]] = []
+    ok_jsonl = True
+    for line in text.splitlines():
+        line = line.strip()
+        if not line:
+            continue
+        try:
+            x = json.loads(line)
+            if isinstance(x, dict):
+                rows.append(x)
+            elif isinstance(x, list):
+                rows.extend(v for v in x if isinstance(v, dict))
+        except json.JSONDecodeError:
+            ok_jsonl = False
+            break
+    if ok_jsonl and rows:
+        return rows
+    try:
+        obj = json.loads(text)
+    except json.JSONDecodeError as e:
+        raise ValueError(f"Could not parse NCBI Datasets JSON output: {e}") from e
+    if isinstance(obj, list):
+        return [x for x in obj if isinstance(x, dict)]
+    if isinstance(obj, dict):
+        for key in ("reports", "genes", "assemblies", "taxonomy_nodes", "nodes"):
+            v = obj.get(key)
+            if isinstance(v, list):
+                return [x for x in v if isinstance(x, dict)]
+        return [obj]
+    return []
+
+
+def datasets_json(datasets_exe: str, args: Sequence[str], *, retries: int = 3,
+                  backoff: float = 3.0, allow_failure: bool = False) -> List[Dict[str, Any]]:
+    """Run an NCBI Datasets summary command robustly and return report objects."""
+    cmd = [datasets_exe, *map(str, args)]
+    if "--as-json-lines" not in cmd:
+        cmd.append("--as-json-lines")
+    last = ""
+    for attempt in range(1, retries + 1):
+        cp = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                            text=True, check=False)
+        if cp.returncode == 0:
+            try:
+                return _iter_report_objects(cp.stdout)
+            except Exception as e:
+                last = f"JSON parse failure: {e}"
+        else:
+            last = (cp.stderr or cp.stdout or f"exit={cp.returncode}").strip()[-4000:]
+            # Older Datasets builds may not support JSON Lines on every subcommand.
+            if "unknown flag" in last.lower() and "as-json-lines" in last.lower():
+                cmd = [x for x in cmd if x != "--as-json-lines"]
+                continue
+        if attempt < retries:
+            time.sleep(backoff * attempt)
+    if allow_failure:
+        logging.warning("NCBI Datasets command failed: %s | %s", " ".join(cmd), last)
+        return []
+    raise RuntimeError(f"NCBI Datasets command failed: {' '.join(cmd)} | {last}")
+
+
+def taxonomy_record_name(rec: Dict[str, Any]) -> str:
+    node = _recursive_dict(rec, ["taxonomy"]) or rec
+    cur = _dict_get_ci(node, "currentScientificName", "scientificName", default=None)
+    if isinstance(cur, dict):
+        return str(_dict_get_ci(cur, "name", default="") or "")
+    if isinstance(cur, str):
+        return cur
+    v = _recursive_first(node, ["organismName", "taxname"], "")
+    return str(v or "")
+
+
+def resolve_taxon(taxon: str, datasets_exe: str) -> Dict[str, Any]:
+    rows = datasets_json(datasets_exe, ["summary", "taxonomy", "taxon", taxon])
+    if not rows:
+        raise RuntimeError(f"NCBI Taxonomy did not resolve target taxon: {taxon}")
+    # Prefer an exact scientific/current name match, then the first result.
+    def tname(r):
+        return taxonomy_record_name(r)
+    exact = [r for r in rows if tname(r).lower() == taxon.lower()]
+    rec = exact[0] if exact else rows[0]
+    tid = _as_int(_recursive_first(rec, ["taxId", "tax_id", "taxonomyId"]))
+    if tid is None:
+        raise RuntimeError(f"Resolved taxonomy record lacks a TaxID for {taxon}")
+    parents = _recursive_first(rec, ["parents"], []) or []
+    parents = [_as_int(x) for x in parents]
+    parents = [x for x in parents if x is not None]
+    # Normalize lineage to root -> parent -> self when possible.
+    if len(parents) >= 2 and parents[0] != 1 and parents[-1] == 1:
+        parents = list(reversed(parents))
+    lineage = parents + ([tid] if not parents or parents[-1] != tid else [])
+    return {
+        "tax_id": tid,
+        "name": tname(rec) or taxon,
+        "rank": str(_recursive_first(rec, ["rank"], "")),
+        "lineage": lineage,
+        "raw": rec,
+    }
+
+
+def parse_genome_report(rec: Dict[str, Any]) -> Dict[str, Any]:
+    org = _recursive_dict(rec, ["organism", "org"])
+    asm = _recursive_dict(rec, ["assemblyInfo", "assembly_info", "assembly"])
+    stats = _recursive_dict(rec, ["assemblyStats", "assembly_stats", "stats"])
+    acc = _recursive_first(rec, ["accession", "assemblyAccession", "assembly_accession"], "")
+    organism = _dict_get_ci(org, "organismName", "name", "scientificName", default="") or \
+               _recursive_first(rec, ["organismName", "organism_name", "scientificName"], "")
+    taxid = _dict_get_ci(org, "taxId", "tax_id", default=None)
+    if taxid is None:
+        taxid = _recursive_first(rec, ["taxId", "tax_id", "organismTaxId"], None)
+    paired = _dict_get_ci(asm, "pairedAssembly", "pairedAssemblyAccession", "paired_assembly_accession", default="")
+    if isinstance(paired, dict):
+        paired = _recursive_first(paired, ["accession", "assemblyAccession"], "")
+    atyp = _dict_get_ci(asm, "atypical", "isAtypical", default=False)
+    if isinstance(atyp, dict):
+        atyp = _recursive_first(atyp, ["isAtypical", "atypical"], False)
+    source = _recursive_first(rec, ["sourceDatabase", "source_database"], "")
+    if isinstance(source, dict):
+        source = _recursive_first(source, ["name", "source"], "")
+    out = {
+        "Assembly Accession": str(acc or ""),
+        "Organism Name": str(organism or ""),
+        "Species Key": species_key(str(organism or "")),
+        "Organism TaxID": _as_int(taxid),
+        "Assembly Name": str(_dict_get_ci(asm, "assemblyName", "name", default="") or ""),
+        "Assembly Level": str(_dict_get_ci(asm, "assemblyLevel", "level", default="") or ""),
+        "Assembly Release Date": str(_dict_get_ci(asm, "releaseDate", "release_date", default="") or ""),
+        "Assembly Paired Assembly Accession": str(paired or ""),
+        "RefSeq Category": str(_dict_get_ci(asm, "refseqCategory", "refSeqCategory", default="") or ""),
+        "Assembly Status": str(_dict_get_ci(asm, "status", default="") or ""),
+        "Atypical": bool(atyp),
+        "Source Database": str(source or ""),
+        "Total Sequence Length": _as_int(_dict_get_ci(stats, "totalSequenceLength", "total_sequence_len", default=None)),
+        "Contig N50": _as_int(_dict_get_ci(stats, "contigN50", "contig_n50", default=None)),
+        "Scaffold N50": _as_int(_dict_get_ci(stats, "scaffoldN50", "scaffold_n50", default=None)),
+    }
+    return out
+
+
+def assembly_quality_score(r: Dict[str, Any]) -> float:
+    acc = str(r.get("Assembly Accession", ""))
+    level = str(r.get("Assembly Level", "")).lower()
+    cat = str(r.get("RefSeq Category", "")).lower()
+    n50 = _as_float(r.get("Contig N50"), 0.0)
+    score = 0.0
+    if "reference" in cat:
+        score += 40
+    elif "representative" in cat:
+        score += 25
+    if level == "complete genome" or level == "complete":
+        score += 20
+    elif "chromosome" in level:
+        score += 16
+    elif "scaffold" in level:
+        score += 7
+    elif "contig" in level:
+        score += 3
+    if acc.startswith("GCF_"):
+        score += 8
+    if n50 > 0:
+        score += min(15.0, max(0.0, math.log10(n50) - 3.0) * 3.0)
+    if bool(r.get("Atypical")):
+        score -= 25
+    return score
+
+
+def discover_target_assemblies(taxon: str, datasets_exe: str, outdir: Path,
+                               *, include_atypical: bool = False,
+                               drop_paired_duplicates: bool = True) -> Tuple[pd.DataFrame, pd.DataFrame]:
+    # Inventory every current assembly first. Atypical records are preserved in all_assemblies.tsv
+    # even when they are excluded from the default analysis set.
+    args = ["summary", "genome", "taxon", taxon, "--limit", "all", "--assembly-version", "current"]
+    rows = datasets_json(datasets_exe, args, retries=4, backoff=4.0)
+    parsed = [parse_genome_report(x) for x in rows]
+    all_df = pd.DataFrame(parsed)
+    if all_df.empty:
+        raise RuntimeError(f"No current genome assemblies were returned for taxon {taxon}")
+    all_df = all_df[(all_df["Assembly Accession"].astype(str).str.match(r"^GC[AF]_")) &
+                    (all_df["Organism Name"].astype(str).str.len() > 0)].copy()
+    if all_df.empty:
+        raise RuntimeError(f"Genome summaries for {taxon} contained no usable GCA/GCF assembly accessions")
+    all_df["Assembly QC Score"] = [assembly_quality_score(r) for r in all_df.to_dict(orient="records")]
+    all_df = all_df.sort_values(["Species Key", "Assembly QC Score", "Assembly Accession"],
+                                ascending=[True, False, True]).reset_index(drop=True)
+    inp = outdir / "inputs"
+    inp.mkdir(parents=True, exist_ok=True)
+    all_df.to_csv(inp / "all_assemblies.tsv", sep="\t", index=False)
+
+    targets = all_df.copy()
+    if not include_atypical and "Atypical" in targets.columns:
+        targets = targets[~targets["Atypical"].astype(bool)].copy().reset_index(drop=True)
+    if drop_paired_duplicates and "Assembly Paired Assembly Accession" in targets.columns:
+        accset = set(targets["Assembly Accession"].astype(str))
+        drop_idx = []
+        for i, r in targets.iterrows():
+            acc = str(r["Assembly Accession"])
+            pair = str(r.get("Assembly Paired Assembly Accession", ""))
+            if acc.startswith("GCA_") and pair.startswith("GCF_") and pair in accset:
+                drop_idx.append(i)
+        if drop_idx:
+            targets = targets.drop(index=drop_idx).reset_index(drop=True)
+    targets.to_csv(inp / "targets_discovered.tsv", sep="\t", index=False)
+    return all_df, targets
+
+
+def _zip_members_by_basename(zf: zipfile.ZipFile, basename: str) -> List[str]:
+    b = basename.lower()
+    return [n for n in zf.namelist() if n.lower().endswith("/" + b) or n.lower() == b]
+
+
+def _read_zip_text(zf: zipfile.ZipFile, basename: str) -> str:
+    members = _zip_members_by_basename(zf, basename)
+    if not members:
+        return ""
+    return zf.read(members[0]).decode("utf-8", errors="replace")
+
+
+def _parse_fasta_text(text: str) -> List[Any]:
+    if not text.strip():
+        return []
+    import io
+    return list(SeqIO.parse(io.StringIO(text), "fasta"))
+
+
+def _record_by_accession(records: Sequence[Any], accession: str) -> Optional[Any]:
+    if not accession:
+        return None
+    target = accession.strip()
+    bare = target.split(".")[0]
+    for r in records:
+        rid = str(r.id)
+        if rid == target or rid.split(".")[0] == bare:
+            return r
+    # NCBI deflines can place the transcript accession elsewhere in the description.
+    for r in records:
+        if target in str(r.description) or re.search(rf"\b{re.escape(bare)}(?:\.\d+)?\b", str(r.description)):
+            return r
+    return None
+
+
+def _range_begin_end(x: Dict[str, Any]) -> Tuple[Optional[int], Optional[int]]:
+    b = _as_int(_dict_get_ci(x, "begin", "start", "from", default=None))
+    e = _as_int(_dict_get_ci(x, "end", "stop", "to", default=None))
+    return b, e
+
+
+def _extract_ranges(obj: Any) -> List[Dict[str, Any]]:
+    if obj is None:
+        return []
+    if isinstance(obj, list):
+        return [x for x in obj if isinstance(x, dict)]
+    if isinstance(obj, dict):
+        for k in ("range", "ranges", "seqRanges", "seq_ranges"):
+            v = _dict_get_ci(obj, k, default=None)
+            if isinstance(v, list):
+                return [x for x in v if isinstance(x, dict)]
+        # Sometimes the object itself is a range.
+        if _range_begin_end(obj) != (None, None):
+            return [obj]
+    return []
+
+
+def _normalize_transcripts(product_rows: List[Dict[str, Any]]) -> List[Tuple[Dict[str, Any], Dict[str, Any]]]:
+    out = []
+    for row in product_rows:
+        txs = _dict_get_ci(row, "transcripts", default=None)
+        if not isinstance(txs, list):
+            txs = _recursive_first(row, ["transcripts"], [])
+        if isinstance(txs, list):
+            for tx in txs:
+                if isinstance(tx, dict):
+                    out.append((row, tx))
+    return out
+
+
+def _ordered_genomic_exons(tx: Dict[str, Any]) -> Tuple[List[Dict[str, Any]], str, str]:
+    locs = _dict_get_ci(tx, "genomicLocations", "genomic_locations", default=None)
+    if not isinstance(locs, list):
+        locs = _recursive_first(tx, ["genomicLocations", "genomic_locations"], [])
+    if not isinstance(locs, list):
+        return [], "", ""
+    best = None
+    for loc in locs:
+        if not isinstance(loc, dict):
+            continue
+        exons = _dict_get_ci(loc, "exons", default=[])
+        if isinstance(exons, list) and exons:
+            if best is None or len(exons) > len(_dict_get_ci(best, "exons", default=[])):
+                best = loc
+    if best is None:
+        return [], "", ""
+    exons = [x for x in _dict_get_ci(best, "exons", default=[]) if isinstance(x, dict)]
+    genomic_acc = str(_dict_get_ci(best, "genomicAccessionVersion", "genomicAccession", "accessionVersion", default="") or "")
+    grange = _dict_get_ci(best, "genomicRange", "range", default={})
+    orientation = str(_dict_get_ci(grange, "orientation", default="") or "")
+    def exkey(x):
+        order = _as_int(_dict_get_ci(x, "order", "exonOrder", default=None))
+        if order is not None:
+            return (0, order)
+        r = _dict_get_ci(x, "range", "genomicRange", default=x)
+        b, e = _range_begin_end(r if isinstance(r, dict) else x)
+        lo = min(v for v in (b, e) if v is not None) if (b is not None or e is not None) else 10**18
+        return (1, -lo if "minus" in orientation.lower() else lo)
+    exons.sort(key=exkey)
+    return exons, genomic_acc, orientation
+
+
+def _derive_coding_exons(tx: Dict[str, Any], rna_seq: str) -> Dict[str, Any]:
+    """Derive transcript and coding exon sequences from product-report coordinates.
+
+    This intentionally requires the genomic exon lengths to map cleanly onto the transcript.
+    A reference with a substantial transcript/genome discrepancy is rejected rather than used
+    as the coordinate anchor for downstream disruption calls.
+    """
+    exons, genomic_acc, orientation = _ordered_genomic_exons(tx)
+    if not exons:
+        return {"ok": False, "reason": "no genomic exon structure in product report"}
+    lens = []
+    exon_ranges = []
+    for ex in exons:
+        r = _dict_get_ci(ex, "range", "genomicRange", default=ex)
+        if not isinstance(r, dict):
+            r = ex
+        b, e = _range_begin_end(r)
+        if b is None or e is None:
+            return {"ok": False, "reason": "genomic exon lacks begin/end coordinates"}
+        ln = abs(e - b) + 1
+        lens.append(ln)
+        exon_ranges.append((b, e))
+    tx_len = len(rna_seq)
+    delta = sum(lens) - tx_len
+    # NCBI alignments can occasionally contain tiny indel accommodations. They are excellent
+    # metadata, but they are not suitable for an exact exon query coordinate system unless the
+    # discrepancy is very small. Reject by default beyond 3 nt or 0.1% of transcript length.
+    if abs(delta) > max(3, int(round(0.001 * max(1, tx_len)))):
+        return {"ok": False, "reason": f"genomic exon lengths differ from transcript by {delta} nt"}
+    # If discrepancy is non-zero, adjust the longest exon only for partitioning and mark it.
+    adj_lens = list(lens)
+    adjusted = False
+    if delta != 0:
+        j = max(range(len(adj_lens)), key=lambda i: adj_lens[i])
+        adj_lens[j] -= delta
+        adjusted = True
+        if adj_lens[j] <= 0:
+            return {"ok": False, "reason": "cannot reconcile genomic exon lengths with transcript"}
+    tx_intervals = []
+    pos = 1
+    for ln in adj_lens:
+        tx_intervals.append((pos, pos + ln - 1))
+        pos += ln
+    if pos - 1 != tx_len:
+        return {"ok": False, "reason": "transcript exon partition does not cover transcript"}
+
+    cds_obj = _dict_get_ci(tx, "cds", default=None)
+    cds_ranges = _extract_ranges(cds_obj)
+    if not cds_ranges:
+        return {"ok": False, "reason": "transcript has no CDS range"}
+    cranges = []
+    for rr in cds_ranges:
+        b, e = _range_begin_end(rr)
+        if b is not None and e is not None:
+            cranges.append((min(b, e), max(b, e)))
+    if not cranges:
+        return {"ok": False, "reason": "CDS ranges lack coordinates"}
+    cranges.sort()
+
+    full_exons = []
+    coding_exons = []
+    coding_parts = []
+    for i, ((ts, te), (gb, ge)) in enumerate(zip(tx_intervals, exon_ranges), 1):
+        full = rna_seq[ts - 1:te]
+        full_exons.append({"index": i, "transcript_start": ts, "transcript_end": te,
+                           "genomic_begin": gb, "genomic_end": ge, "sequence": full})
+        parts = []
+        cstarts = []
+        cends = []
+        for cs, ce in cranges:
+            a, b = max(ts, cs), min(te, ce)
+            if a <= b:
+                parts.append(rna_seq[a - 1:b])
+                cstarts.append(a)
+                cends.append(b)
+        if parts:
+            seq = "".join(parts)
+            coding_parts.append(seq)
+            coding_exons.append({"index": i, "transcript_start": min(cstarts),
+                                 "transcript_end": max(cends), "sequence": seq,
+                                 "genomic_begin": gb, "genomic_end": ge})
+    if not coding_exons:
+        return {"ok": False, "reason": "CDS does not intersect transcript exons"}
+    return {
+        "ok": True,
+        "full_exons": full_exons,
+        "coding_exons": coding_exons,
+        "derived_cds": "".join(coding_parts),
+        "genomic_accession": genomic_acc,
+        "orientation": orientation,
+        "partition_adjusted": adjusted,
+        "partition_delta": delta,
+    }
+
+
+def qc_transcript_candidate(gene_row: Dict[str, Any], tx: Dict[str, Any],
+                            rna_records: Sequence[Any], cds_records: Sequence[Any],
+                            protein_records: Sequence[Any]) -> Dict[str, Any]:
+    acc = str(_dict_get_ci(tx, "accessionVersion", "accession", default="") or "")
+    name = str(_dict_get_ci(tx, "name", "description", default="") or "")
+    tx_type = str(_dict_get_ci(tx, "type", "transcriptType", default="") or "")
+    select = str(_dict_get_ci(tx, "selectCategory", "select_category", default="") or "")
+    rna = _record_by_accession(rna_records, acc)
+    reasons = []
+    hard = []
+    score = 0.0
+    if rna is None:
+        hard.append("RNA FASTA record not found")
+        rna_seq = ""
+    else:
+        rna_seq = str(rna.seq).upper().replace("U", "T")
+        score += 5
+    suspicious_text = " ".join([acc, name, tx_type, select, str(getattr(rna, "description", ""))])
+    if SUSPICIOUS_REFERENCE_RE.search(suspicious_text):
+        hard.append("partial/incomplete/pseudogene-like annotation text")
+    if acc.startswith("NM_"):
+        score += 25
+    elif acc.startswith("XM_"):
+        score += 12
+    elif acc.startswith("NR_") or acc.startswith("XR_"):
+        hard.append("noncoding RefSeq transcript")
+    if "protein" in tx_type.lower() or "coding" in tx_type.lower():
+        score += 8
+    if "mane" in select.lower() or "select" in select.lower():
+        score += 15
+    if rna_seq and set(rna_seq) - set("ACGT"):
+        hard.append("RNA contains ambiguous/non-ACGT bases")
+
+    derived = _derive_coding_exons(tx, rna_seq) if rna_seq else {"ok": False, "reason": "no RNA"}
+    if not derived.get("ok"):
+        hard.append("exon/CDS mapping failed: " + str(derived.get("reason", "unknown")))
+        cds_seq = ""
+    else:
+        cds_seq = str(derived["derived_cds"]).upper()
+        score += 20
+        if not derived.get("partition_adjusted"):
+            score += 6
+        else:
+            reasons.append(f"tiny transcript/genome exon partition adjustment {derived.get('partition_delta')} nt")
+
+    if cds_seq:
+        if set(cds_seq) - set("ACGT"):
+            hard.append("CDS contains ambiguous/non-ACGT bases")
+        if len(cds_seq) % 3:
+            hard.append("CDS length is not divisible by three")
+        prot_from_cds = str(Seq(cds_seq).translate()) if len(cds_seq) % 3 == 0 else ""
+        internal_stops = [i + 1 for i, aa in enumerate(prot_from_cds[:-1]) if aa == "*"]
+        if internal_stops:
+            hard.append(f"internal stop codon(s): {internal_stops[:8]}")
+        if cds_seq.startswith("ATG"):
+            score += 5
+        else:
+            reasons.append("CDS does not begin with ATG")
+        if prot_from_cds.endswith("*"):
+            score += 5
+        else:
+            reasons.append("CDS has no terminal stop codon")
+        # Require consistency with a downloaded cds.fna record when available.
+        exact_cds = None
+        for r in cds_records:
+            if str(r.seq).upper().replace("U", "T") == cds_seq:
+                exact_cds = r
+                break
+        if cds_records and exact_cds is None:
+            hard.append("derived transcript CDS does not match any downloaded cds.fna sequence")
+        elif exact_cds is not None:
+            score += 8
+        protein_acc = ""
+        pobj = _dict_get_ci(tx, "protein", default={})
+        if isinstance(pobj, dict):
+            protein_acc = str(_dict_get_ci(pobj, "accessionVersion", "accession", default="") or "")
+        prec = _record_by_accession(protein_records, protein_acc) if protein_acc else None
+        if prec is not None and prot_from_cds:
+            pseq = str(prec.seq).upper().rstrip("*")
+            tr = prot_from_cds.rstrip("*")
+            if pseq == tr:
+                score += 8
+            else:
+                # A one-AA discrepancy can reflect alternative treatment of terminal codons,
+                # but a larger discrepancy makes this a poor coordinate anchor.
+                if abs(len(pseq) - len(tr)) > 1 or pseq[:min(len(pseq), len(tr))] != tr[:min(len(pseq), len(tr))]:
+                    hard.append("protein FASTA is inconsistent with translated CDS")
+    gene_id = _as_int(_dict_get_ci(gene_row, "geneId", "gene_id", default=None))
+    symbol = str(_dict_get_ci(gene_row, "symbol", default="") or "")
+    taxid = _as_int(_dict_get_ci(gene_row, "taxId", "tax_id", default=None))
+    taxname = str(_dict_get_ci(gene_row, "taxname", "taxName", default="") or "")
+    gene_type = str(_dict_get_ci(gene_row, "type", "geneType", default="") or "")
+    if gene_type and "protein" not in gene_type.lower() and "coding" not in gene_type.lower():
+        hard.append(f"gene type is not protein-coding ({gene_type})")
+    return {
+        "gene_id": gene_id,
+        "symbol": symbol,
+        "tax_id": taxid,
+        "taxname": taxname,
+        "gene_type": gene_type,
+        "transcript_accession": acc,
+        "transcript_name": name,
+        "transcript_type": tx_type,
+        "select_category": select,
+        "score": score,
+        "accepted": not hard,
+        "reject_reasons": "; ".join(hard),
+        "qc_notes": "; ".join(reasons),
+        "rna_sequence": rna_seq,
+        "cds_sequence": cds_seq,
+        "derived": derived,
+    }
+
+
+def download_and_qc_gene_package(gene: str, species: str, datasets_exe: str,
+                                 workdir: Path, *, gene_id: Optional[int] = None) -> List[Dict[str, Any]]:
+    """Download a small gene package, inspect it in-place, then delete the ZIP."""
+    workdir.mkdir(parents=True, exist_ok=True)
+    key = safe_name(f"{gene}_{species}_{gene_id or 'symbol'}")
+    zpath = workdir / f"{key}.zip"
+    zpath.unlink(missing_ok=True)
+    if gene_id:
+        cmd = [datasets_exe, "download", "gene", "gene-id", str(gene_id)]
+    else:
+        cmd = [datasets_exe, "download", "gene", "symbol", gene, "--taxon", species]
+    cmd += ["--include", "gene,rna,cds,protein,product-report", "--filename", str(zpath), "--no-progressbar"]
+    cp = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, check=False)
+    if cp.returncode != 0 or not _zip_is_valid(zpath):
+        zpath.unlink(missing_ok=True)
+        logging.debug("Gene package unavailable for %s in %s: %s", gene, species, (cp.stderr or "")[-1000:])
+        return []
+    try:
+        with zipfile.ZipFile(zpath) as zf:
+            product_txt = _read_zip_text(zf, "product_report.jsonl")
+            data_txt = _read_zip_text(zf, "data_report.jsonl")
+            rna_records = _parse_fasta_text(_read_zip_text(zf, "rna.fna"))
+            cds_records = _parse_fasta_text(_read_zip_text(zf, "cds.fna"))
+            protein_records = _parse_fasta_text(_read_zip_text(zf, "protein.faa"))
+            gene_records = _parse_fasta_text(_read_zip_text(zf, "gene.fna"))
+        product_rows = _iter_report_objects(product_txt) if product_txt.strip() else []
+        if not product_rows and data_txt.strip():
+            product_rows = _iter_report_objects(data_txt)
+        candidates = []
+        for grow, tx in _normalize_transcripts(product_rows):
+            q = qc_transcript_candidate(grow, tx, rna_records, cds_records, protein_records)
+            # Enforce exact requested symbol when NCBI returned multiple loci/aliases.
+            if q["symbol"] and q["symbol"].lower() != gene.lower():
+                q["accepted"] = False
+                q["reject_reasons"] = (q["reject_reasons"] + "; " if q["reject_reasons"] else "") + \
+                                      f"symbol mismatch ({q['symbol']})"
+            q["query_species"] = species
+            q["gene_records"] = gene_records
+            candidates.append(q)
+        return candidates
+    finally:
+        zpath.unlink(missing_ok=True)
+
+
+def _gene_summary_rows(gene_id: int, datasets_exe: str, ortholog_all: bool = False) -> List[Dict[str, Any]]:
+    args = ["summary", "gene", "gene-id", str(gene_id)]
+    if ortholog_all:
+        args += ["--ortholog", "all"]
+    return datasets_json(datasets_exe, args, retries=2, allow_failure=True)
+
+
+def _gene_summary_brief(rec: Dict[str, Any]) -> Dict[str, Any]:
+    return {
+        "gene_id": _as_int(_recursive_first(rec, ["geneId", "gene_id"], None)),
+        "symbol": str(_recursive_first(rec, ["symbol"], "") or ""),
+        "tax_id": _as_int(_recursive_first(rec, ["taxId", "tax_id"], None)),
+        "taxname": str(_recursive_first(rec, ["taxname", "taxName", "organismName"], "") or ""),
+        "type": str(_recursive_first(rec, ["type", "geneType"], "") or ""),
+    }
+
+
+def fetch_taxonomy_records(taxids: Sequence[int], datasets_exe: str) -> Dict[int, Dict[str, Any]]:
+    ids = sorted(set(int(x) for x in taxids if x))
+    out = {}
+    # Keep command lines modest. NCBI accepts comma-separated taxonomy identifiers.
+    for i in range(0, len(ids), 100):
+        chunk = ids[i:i + 100]
+        rows = datasets_json(datasets_exe, ["summary", "taxonomy", "taxon", *map(str, chunk)],
+                             retries=2, allow_failure=True)
+        for r in rows:
+            tid = _as_int(_recursive_first(r, ["taxId", "tax_id"], None))
+            if tid:
+                out[tid] = r
+    return out
+
+
+def taxonomy_lineage_from_record(rec: Dict[str, Any]) -> List[int]:
+    tid = _as_int(_recursive_first(rec, ["taxId", "tax_id"], None))
+    parents = _recursive_first(rec, ["parents"], []) or []
+    parents = [_as_int(x) for x in parents]
+    parents = [x for x in parents if x]
+    if len(parents) >= 2 and parents[0] != 1 and parents[-1] == 1:
+        parents.reverse()
+    if tid and (not parents or parents[-1] != tid):
+        parents.append(tid)
+    return parents
+
+
+def taxonomic_distance(a_lineage: Sequence[int], b_lineage: Sequence[int]) -> int:
+    a = list(a_lineage); b = list(b_lineage)
+    common = 0
+    for x, y in zip(a, b):
+        if x != y:
+            break
+        common += 1
+    return (len(a) - common) + (len(b) - common)
+
+
+def nearby_annotated_species_from_parent_taxa(taxon_info: Dict[str, Any], targets: pd.DataFrame,
+                                             datasets_exe: str, max_parents: int = 4,
+                                             limit_per_parent: int = 500) -> List[str]:
+    """Find likely sister/outgroup species when the focal clade has no usable gene annotation."""
+    focal = set(targets["Species Key"].astype(str)) if not targets.empty else set()
+    lineage = list(taxon_info.get("lineage", []))
+    target_id = taxon_info.get("tax_id")
+    if lineage and lineage[-1] == target_id:
+        lineage = lineage[:-1]
+    # Walk from immediate parent outward, avoiding extremely broad root-like nodes unless needed.
+    parents = [x for x in reversed(lineage) if x not in {1, 131567}][:max_parents]
+    out = []
+    for pid in parents:
+        rows = datasets_json(
+            datasets_exe,
+            ["summary", "genome", "taxon", str(pid), "--limit", str(limit_per_parent),
+             "--assembly-version", "current", "--exclude-atypical", "--annotated"],
+            retries=2, allow_failure=True,
+        )
+        parsed = [parse_genome_report(r) for r in rows]
+        parsed = [r for r in parsed if r.get("Organism Name") and r.get("Assembly Accession")]
+        parsed.sort(key=assembly_quality_score, reverse=True)
+        for r in parsed:
+            sp = r.get("Species Key") or species_key(r.get("Organism Name", ""))
+            if sp and sp not in focal and sp not in out:
+                out.append(sp)
+        if out:
+            # The first parent level with sisters is the phylogenetically most useful pool.
+            break
+    return out
+
+
+def _reference_species_candidates(targets: pd.DataFrame, n: int) -> List[str]:
+    if targets.empty:
+        return []
+    d = targets.sort_values("Assembly QC Score", ascending=False) if "Assembly QC Score" in targets.columns else targets
+    out = []
+    for sp in d["Species Key"].astype(str):
+        if sp and sp not in out:
+            out.append(sp)
+        if len(out) >= n:
+            break
+    return out
+
+
+def _save_reference_candidate(q: Dict[str, Any], refdir: Path, ref_index: int, primary: bool = False) -> Dict[str, Any]:
+    species = q.get("taxname") or q.get("query_species") or f"taxid_{q.get('tax_id')}"
+    d = refdir / f"R{ref_index:02d}_{safe_name(species)}"
+    d.mkdir(parents=True, exist_ok=True)
+    tx = q["transcript_accession"]
+    coding = q["derived"]["coding_exons"]
+    full = q["derived"]["full_exons"]
+    with open(d / "coding_exons.fa", "w") as f:
+        for j, ex in enumerate(coding, 1):
+            f.write(f">exon_{j:03d}|{safe_name(species)}|{tx}|source_exon={ex['index']}\n{ex['sequence']}\n")
+    with open(d / "transcript_exons.fa", "w") as f:
+        for ex in full:
+            f.write(f">transcript_exon_{ex['index']:03d}|{safe_name(species)}|{tx}\n{ex['sequence']}\n")
+    (d / "rna.fna").write_text(f">{tx}|{species}\n{q['rna_sequence']}\n")
+    (d / "cds.fna").write_text(f">{tx}|{species}|CDS\n{q['cds_sequence']}\n")
+    grecs = q.get("gene_records") or []
+    if grecs:
+        with open(d / "gene.fna", "w") as f:
+            SeqIO.write(grecs, f, "fasta")
+    meta = {k: v for k, v in q.items() if k not in {"rna_sequence", "cds_sequence", "derived", "gene_records"}}
+    meta.update({
+        "primary_reference": primary,
+        "reference_directory": str(d),
+        "coding_exon_count": len(coding),
+        "cds_length": len(q["cds_sequence"]),
+        "genomic_accession": q["derived"].get("genomic_accession", ""),
+        "orientation": q["derived"].get("orientation", ""),
+    })
+    (d / "metadata.json").write_text(json.dumps(meta, indent=2, default=str))
+    return meta
+
+
+def select_reference_panel(gene: str, taxon_info: Dict[str, Any], targets: pd.DataFrame,
+                           datasets_exe: str, outdir: Path, *, num_references: int = 3,
+                           candidate_species: int = 12,
+                           explicit_species: Optional[Sequence[str]] = None) -> Dict[str, Any]:
+    """Select one primary coordinate reference and optional rescue references.
+
+    Primary preference is the closest high-quality species outside the target clade when NCBI
+    ortholog metadata is available. This avoids anchoring a gene-loss survey to a possibly
+    disrupted member of the focal clade. A high-quality internal ortholog is the fallback.
+    """
+    refdir = outdir / "references"
+    tmpdir = outdir / "cache" / "gene_packages"
+    refdir.mkdir(parents=True, exist_ok=True); tmpdir.mkdir(parents=True, exist_ok=True)
+    all_qc: List[Dict[str, Any]] = []
+    species_order = list(explicit_species or []) + _reference_species_candidates(targets, candidate_species)
+    species_order = list(dict.fromkeys([x for x in species_order if x]))
+    anchor_good = None
+    for sp in species_order:
+        qs = download_and_qc_gene_package(gene, sp, datasets_exe, tmpdir)
+        all_qc.extend(qs)
+        good = sorted([q for q in qs if q.get("accepted")], key=lambda q: q.get("score", 0), reverse=True)
+        if good and anchor_good is None:
+            anchor_good = good[0]
+        if len([q for q in all_qc if q.get("accepted")]) >= max(3, num_references):
+            break
+    if anchor_good is None:
+        # The focal taxon may contain only unannotated or degraded loci. Search the nearest parent
+        # clade(s) for annotated sister/outgroup genomes instead of silently falling back to human.
+        nearby = nearby_annotated_species_from_parent_taxa(taxon_info, targets, datasets_exe)
+        for sp in nearby[:max(12, candidate_species)]:
+            qs = download_and_qc_gene_package(gene, sp, datasets_exe, tmpdir)
+            all_qc.extend(qs)
+            good = sorted([q for q in qs if q.get("accepted")], key=lambda q: q.get("score", 0), reverse=True)
+            if good:
+                anchor_good = good[0]
+                break
+    if anchor_good is None:
+        # Persist whatever rejection information was obtained before failing.
+        qc_rows = [{k: v for k, v in q.items() if k not in {"rna_sequence", "cds_sequence", "derived", "gene_records"}} for q in all_qc]
+        pd.DataFrame(qc_rows).to_csv(refdir / "reference_candidate_qc.tsv", sep="\t", index=False)
+        pd.DataFrame(qc_rows).to_csv(refdir / "rejected_reference_candidates.tsv", sep="\t", index=False)
+        raise RuntimeError(
+            f"No high-quality protein-coding {gene} transcript could be obtained from the focal "
+            f"taxon or nearby annotated sister/outgroup species. Use --reference-species to provide "
+            "a known close species and inspect references/reference_candidate_qc.tsv."
+        )
+
+    # Expand through the NCBI ortholog set when supported (principally vertebrates/insects).
+    ortholog_brief = []
+    gid = anchor_good.get("gene_id")
+    if gid:
+        for r in _gene_summary_rows(gid, datasets_exe, ortholog_all=True):
+            b = _gene_summary_brief(r)
+            if b.get("gene_id") and b.get("tax_id"):
+                ortholog_brief.append(b)
+    # Fetch taxonomy for anchor/ortholog candidates to rank phylogenetic closeness.
+    taxids = [b["tax_id"] for b in ortholog_brief if b.get("tax_id")]
+    taxids += [q.get("tax_id") for q in all_qc if q.get("tax_id")]
+    taxrecs = fetch_taxonomy_records([x for x in taxids if x], datasets_exe)
+    target_lineage = list(taxon_info.get("lineage", []))
+    target_id = taxon_info["tax_id"]
+
+    def decorate(q):
+        rec = taxrecs.get(q.get("tax_id"))
+        lin = taxonomy_lineage_from_record(rec) if rec else []
+        q["taxonomic_distance"] = taxonomic_distance(target_lineage, lin) if lin else 10**6
+        q["inside_target_taxon"] = target_id in lin if lin else (q.get("query_species") in set(targets["Species Key"].astype(str)))
+        return q
+    for q in all_qc:
+        decorate(q)
+
+    # Try several closest ortholog species that were not already inspected.
+    known_taxids = {q.get("tax_id") for q in all_qc if q.get("tax_id")}
+    ortho_rank = []
+    for b in ortholog_brief:
+        if b["tax_id"] in known_taxids:
+            continue
+        rec = taxrecs.get(b["tax_id"])
+        lin = taxonomy_lineage_from_record(rec) if rec else []
+        dist = taxonomic_distance(target_lineage, lin) if lin else 10**6
+        inside = target_id in lin if lin else False
+        ortho_rank.append((inside, dist, b))
+    # Closest external candidates first, then additional internal candidates.
+    ortho_rank.sort(key=lambda x: (x[0], x[1], x[2].get("taxname", "")))
+    for inside, dist, b in ortho_rank[:max(8, candidate_species)]:
+        sp = b.get("taxname")
+        if not sp:
+            continue
+        qs = download_and_qc_gene_package(gene, sp, datasets_exe, tmpdir, gene_id=b.get("gene_id"))
+        for q in qs:
+            decorate(q)
+        all_qc.extend(qs)
+        good_count = len([q for q in all_qc if q.get("accepted")])
+        external_count = len([q for q in all_qc if q.get("accepted") and not q.get("inside_target_taxon")])
+        if good_count >= num_references + 2 and external_count >= 1:
+            break
+
+    # Length-outlier screen among accepted records.
+    accepted = [q for q in all_qc if q.get("accepted") and q.get("cds_sequence")]
+    medlen = statistics.median([len(q["cds_sequence"]) for q in accepted]) if accepted else 0
+    for q in accepted:
+        ratio = len(q["cds_sequence"]) / medlen if medlen else 1.0
+        q["cds_length_ratio_to_median"] = ratio
+        if ratio < 0.65 or ratio > 1.50:
+            q["accepted"] = False
+            q["reject_reasons"] = (q.get("reject_reasons", "") + "; " if q.get("reject_reasons") else "") + \
+                                  f"strong CDS length outlier ({ratio:.3f}x median)"
+
+    accepted = [q for q in all_qc if q.get("accepted")]
+    if not accepted:
+        raise RuntimeError("All candidate reference transcripts failed the final ortholog/reference QC screen")
+    # De-duplicate species/transcript entries.
+    uniq = {}
+    for q in accepted:
+        key = (q.get("tax_id"), q.get("transcript_accession"))
+        if key not in uniq or q.get("score", 0) > uniq[key].get("score", 0):
+            uniq[key] = q
+    accepted = list(uniq.values())
+    external = sorted([q for q in accepted if not q.get("inside_target_taxon")],
+                      key=lambda q: (q.get("taxonomic_distance", 10**6), -q.get("score", 0)))
+    internal = sorted([q for q in accepted if q.get("inside_target_taxon")],
+                      key=lambda q: (-q.get("score", 0), q.get("taxonomic_distance", 10**6)))
+    primary = external[0] if external else internal[0]
+    selected = [primary]
+    # Add a strong internal representative, then other close non-redundant candidates.
+    for pool in (internal, external, sorted(accepted, key=lambda q: (q.get("taxonomic_distance", 10**6), -q.get("score", 0)))):
+        for q in pool:
+            if q is primary or q in selected:
+                continue
+            if (q.get("tax_id"), q.get("transcript_accession")) in {
+                (x.get("tax_id"), x.get("transcript_accession")) for x in selected
+            }:
+                continue
+            selected.append(q)
+            if len(selected) >= max(1, num_references):
+                break
+        if len(selected) >= max(1, num_references):
+            break
+
+    # Persist transparent QC audit.
+    qc_rows = []
+    for q in all_qc:
+        qc_rows.append({k: v for k, v in q.items() if k not in {"rna_sequence", "cds_sequence", "derived", "gene_records"}})
+    pd.DataFrame(qc_rows).to_csv(refdir / "reference_candidate_qc.tsv", sep="\t", index=False)
+    pd.DataFrame([r for r in qc_rows if not r.get("accepted")]).to_csv(
+        refdir / "rejected_reference_candidates.tsv", sep="\t", index=False)
+
+    manifest = []
+    for i, q in enumerate(selected, 1):
+        manifest.append(_save_reference_candidate(q, refdir, i, primary=(i == 1)))
+    mdf = pd.DataFrame(manifest)
+    mdf.to_csv(refdir / "reference_manifest.tsv", sep="\t", index=False)
+
+    # Copy primary coding exons to stable filenames expected by the analysis engine.
+    primary_dir = Path(manifest[0]["reference_directory"])
+    primary_exons = outdir / "reference_exons.fa"
+    shutil.copy2(primary_dir / "coding_exons.fa", primary_exons)
+    primary_cds = outdir / "reference_cds.fa"
+    shutil.copy2(primary_dir / "cds.fna", primary_cds)
+    # Combined rescue query. Query IDs are deliberately namespaced by reference and exon.
+    rescue = outdir / "references" / "discovery_queries.fa"
+    with open(rescue, "w") as out:
+        for i, meta in enumerate(manifest, 1):
+            d = Path(meta["reference_directory"])
+            for j, rec in enumerate(SeqIO.parse(str(d / "coding_exons.fa"), "fasta"), 1):
+                out.write(f">R{i:02d}|exon_{j:03d}|{safe_name(meta.get('taxname') or meta.get('query_species',''))}|{meta.get('transcript_accession','')}\n{str(rec.seq).upper()}\n")
+    return {
+        "manifest": manifest,
+        "primary": manifest[0],
+        "primary_exons": primary_exons,
+        "primary_cds": primary_cds,
+        "discovery_queries": rescue,
+    }
+
+
+def taxonomy_tree_from_targets(taxon_info: Dict[str, Any], targets: pd.DataFrame,
+                               datasets_exe: str, outpath: Path) -> Path:
+    """Build an NCBI Taxonomy-derived topology with species-key tips, no branch lengths."""
+    pairs = []
+    if "Organism TaxID" in targets.columns:
+        for sp, g in targets.groupby("Species Key"):
+            tids = [_as_int(x) for x in g["Organism TaxID"].tolist()]
+            tids = [x for x in tids if x]
+            if tids:
+                pairs.append((str(sp), Counter(tids).most_common(1)[0][0]))
+    if not pairs:
+        # Still produce a syntactically valid star tree so reporting can proceed.
+        tips = sorted(set(targets["Species Key"].astype(str)))
+        outpath.write_text("(" + ",".join("'" + x.replace("'", "''") + "'" for x in tips) + ")'" +
+                           str(taxon_info.get("name", "target")) .replace("'", "''") + "';\n")
+        return outpath
+    recs = fetch_taxonomy_records([tid for _, tid in pairs], datasets_exe)
+    target_id = taxon_info["tax_id"]
+    paths = {}
+    for sp, tid in pairs:
+        rec = recs.get(tid)
+        lin = taxonomy_lineage_from_record(rec) if rec else []
+        if target_id in lin:
+            lin = lin[lin.index(target_id):]
+        else:
+            lin = [target_id, tid] if tid != target_id else [target_id]
+        if not lin or lin[-1] != tid:
+            lin.append(tid)
+        paths[sp] = lin
+    children: Dict[int, set] = defaultdict(set)
+    tip_by_taxid: Dict[int, str] = {}
+    for sp, lin in paths.items():
+        for a, b in zip(lin, lin[1:]):
+            children[a].add(b)
+        tip_by_taxid[lin[-1]] = sp
+
+    def qname(x: str) -> str:
+        return "'" + str(x).replace("'", "''") + "'"
+    def render(node: int) -> str:
+        kids = sorted(children.get(node, []))
+        if not kids:
+            return qname(tip_by_taxid.get(node, f"taxid_{node}"))
+        rendered = [render(k) for k in kids]
+        # If this node is itself a sampled species and also has descendants, add it as a tip.
+        if node in tip_by_taxid:
+            rendered.append(qname(tip_by_taxid[node]))
+        label = safe_name(taxon_info["name"]) if node == target_id else f"taxid_{node}"
+        return "(" + ",".join(rendered) + ")" + label
+    outpath.parent.mkdir(parents=True, exist_ok=True)
+    outpath.write_text(render(target_id) + ";\n")
+    return outpath
+
+
+def available_disk_bytes(path: Path) -> int:
+    path.mkdir(parents=True, exist_ok=True)
+    return shutil.disk_usage(path).free
+
+
+def ensure_disk_headroom(path: Path, expected_genome_bases: Optional[int], min_free_gb: float) -> None:
+    free = available_disk_bytes(path)
+    base_floor = int(max(0.0, min_free_gb) * (1024 ** 3))
+    # Genome FASTA is approximately one byte/base plus headers/newlines. During download/extract,
+    # allow room for both compressed package and extracted file plus a safety cushion.
+    dynamic = int((expected_genome_bases or 0) * 1.8 + 1.0 * (1024 ** 3))
+    need = max(base_floor, dynamic)
+    if free < need:
+        raise RuntimeError(
+            f"insufficient free disk space: {free / 1024**3:.2f} GiB available; "
+            f"at least {need / 1024**3:.2f} GiB required for this assembly"
+        )
+
+
+# -----------------------------------------------------------------------------
+# Reference exons / CDS map
+# -----------------------------------------------------------------------------
+
+@dataclass
+class RefExon:
+    exon: str
+    index: int
+    seq: str
+    length: int
+    cds_start: int   # 1-based inclusive
+    cds_end: int     # 1-based inclusive
+    phase_at_start: int
+
+
+def load_reference_exons(path: Path) -> Tuple[List[RefExon], str]:
+    records = list(SeqIO.parse(str(path), "fasta"))
+    if not records:
+        raise ValueError(f"No FASTA records found in {path}")
+
+    def exon_num(rec_id: str, fallback: int) -> int:
+        m = re.search(r"(?:exon[_-]?)?(\d+)$", rec_id, re.I)
+        return int(m.group(1)) if m else fallback
+
+    tmp = []
+    for i, r in enumerate(records, 1):
+        seq = str(r.seq).upper().replace("U", "T")
+        bad = sorted(set(seq) - set("ACGTN"))
+        if bad:
+            raise ValueError(f"Unexpected characters in {r.id}: {bad}")
+        tmp.append((exon_num(r.id, i), r.id, seq))
+    tmp.sort(key=lambda x: x[0])
+
+    exons: List[RefExon] = []
+    offset = 0
+    for idx, (_, rid, seq) in enumerate(tmp, 1):
+        exons.append(RefExon(
+            exon=rid,
+            index=idx,
+            seq=seq,
+            length=len(seq),
+            cds_start=offset + 1,
+            cds_end=offset + len(seq),
+            phase_at_start=offset % 3,
+        ))
+        offset += len(seq)
+
+    cds = "".join(e.seq for e in exons)
+    if len(cds) % 3 != 0:
+        logging.warning("Concatenated reference exons are not divisible by 3: %d nt", len(cds))
+    protein = str(Seq(cds).translate())
+    internal_stops = [i + 1 for i, aa in enumerate(protein[:-1]) if aa == "*"]
+    if internal_stops:
+        logging.warning("Reference CDS contains internal stops at codons: %s", internal_stops)
+    logging.info("Reference: %d exons, %d nt, %d codons, terminal AA=%s",
+                 len(exons), len(cds), len(cds)//3, protein[-1] if protein else "NA")
+    return exons, cds
+
+
+def ref_cds_pos(exon: RefExon, exon_pos: int) -> int:
+    return exon.cds_start + exon_pos - 1
+
+
+def codon_of_cds_pos(cds_pos: int) -> Tuple[int, int]:
+    return (cds_pos - 1)//3 + 1, (cds_pos - 1) % 3 + 1
+
+
+# -----------------------------------------------------------------------------
+# Target table and genome acquisition
+# -----------------------------------------------------------------------------
+
+def load_targets(path: Path, drop_paired_duplicates: bool = False) -> pd.DataFrame:
+    df = pd.read_csv(path, sep="\t", dtype=str).fillna("")
+    required = {"Assembly Accession", "Organism Name"}
+    missing = required - set(df.columns)
+    if missing:
+        raise ValueError(f"Target TSV missing columns: {sorted(missing)}")
+    if "Species Key" not in df.columns:
+        df["Species Key"] = df["Organism Name"].map(species_key)
+    if drop_paired_duplicates and "Assembly Paired Assembly Accession" in df.columns:
+        # Prefer GCF over GCA for paired GenBank/RefSeq representations.
+        accset = set(df["Assembly Accession"])
+        drop = []
+        for i, row in df.iterrows():
+            acc = row["Assembly Accession"]
+            pair = row.get("Assembly Paired Assembly Accession", "")
+            if acc.startswith("GCA_") and pair.startswith("GCF_") and pair in accset:
+                drop.append(i)
+        if drop:
+            logging.info("Dropping %d paired GCA records because matching GCF records are present", len(drop))
+            df = df.drop(index=drop).reset_index(drop=True)
+    return df
+
+
+def load_genome_map(path: Optional[Path]) -> Dict[str, Path]:
+    if not path:
+        return {}
+    df = pd.read_csv(path, sep="\t", dtype=str)
+    if not {"Assembly Accession", "Genome FASTA"}.issubset(df.columns):
+        raise ValueError("--genome-map must contain 'Assembly Accession' and 'Genome FASTA' columns")
+    return {r["Assembly Accession"]: Path(r["Genome FASTA"]).expanduser().resolve()
+            for _, r in df.iterrows()}
+
+
+def find_genomic_fna(root: Path) -> Optional[Path]:
+    candidates = list(root.rglob("*.fna")) + list(root.rglob("*.fa")) + list(root.rglob("*.fasta"))
+    if not candidates:
+        return None
+    # Prefer NCBI genomic naming, then largest FASTA.
+    genomic = [p for p in candidates if "genomic" in p.name.lower()]
+    cands = genomic or candidates
+    return max(cands, key=lambda p: p.stat().st_size)
+
+
+def _zip_is_valid(path: Path) -> bool:
+    """Return True only for a non-trivial, readable ZIP archive."""
+    try:
+        return path.exists() and path.stat().st_size > 1000 and zipfile.is_zipfile(path)
+    except OSError:
+        return False
+
+
+def _ncbi_ftp_base(accession: str) -> str:
+    """
+    Convert GCA_041121725.1 -> 
+    https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/041/121/725/
+    """
+    m = re.fullmatch(r"(GC[AF])_(\d{9})\.(\d+)", accession)
+    if not m:
+        raise ValueError(f"Unrecognized assembly accession format: {accession}")
+    prefix, digits, _version = m.groups()
+    return (
+        f"https://ftp.ncbi.nlm.nih.gov/genomes/all/{prefix}/"
+        f"{digits[0:3]}/{digits[3:6]}/{digits[6:9]}/"
+    )
+
+
+def _url_text(url: str, timeout: int = 90) -> str:
+    req = urllib.request.Request(
+        url,
+        headers={"User-Agent": "gene-taxon-comparative-pipeline/2.0.0"}
+    )
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return r.read().decode("utf-8", errors="replace")
+
+
+def _download_url(url: str, dest: Path, timeout: int = 180) -> None:
+    """Stream an HTTP/HTTPS file to disk without loading it into memory."""
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    tmp = dest.with_suffix(dest.suffix + ".part")
+    if tmp.exists():
+        tmp.unlink()
+
+    req = urllib.request.Request(
+        url,
+        headers={"User-Agent": "gene-taxon-comparative-pipeline/2.0.0"}
+    )
+    with urllib.request.urlopen(req, timeout=timeout) as r, open(tmp, "wb") as out:
+        shutil.copyfileobj(r, out, length=16 * 1024 * 1024)
+    tmp.replace(dest)
+
+
+def download_genome_from_ftp(accession: str, adir: Path,
+                             retries: int = 3, backoff: float = 20.0) -> Path:
+    """
+    Fallback downloader using the official NCBI genomes/all HTTPS tree.
+
+    This is intentionally independent of the Datasets API. It is useful when
+    `datasets download` fails transiently even though the assembly is valid.
+    """
+    base = _ncbi_ftp_base(accession)
+    last_error: Optional[Exception] = None
+
+    for attempt in range(1, retries + 1):
+        try:
+            listing = _url_text(base)
+
+            # NCBI assembly directory is normally ACCESSION_ASSEMBLYNAME/
+            hrefs = re.findall(r'href=["\']([^"\']+/)["\']', listing, flags=re.I)
+            candidates = [
+                urllib.parse.unquote(h).rstrip("/")
+                for h in hrefs
+                if urllib.parse.unquote(h).rstrip("/").startswith(accession + "_")
+            ]
+            if not candidates:
+                raise RuntimeError(
+                    f"NCBI FTP directory found, but no assembly directory starts with {accession}_ at {base}"
+                )
+
+            assembly_dir = sorted(candidates)[0]
+            assembly_url = urllib.parse.urljoin(base, assembly_dir + "/")
+            files_html = _url_text(assembly_url)
+
+            file_hrefs = re.findall(r'href=["\']([^"\']+)["\']', files_html, flags=re.I)
+            genomic = [
+                urllib.parse.unquote(h)
+                for h in file_hrefs
+                if urllib.parse.unquote(h).endswith("_genomic.fna.gz")
+                and not urllib.parse.unquote(h).endswith("_rna_from_genomic.fna.gz")
+            ]
+            if not genomic:
+                raise RuntimeError(
+                    f"No *_genomic.fna.gz file listed for {accession} at {assembly_url}"
+                )
+
+            gz_name = sorted(genomic)[0]
+            gz_url = urllib.parse.urljoin(assembly_url, gz_name)
+            gz_path = adir / gz_name
+            fna_path = adir / gz_name[:-3]
+
+            logging.warning(
+                "Falling back to NCBI genomes FTP/HTTPS for %s: %s",
+                accession, gz_url
+            )
+
+            if not gz_path.exists() or gz_path.stat().st_size == 0:
+                _download_url(gz_url, gz_path)
+
+            tmp_fna = fna_path.with_suffix(fna_path.suffix + ".part")
+            if tmp_fna.exists():
+                tmp_fna.unlink()
+            with gzip.open(gz_path, "rb") as inp, open(tmp_fna, "wb") as out:
+                shutil.copyfileobj(inp, out, length=16 * 1024 * 1024)
+            tmp_fna.replace(fna_path)
+
+            if not fna_path.exists() or fna_path.stat().st_size == 0:
+                raise RuntimeError(f"FTP FASTA decompression produced an empty file for {accession}")
+
+            # Keep only the decompressed FASTA unless the user wants to inspect the cache.
+            try:
+                gz_path.unlink()
+            except OSError:
+                pass
+
+            return fna_path
+
+        except Exception as e:
+            last_error = e
+            if attempt < retries:
+                delay = backoff * attempt
+                logging.warning(
+                    "FTP fallback attempt %d/%d failed for %s: %s. Retrying in %.0f s",
+                    attempt, retries, accession, e, delay
+                )
+                time.sleep(delay)
+
+    raise RuntimeError(
+        f"NCBI FTP fallback failed for {accession} after {retries} attempts: {last_error}"
+    )
+
+
+def download_genome(accession: str, cache_dir: Path, datasets_exe: str,
+                    retries: int = 4, backoff: float = 15.0,
+                    ftp_fallback: bool = True) -> Path:
+    """
+    Download an assembly robustly.
+
+    Strategy:
+      1. Reuse a completed cached FASTA.
+      2. Retry `datasets download` several times with exponential-ish backoff.
+      3. Delete partial/corrupt ZIPs between attempts.
+      4. Capture and log the real NCBI stderr message.
+      5. Fall back to the official NCBI genomes FTP/HTTPS hierarchy.
+    """
+    adir = cache_dir / safe_name(accession)
+    adir.mkdir(parents=True, exist_ok=True)
+    marker = adir / ".download_complete"
+
+    existing = find_genomic_fna(adir)
+    if existing and existing.exists() and existing.stat().st_size > 0 and marker.exists():
+        return existing
+
+    # If a full FASTA exists from an earlier extraction but the marker was not
+    # written due to a later interruption, it is safe to reuse it.
+    if existing and existing.exists() and existing.stat().st_size > 1_000_000:
+        marker.write_text(str(existing) + "\n")
+        return existing
+
+    zpath = adir / f"{accession}.zip"
+    last_error = ""
+
+    for attempt in range(1, retries + 1):
+        # Never trust a ZIP left behind by a failed datasets invocation.
+        if zpath.exists() and not _zip_is_valid(zpath):
+            try:
+                zpath.unlink()
+            except OSError:
+                pass
+
+        cmd = [
+            datasets_exe, "download", "genome", "accession", accession,
+            "--include", "genome",
+            "--filename", str(zpath),
+            "--no-progressbar",
+        ]
+
+        logging.info(
+            "Downloading %s with NCBI datasets (attempt %d/%d)",
+            accession, attempt, retries
+        )
+
+        cp = subprocess.run(
+            list(map(str, cmd)),
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            check=False,
+            text=True,
+        )
+
+        stderr_text = (cp.stderr or "").strip()
+        stdout_text = (cp.stdout or "").strip()
+
+        if cp.returncode == 0 and _zip_is_valid(zpath):
+            try:
+                with zipfile.ZipFile(zpath) as zf:
+                    zf.extractall(adir)
+                fna = find_genomic_fna(adir)
+                if not fna or not fna.exists() or fna.stat().st_size == 0:
+                    raise RuntimeError(
+                        f"No genomic FASTA found after extracting datasets package for {accession}"
+                    )
+                marker.write_text(str(fna) + "\n")
+                # The extracted FASTA is the working copy. The package ZIP only duplicates
+                # disk usage, so delete it immediately after successful validation.
+                try:
+                    zpath.unlink(missing_ok=True)
+                except OSError:
+                    pass
+                return fna
+            except Exception as e:
+                last_error = f"ZIP extraction/validation failed: {type(e).__name__}: {e}"
+        else:
+            last_error = (
+                f"datasets exit={cp.returncode}; "
+                f"stderr={stderr_text[-3000:] or '<empty>'}; "
+                f"stdout={stdout_text[-1000:] or '<empty>'}"
+            )
+
+        logging.warning(
+            "NCBI datasets download failed for %s on attempt %d/%d: %s",
+            accession, attempt, retries, last_error
+        )
+
+        # A failed invocation can leave a truncated ZIP. Remove it so the next
+        # attempt does not immediately fail with BadZipFile.
+        try:
+            if zpath.exists():
+                zpath.unlink()
+        except OSError:
+            pass
+
+        if attempt < retries:
+            delay = backoff * (2 ** (attempt - 1))
+            logging.info("Retrying %s in %.0f s", accession, delay)
+            time.sleep(delay)
+
+    if ftp_fallback:
+        try:
+            fna = download_genome_from_ftp(
+                accession, adir,
+                retries=max(2, min(3, retries)),
+                backoff=max(10.0, backoff),
+            )
+            marker.write_text(str(fna) + "\n")
+            return fna
+        except Exception as ftp_error:
+            raise RuntimeError(
+                f"Genome download failed for {accession}. "
+                f"Datasets error: {last_error}. "
+                f"FTP fallback error: {ftp_error}"
+            ) from ftp_error
+
+    raise RuntimeError(
+        f"Genome download failed for {accession} after {retries} datasets attempts: {last_error}"
+    )
+
+
+# -----------------------------------------------------------------------------
+# BLAST
+# -----------------------------------------------------------------------------
+
+def run_blast(exons_fasta: Path, genome_fasta: Path, out_gz: Path,
+              blastn_exe: str, threads: int, force: bool = False) -> None:
+    if out_gz.exists() and out_gz.stat().st_size > 20 and not force:
+        return
+    out_gz.parent.mkdir(parents=True, exist_ok=True)
+    tmp = out_gz.with_suffix("")
+    outfmt = "6 " + " ".join(BLAST_COLUMNS)
+    cmd = [
+        blastn_exe,
+        "-task", "blastn",
+        "-query", str(exons_fasta),
+        "-subject", str(genome_fasta),
+        "-out", str(tmp),
+        "-outfmt", outfmt,
+        "-evalue", "1e-3",
+        "-word_size", "9",
+        "-dust", "no",
+        "-soft_masking", "false",
+        "-max_target_seqs", "10000",
+        "-max_hsps", "1000",
+        "-num_threads", str(max(1, threads)),
+    ]
+    run_cmd(cmd)
+    with open(tmp, "rb") as fi, gzip.open(out_gz, "wb", compresslevel=6) as fo:
+        shutil.copyfileobj(fi, fo)
+    tmp.unlink(missing_ok=True)
+
+
+
+def run_blast_sensitive(exons_fasta: Path, genome_fasta: Path, out_gz: Path,
+                        blastn_exe: str, threads: int, force: bool = False) -> None:
+    """Second-pass primary-reference search used only when ordinary recovery is weak."""
+    if out_gz.exists() and out_gz.stat().st_size > 20 and not force:
+        return
+    out_gz.parent.mkdir(parents=True, exist_ok=True)
+    tmp = out_gz.with_suffix("")
+    outfmt = "6 " + " ".join(BLAST_COLUMNS)
+    cmd = [
+        blastn_exe, "-task", "blastn", "-query", str(exons_fasta), "-subject", str(genome_fasta),
+        "-out", str(tmp), "-outfmt", outfmt, "-evalue", "1e-1", "-word_size", "7",
+        "-dust", "no", "-soft_masking", "false", "-max_target_seqs", "20000",
+        "-max_hsps", "2000", "-num_threads", str(max(1, threads)),
+    ]
+    run_cmd(cmd)
+    with open(tmp, "rb") as fi, gzip.open(out_gz, "wb", compresslevel=6) as fo:
+        shutil.copyfileobj(fi, fo)
+    tmp.unlink(missing_ok=True)
+
+
+def rescue_locus_hint(discovery_fasta: Path, genome_fasta: Path, out_gz: Path,
+                       blastn_exe: str, threads: int, max_locus_gap: int,
+                       force: bool = False) -> Optional[Dict[str, Any]]:
+    """Use multiple close orthologs to identify a likely locus without mixing coordinate systems."""
+    if not discovery_fasta.exists() or discovery_fasta.stat().st_size == 0:
+        return None
+    run_blast(discovery_fasta, genome_fasta, out_gz, blastn_exe, threads, force)
+    blast = load_blast(out_gz)
+    if blast.empty:
+        return None
+    seqs = {r.id: str(r.seq).upper() for r in SeqIO.parse(str(discovery_fasta), "fasta")}
+    by_ref: Dict[str, List[str]] = defaultdict(list)
+    for qid in seqs:
+        ref = qid.split("|", 1)[0]
+        by_ref[ref].append(qid)
+    hints = []
+    for ref, ids in by_ref.items():
+        sub = blast[blast.qseqid.isin(ids)].copy()
+        if sub.empty:
+            continue
+        def enum(qid: str, fallback: int) -> int:
+            m = re.search(r"exon_(\d+)", qid)
+            return int(m.group(1)) if m else fallback
+        rex = []
+        offset = 0
+        for i, qid in enumerate(sorted(ids, key=lambda x: enum(x, 10**9)), 1):
+            seq = seqs[qid]
+            rex.append(RefExon(qid, i, seq, len(seq), offset + 1, offset + len(seq), offset % 3))
+            offset += len(seq)
+        cand = locus_candidates(sub, rex, max_locus_gap)
+        if not cand:
+            continue
+        c = cand[0].copy()
+        n = max(1, len(rex))
+        c["reference_panel_id"] = ref
+        c["reference_exons"] = n
+        c["normalized_rescue_score"] = (
+            3.0 * c.get("exon_count", 0) / n +
+            c.get("coverage_sum", 0.0) / n +
+            c.get("order_coherence", 0.0)
+        )
+        hints.append(c)
+    if not hints:
+        return None
+    hints.sort(key=lambda x: (x["normalized_rescue_score"], x.get("score", 0)), reverse=True)
+    return {k: v for k, v in hints[0].items() if k != "indices"}
+
+
+def prioritize_candidates_with_rescue(candidates: List[Dict[str, Any]], hint: Optional[Dict[str, Any]],
+                                      flank: int = 500_000) -> List[Dict[str, Any]]:
+    if not candidates or not hint:
+        return candidates
+    same = []
+    other = []
+    hs = int(hint.get("start", 0)); he = int(hint.get("end", 0))
+    for c in candidates:
+        overlap = c.get("contig") == hint.get("contig") and c.get("strand") == hint.get("strand") and \
+                  int(c.get("end", 0)) >= hs - flank and int(c.get("start", 0)) <= he + flank
+        (same if overlap else other).append(c)
+    return same + other
+
+
+def load_blast(path: Path) -> pd.DataFrame:
+    if not path.exists() or path.stat().st_size == 0:
+        return pd.DataFrame(columns=BLAST_COLUMNS)
+    try:
+        df = pd.read_csv(path, sep="\t", names=BLAST_COLUMNS, header=None,
+                         compression="gzip", dtype={"qseqid": str, "sseqid": str,
+                                                    "qseq": str, "sseq": str})
+    except pd.errors.EmptyDataError:
+        return pd.DataFrame(columns=BLAST_COLUMNS)
+    for c in ["pident", "evalue", "bitscore"]:
+        df[c] = pd.to_numeric(df[c], errors="coerce")
+    for c in ["length", "mismatch", "gapopen", "qstart", "qend", "sstart", "send", "qlen", "slen"]:
+        df[c] = pd.to_numeric(df[c], errors="coerce").fillna(0).astype(int)
+    df["strand"] = df.apply(lambda r: "+" if r.sstart <= r.send else "-", axis=1)
+    df["gmin"] = df[["sstart", "send"]].min(axis=1)
+    df["gmax"] = df[["sstart", "send"]].max(axis=1)
+    return df
+
+
+def union_coverage(intervals: Iterable[Tuple[int, int]], length: int) -> int:
+    ints = sorted((max(1, min(a,b)), min(length, max(a,b))) for a,b in intervals)
+    if not ints:
+        return 0
+    total = 0
+    cs, ce = ints[0]
+    for s,e in ints[1:]:
+        if s <= ce + 1:
+            ce = max(ce, e)
+        else:
+            total += ce - cs + 1
+            cs, ce = s,e
+    total += ce - cs + 1
+    return total
+
+
+def order_coherence(cluster: pd.DataFrame, exon_order: Dict[str, int]) -> float:
+    med = []
+    for q, g in cluster.groupby("qseqid"):
+        if q not in exon_order:
+            continue
+        med.append((exon_order[q], float(statistics.median(((g.sstart + g.send)/2).tolist()))))
+    if len(med) <= 1:
+        return 0.5
+    med.sort()
+    strand = cluster.iloc[0]["strand"]
+    coords = [x[1] for x in med]
+    good = 0
+    tot = 0
+    for a,b in zip(coords, coords[1:]):
+        tot += 1
+        if (strand == "+" and b > a) or (strand == "-" and b < a):
+            good += 1
+    return good/tot if tot else 0.5
+
+
+def locus_candidates(blast: pd.DataFrame, ref_exons: List[RefExon],
+                     max_locus_gap: int = 2_000_000) -> List[Dict[str, Any]]:
+    if blast.empty:
+        return []
+    exon_len = {e.exon: e.length for e in ref_exons}
+    exon_order = {e.exon: e.index for e in ref_exons}
+    candidates = []
+    for (contig, strand), g in blast.groupby(["sseqid", "strand"], sort=False):
+        g = g.sort_values("gmin").copy()
+        clusters = []
+        cur_idx = []
+        cur_end = None
+        for idx, r in g.iterrows():
+            if cur_end is None or r.gmin - cur_end <= max_locus_gap:
+                cur_idx.append(idx)
+                cur_end = max(cur_end or r.gmax, r.gmax)
+            else:
+                clusters.append(cur_idx)
+                cur_idx = [idx]
+                cur_end = r.gmax
+        if cur_idx:
+            clusters.append(cur_idx)
+
+        for ci, idxs in enumerate(clusters, 1):
+            c = g.loc[idxs]
+            cov_by_exon = {}
+            bits_by_exon = {}
+            for q, qg in c.groupby("qseqid"):
+                if q not in exon_len:
+                    continue
+                cov_by_exon[q] = union_coverage(zip(qg.qstart, qg.qend), exon_len[q]) / exon_len[q]
+                bits_by_exon[q] = float(qg.bitscore.max())
+            exon_count = sum(v >= 0.20 for v in cov_by_exon.values())
+            covsum = sum(cov_by_exon.values())
+            coherence = order_coherence(c, exon_order)
+            bits = sum(bits_by_exon.values())
+            score = 1000*exon_count + 500*coherence + 300*covsum + bits/10
+            candidates.append({
+                "candidate_id": f"{contig}:{strand}:{ci}",
+                "contig": contig,
+                "strand": strand,
+                "start": int(c.gmin.min()),
+                "end": int(c.gmax.max()),
+                "span": int(c.gmax.max() - c.gmin.min() + 1),
+                "exon_count": exon_count,
+                "coverage_sum": covsum,
+                "order_coherence": coherence,
+                "bitscore_sum": bits,
+                "score": score,
+                "indices": idxs,
+            })
+    candidates.sort(key=lambda x: x["score"], reverse=True)
+    return candidates
+
+
+# -----------------------------------------------------------------------------
+# FASTA random access and sequence context
+# -----------------------------------------------------------------------------
+
+def get_seq(index, contig: str, start: int, end: int, strand: str = "+") -> str:
+    if contig not in index:
+        return ""
+    rec = index[contig]
+    start = max(1, int(start))
+    end = min(len(rec.seq), int(end))
+    if start > end:
+        return ""
+    seq = str(rec.seq[start-1:end]).upper()
+    return reverse_complement(seq) if strand == "-" else seq
+
+
+def n_stats(seq: str) -> Dict[str, Any]:
+    seq = (seq or "").upper()
+    n = len(seq)
+    ncount = seq.count("N")
+    runs = [len(m.group(0)) for m in re.finditer(r"N+", seq)]
+    return {
+        "length": n,
+        "n_count": ncount,
+        "n_fraction": frac(ncount, n) if n else float("nan"),
+        "n_runs": len(runs),
+        "longest_n_run": max(runs) if runs else 0,
+    }
+
+
+# -----------------------------------------------------------------------------
+# HSP reconstruction
+# -----------------------------------------------------------------------------
+
+def parse_hsp_alignment(row: pd.Series) -> Tuple[Dict[int, Dict[str, Any]], List[Dict[str, Any]]]:
+    """Return per-query-position calls and insertions within one HSP."""
+    qseq = str(row.qseq).upper()
+    sseq = str(row.sseq).upper()
+    qpos = int(row.qstart) - 1
+    scoord = int(row.sstart)
+    sstep = 1 if row.strand == "+" else -1
+    calls: Dict[int, Dict[str, Any]] = {}
+    insertions: List[Dict[str, Any]] = []
+    ins_chars = []
+    ins_coords = []
+    ins_anchor = None
+
+    def flush_ins():
+        nonlocal ins_chars, ins_coords, ins_anchor
+        if ins_chars:
+            seq = "".join(ins_chars)
+            if row.strand == "-":
+                # sseq from BLAST is already oriented to query, so do not reverse complement.
+                pass
+            insertions.append({
+                "anchor_qpos": int(ins_anchor or 0),
+                "sequence": seq,
+                "length": len(seq),
+                "subject_start": min(ins_coords) if ins_coords else None,
+                "subject_end": max(ins_coords) if ins_coords else None,
+                "source": "within_hsp",
+                "bitscore": float(row.bitscore),
+            })
+        ins_chars, ins_coords, ins_anchor = [], [], None
+
+    for qc, sc in zip(qseq, sseq):
+        if qc != "-":
+            flush_ins()
+            qpos += 1
+            call = {
+                "qbase": qc,
+                "sbase": sc,
+                "scoord": None,
+                "bitscore": float(row.bitscore),
+                "pident": float(row.pident),
+                "hsp_qstart": int(row.qstart),
+                "hsp_qend": int(row.qend),
+            }
+            if sc != "-":
+                call["scoord"] = scoord
+                scoord += sstep
+            calls[qpos] = call
+        else:
+            if sc != "-":
+                if ins_anchor is None:
+                    ins_anchor = qpos
+                ins_chars.append(sc)
+                ins_coords.append(scoord)
+                scoord += sstep
+    flush_ins()
+    return calls, insertions
+
+
+def choose_primary_hsps(hsps: pd.DataFrame, exon_len: int) -> pd.DataFrame:
+    if hsps.empty:
+        return hsps
+    chosen = []
+    covered = set()
+    for idx, r in hsps.sort_values(["bitscore", "length"], ascending=False).iterrows():
+        qset = set(range(max(1,int(r.qstart)), min(exon_len,int(r.qend))+1))
+        novel = len(qset - covered)
+        if not qset:
+            continue
+        if novel >= max(5, int(0.15*len(qset))) or not chosen:
+            chosen.append(idx)
+            covered |= qset
+    return hsps.loc[chosen].sort_values("qstart") if chosen else hsps.iloc[0:0]
+
+
+def oriented_subject_gap(prev: pd.Series, cur: pd.Series) -> Tuple[int, Optional[Tuple[int,int]]]:
+    """Gap between two HSPs that are ordered by increasing query coordinate."""
+    if prev.strand != cur.strand or prev.sseqid != cur.sseqid:
+        return -1, None
+    if prev.strand == "+":
+        a = int(prev.send) + 1
+        b = int(cur.sstart) - 1
+    else:
+        a = int(cur.sstart) + 1
+        b = int(prev.send) - 1
+    if b < a:
+        return b-a+1, None
+    return b-a+1, (a,b)
+
+
+def merge_exon_calls(exon: RefExon, hsps: pd.DataFrame, fasta_index, contig: str,
+                     strand: str, large_indel_threshold: int = 20) -> Dict[str, Any]:
+    # Choose highest-bitscore observation at each query position.
+    best_calls: Dict[int, Dict[str, Any]] = {}
+    insertion_map: Dict[Tuple[int,str], Dict[str, Any]] = {}
+    all_hsp_insertions = []
+    for _, row in hsps.iterrows():
+        calls, ins = parse_hsp_alignment(row)
+        for qpos, c in calls.items():
+            if qpos < 1 or qpos > exon.length:
+                continue
+            if qpos not in best_calls or c["bitscore"] > best_calls[qpos]["bitscore"]:
+                best_calls[qpos] = c
+        for x in ins:
+            key = (x["anchor_qpos"], x["sequence"])
+            if key not in insertion_map or x["bitscore"] > insertion_map[key]["bitscore"]:
+                insertion_map[key] = x
+            all_hsp_insertions.append(x)
+
+    primary = choose_primary_hsps(hsps, exon.length)
+    split_events = []
+    if len(primary) >= 2:
+        rows = [r for _,r in primary.iterrows()]
+        for prev, cur in zip(rows, rows[1:]):
+            qgap = int(cur.qstart) - int(prev.qend) - 1
+            sgap, coords = oriented_subject_gap(prev, cur)
+            if sgap < 0:
+                continue
+            delta = sgap - max(0, qgap)
+            if delta >= large_indel_threshold and coords:
+                seq = get_seq(fasta_index, contig, coords[0], coords[1], strand)
+                # Remove the small query-uncovered component conservatively only from length interpretation,
+                # not from sequence, because its exact alignment is unknown.
+                split_events.append({
+                    "kind": "candidate_large_insertion",
+                    "anchor_qpos": int(prev.qend),
+                    "query_gap": qgap,
+                    "subject_gap": sgap,
+                    "delta_length": delta,
+                    "sequence": seq,
+                    "subject_start": coords[0],
+                    "subject_end": coords[1],
+                    "source": "between_hsps",
+                    "confidence": "MEDIUM",
+                })
+            elif -delta >= large_indel_threshold:
+                split_events.append({
+                    "kind": "candidate_large_deletion",
+                    "anchor_qpos": int(prev.qend),
+                    "query_gap": qgap,
+                    "subject_gap": sgap,
+                    "delta_length": delta,
+                    "sequence": "",
+                    "subject_start": None,
+                    "subject_end": None,
+                    "source": "between_hsps",
+                    "confidence": "MEDIUM",
+                })
+
+    # Per-position categories.
+    recovered = 0
+    callable_bases = 0
+    aligned_positions = len(best_calls)
+    matches = 0
+    mismatches = 0
+    n_bases = 0
+    deletion_positions = []
+    substitutions = []
+    genomic_coords = []
+    projected = [None] * exon.length
+    projected_kind = ["missing"] * exon.length
+
+    for p in range(1, exon.length+1):
+        c = best_calls.get(p)
+        if not c:
+            continue
+        s = c["sbase"].upper()
+        q = exon.seq[p-1]
+        if s == "-":
+            deletion_positions.append(p)
+            projected_kind[p-1] = "deletion"
+            continue
+        recovered += 1
+        projected[p-1] = s
+        projected_kind[p-1] = "base"
+        if c.get("scoord") is not None:
+            genomic_coords.append(int(c["scoord"]))
+        if s == "N":
+            n_bases += 1
+        if s in DNA:
+            callable_bases += 1
+            if s == q:
+                matches += 1
+            else:
+                mismatches += 1
+                cdspos = ref_cds_pos(exon, p)
+                codon, codon_pos = codon_of_cds_pos(cdspos)
+                substitutions.append({
+                    "type": "substitution",
+                    "exon": exon.exon,
+                    "exon_index": exon.index,
+                    "exon_pos": p,
+                    "cds_pos": cdspos,
+                    "codon": codon,
+                    "codon_pos": codon_pos,
+                    "ref": q,
+                    "alt": s,
+                    "subject_coord": c.get("scoord"),
+                })
+
+    # contiguous deletion blocks from explicit BLAST gaps
+    del_blocks = []
+    if deletion_positions:
+        s = p0 = deletion_positions[0]
+        for p in deletion_positions[1:]:
+            if p == p0 + 1:
+                p0 = p
+            else:
+                del_blocks.append((s,p0))
+                s = p0 = p
+        del_blocks.append((s,p0))
+
+    # Deduplicate insertions and convert to event-like records.
+    insertions = []
+    for x in insertion_map.values():
+        insertions.append({
+            "kind": "insertion",
+            **x,
+            "confidence": "HIGH" if x["length"] >= 1 else "LOW",
+        })
+    insertions.extend(split_events)
+
+    missing_positions = [p for p in range(1, exon.length+1) if p not in best_calls]
+    missing_blocks = []
+    if missing_positions:
+        s = p0 = missing_positions[0]
+        for p in missing_positions[1:]:
+            if p == p0+1:
+                p0=p
+            else:
+                missing_blocks.append((s,p0)); s=p0=p
+        missing_blocks.append((s,p0))
+
+    coverage = recovered / exon.length
+    aligned_fraction = aligned_positions / exon.length
+    callable_fraction = callable_bases / exon.length
+    identity = matches / (matches+mismatches) if (matches+mismatches) else 0.0
+    n_aligned_fraction = n_bases / recovered if recovered else float("nan")
+
+    return {
+        "exon": exon.exon,
+        "exon_index": exon.index,
+        "exon_length": exon.length,
+        "coverage": coverage,
+        "aligned_fraction": aligned_fraction,
+        "callable_fraction": callable_fraction,
+        "identity": identity,
+        "n_aligned_fraction": n_aligned_fraction,
+        "recovered_bases": recovered,
+        "callable_bases": callable_bases,
+        "aligned_positions": aligned_positions,
+        "matches": matches,
+        "mismatches": mismatches,
+        "projected": projected,
+        "projected_kind": projected_kind,
+        "best_calls": best_calls,
+        "substitutions": substitutions,
+        "deletion_blocks": del_blocks,
+        "insertions": insertions,
+        "missing_blocks": missing_blocks,
+        "genomic_min": min(genomic_coords) if genomic_coords else None,
+        "genomic_max": max(genomic_coords) if genomic_coords else None,
+        "primary_hsps": primary.to_dict(orient="records"),
+    }
+
+
+# -----------------------------------------------------------------------------
+# Confidence, splice motifs, missing exon interpretation
+# -----------------------------------------------------------------------------
+
+def exon_confidence(ex: Dict[str, Any], locus: Dict[str, Any], expected_exons: int) -> Tuple[float, str]:
+    cov = ex["coverage"]
+    ident = ex["identity"]
+    nfrac = ex["n_aligned_fraction"]
+    if pd.isna(nfrac):
+        nfrac = 1.0 if cov == 0 else 0.0
+    coherence = float(locus.get("order_coherence", 0.0))
+    multi = min(1.0, float(locus.get("exon_count", 0))/max(1, expected_exons))
+    score = 0.45*cov + 0.25*ident + 0.15*coherence + 0.10*multi + 0.05*(1-min(1.0,nfrac))
+    return score, confidence_grade(score)
+
+
+def splice_motifs(ex: Dict[str, Any], exon: RefExon, fasta_index, contig: str, strand: str,
+                  n_exons: int) -> Dict[str, Any]:
+    out = {
+        "acceptor": "", "donor": "", "acceptor_status": "NA", "donor_status": "NA",
+        "acceptor_genomic_start": None, "acceptor_genomic_end": None,
+        "donor_genomic_start": None, "donor_genomic_end": None,
+        "acceptor_context": "", "donor_context": "",
+    }
+    if ex["genomic_min"] is None or ex["coverage"] < 0.90:
+        return out
+    gmin, gmax = int(ex["genomic_min"]), int(ex["genomic_max"])
+    # Oriented gene sequence: acceptor is 2 nt immediately 5' of exon; donor is 2 nt immediately 3'.
+    if strand == "+":
+        acc_s, acc_e = gmin-2, gmin-1
+        don_s, don_e = gmax+1, gmax+2
+        acceptor = get_seq(fasta_index, contig, acc_s, acc_e, "+")
+        donor = get_seq(fasta_index, contig, don_s, don_e, "+")
+        acc_center, don_center = gmin, gmax
+    else:
+        acc_s, acc_e = gmax+1, gmax+2
+        don_s, don_e = gmin-2, gmin-1
+        acceptor = get_seq(fasta_index, contig, acc_s, acc_e, "-")
+        donor = get_seq(fasta_index, contig, don_s, don_e, "-")
+        acc_center, don_center = gmax, gmin
+    out["acceptor_genomic_start"], out["acceptor_genomic_end"] = acc_s, acc_e
+    out["donor_genomic_start"], out["donor_genomic_end"] = don_s, don_e
+    # Gene-oriented genomic contexts make splice mutations directly queryable in WGS reads.
+    out["acceptor_context"] = get_seq(fasta_index, contig, max(1, acc_center-75), acc_center+75, strand)
+    out["donor_context"] = get_seq(fasta_index, contig, max(1, don_center-75), don_center+75, strand)
+    if exon.index > 1:
+        out["acceptor"] = acceptor
+        if "N" in acceptor or len(acceptor) != 2:
+            out["acceptor_status"] = "UNRESOLVED"
+        else:
+            out["acceptor_status"] = "CANONICAL" if acceptor == "AG" else "NONCANONICAL"
+    if exon.index < n_exons:
+        out["donor"] = donor
+        if "N" in donor or len(donor) != 2:
+            out["donor_status"] = "UNRESOLVED"
+        else:
+            # GT is major; GC is a recognized minor donor. AT is reserved for U12 introns and is flagged separately.
+            out["donor_status"] = "CANONICAL" if donor in {"GT", "GC"} else ("AT_MINOR" if donor == "AT" else "NONCANONICAL")
+    return out
+
+
+def expected_missing_interval(exon_i: int, exon_results: Dict[int, Dict[str, Any]],
+                              strand: str) -> Optional[Tuple[int,int]]:
+    prev = exon_results.get(exon_i-1)
+    nxt = exon_results.get(exon_i+1)
+    if not prev or not nxt:
+        return None
+    if prev.get("genomic_min") is None or nxt.get("genomic_min") is None:
+        return None
+    if strand == "+":
+        a = int(prev["genomic_max"]) + 1
+        b = int(nxt["genomic_min"]) - 1
+    else:
+        a = int(nxt["genomic_max"]) + 1
+        b = int(prev["genomic_min"]) - 1
+    if b < a:
+        return None
+    return a,b
+
+
+# -----------------------------------------------------------------------------
+# Variant/event calling
+# -----------------------------------------------------------------------------
+
+def make_event(event_type: str, exon: RefExon, exon_pos: Optional[int],
+               details: Dict[str, Any], confidence: str, disruptive: bool = True) -> Dict[str, Any]:
+    cdspos = ref_cds_pos(exon, exon_pos) if exon_pos else None
+    codon, codon_pos = codon_of_cds_pos(cdspos) if cdspos else (None,None)
+    d = {
+        "event_type": event_type,
+        "exon": exon.exon,
+        "exon_index": exon.index,
+        "exon_pos": exon_pos,
+        "cds_pos": cdspos,
+        "reference_codon": codon,
+        "codon_pos": codon_pos,
+        "confidence": confidence,
+        "gene_disrupting": disruptive,
+    }
+    d.update(details)
+    return d
+
+
+def build_target_cds(ref_exons: List[RefExon], exon_results: Dict[int, Dict[str, Any]]) -> Tuple[str, List[Optional[int]]]:
+    """Build target CDS in primary-reference exon order, retaining insertions and omitting explicit deletions.
+
+    Missing reference positions become N so an assembly gap is not mistaken for a deletion.
+    Returns sequence and mapping from target base index to primary-reference CDS position or insertion anchor.
+    """
+    seq_parts = []
+    mapping: List[Optional[int]] = []
+    for exon in ref_exons:
+        ex = exon_results[exon.index]
+        ins_by_anchor = defaultdict(list)
+        for ins in ex["insertions"]:
+            if ins.get("kind") == "insertion" and ins.get("source") == "within_hsp":
+                ins_by_anchor[int(ins["anchor_qpos"])].append(ins)
+        # Insertions before first ref base (anchor 0)
+        for ins in sorted(ins_by_anchor.get(0, []), key=lambda x: -x.get("bitscore",0))[:1]:
+            seq_parts.append(ins["sequence"])
+            mapping.extend([exon.cds_start-1]*len(ins["sequence"]))
+        for p in range(1, exon.length+1):
+            kind = ex["projected_kind"][p-1]
+            base = ex["projected"][p-1]
+            cdspos = ref_cds_pos(exon,p)
+            if kind == "deletion":
+                pass
+            elif kind == "base" and base:
+                seq_parts.append(base)
+                mapping.append(cdspos)
+            else:
+                seq_parts.append("N")
+                mapping.append(cdspos)
+            for ins in sorted(ins_by_anchor.get(p, []), key=lambda x: -x.get("bitscore",0))[:1]:
+                seq_parts.append(ins["sequence"])
+                mapping.extend([cdspos]*len(ins["sequence"]))
+    return "".join(seq_parts), mapping
+
+
+def call_events(ref_exons: List[RefExon], ref_cds: str,
+                exon_results: Dict[int, Dict[str, Any]],
+                fasta_index, contig: str, strand: str,
+                locus_n: Dict[str, Any]) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]]]:
+    events: List[Dict[str, Any]] = []
+    all_variants: List[Dict[str, Any]] = []
+
+    # Small substitutions and explicit indels.
+    for exon in ref_exons:
+        ex = exon_results[exon.index]
+        all_variants.extend(ex["substitutions"])
+        grade = ex["confidence"]
+
+        for s,e in ex["deletion_blocks"]:
+            length = e-s+1
+            typ = "frameshift_deletion" if length % 3 else "inframe_deletion"
+            ev = make_event(typ, exon, s, {
+                "length": length,
+                "exon_end_pos": e,
+                "sequence": exon.seq[s-1:e],
+                "frame_delta": -length,
+                "source": "aligned_hsp_gap",
+            }, grade, disruptive=(length % 3 != 0))
+            events.append(ev)
+            all_variants.append({**ev, "type": typ})
+
+        for ins in ex["insertions"]:
+            if ins.get("kind") not in {"insertion", "candidate_large_insertion", "candidate_large_deletion"}:
+                continue
+            if ins.get("kind") == "candidate_large_deletion":
+                length = abs(int(ins.get("delta_length",0)))
+                typ = "candidate_frameshift_deletion" if length % 3 else "candidate_inframe_deletion"
+                events.append(make_event(typ, exon, max(1,int(ins.get("anchor_qpos",1))), {
+                    "length": length,
+                    "frame_delta": -length,
+                    "source": ins.get("source"),
+                    "subject_gap": ins.get("subject_gap"),
+                    "query_gap": ins.get("query_gap"),
+                }, "MEDIUM", disruptive=(length % 3 != 0)))
+                continue
+            seq = str(ins.get("sequence", ""))
+            length = int(ins.get("length", ins.get("delta_length", len(seq))))
+            typ = "frameshift_insertion" if length % 3 else "inframe_insertion"
+            if ins.get("kind") == "candidate_large_insertion":
+                typ = "candidate_large_" + typ
+            events.append(make_event(typ, exon, max(1,int(ins.get("anchor_qpos",1))), {
+                "length": length,
+                "sequence": seq,
+                "sequence_md5": md5_text(seq) if seq else "",
+                "frame_delta": length,
+                "source": ins.get("source"),
+                "subject_start": ins.get("subject_start"),
+                "subject_end": ins.get("subject_end"),
+            }, ins.get("confidence", grade), disruptive=(length % 3 != 0)))
+
+        # Missing blocks are informational unless strong flanking evidence supports deletion.
+        for s,e in ex["missing_blocks"]:
+            length = e-s+1
+            all_variants.append({
+                "type": "unrecovered_sequence",
+                "exon": exon.exon,
+                "exon_index": exon.index,
+                "exon_pos": s,
+                "exon_end_pos": e,
+                "length": length,
+            })
+
+    # Probable whole-exon deletion versus unresolved exon.
+    for exon in ref_exons:
+        ex = exon_results[exon.index]
+        if ex["coverage"] >= 0.20:
+            continue
+        interval = expected_missing_interval(exon.index, exon_results, strand)
+        if interval:
+            seq = get_seq(fasta_index, contig, interval[0], interval[1], "+")
+            ns = n_stats(seq)
+            flanks_good = exon_results[exon.index-1]["coverage"] >= 0.70 and exon_results[exon.index+1]["coverage"] >= 0.70
+            assembled = ns["length"] > 0 and ns["n_fraction"] <= 0.05 and ns["longest_n_run"] < 100
+            if flanks_good and assembled:
+                events.append(make_event("probable_exon_deletion", exon, 1, {
+                    "length": exon.length,
+                    "interval_start": interval[0],
+                    "interval_end": interval[1],
+                    "interval_n_fraction": ns["n_fraction"],
+                    "reason": "flanking exons recovered on same locus and intervening genome interval is assembled",
+                }, "HIGH" if ex["coverage"] == 0 else "MEDIUM", disruptive=True))
+            else:
+                events.append(make_event("exon_unresolved", exon, 1, {
+                    "length": exon.length,
+                    "interval_start": interval[0],
+                    "interval_end": interval[1],
+                    "interval_n_fraction": ns.get("n_fraction"),
+                    "reason": "low exon recovery but deletion cannot be separated confidently from assembly/alignment failure",
+                }, "LOW", disruptive=False))
+        else:
+            events.append(make_event("exon_unresolved", exon, 1, {
+                "length": exon.length,
+                "reason": "low recovery and insufficient flanking-exon evidence",
+            }, "LOW", disruptive=False))
+
+    # Potential splice motif disruptions.
+    for exon in ref_exons:
+        ex = exon_results[exon.index]
+        sp = ex.get("splice", {})
+        if sp.get("acceptor_status") == "NONCANONICAL":
+            events.append(make_event("potential_splice_acceptor_disruption", exon, 1, {
+                "motif": sp.get("acceptor"),
+                "genomic_start": sp.get("acceptor_genomic_start"), "genomic_end": sp.get("acceptor_genomic_end"),
+                "assembly_genomic_context": sp.get("acceptor_context", ""),
+                "reason": "noncanonical 2-bp acceptor motif; requires manual/annotation validation",
+            }, "MEDIUM", disruptive=True))
+        if sp.get("donor_status") == "NONCANONICAL":
+            events.append(make_event("potential_splice_donor_disruption", exon, exon.length, {
+                "motif": sp.get("donor"),
+                "genomic_start": sp.get("donor_genomic_start"), "genomic_end": sp.get("donor_genomic_end"),
+                "assembly_genomic_context": sp.get("donor_context", ""),
+                "reason": "noncanonical 2-bp donor motif; requires manual/annotation validation",
+            }, "MEDIUM", disruptive=True))
+
+    # Codon-level consequences from projected target bases in reference frame where no indel crosses the codon.
+    ref_prot = str(Seq(ref_cds).translate())
+    projected_ref = {}
+    indel_ref_positions = set()
+    for exon in ref_exons:
+        ex = exon_results[exon.index]
+        for p in range(1,exon.length+1):
+            cdspos = ref_cds_pos(exon,p)
+            if ex["projected_kind"][p-1] == "base":
+                projected_ref[cdspos] = ex["projected"][p-1]
+            if ex["projected_kind"][p-1] == "deletion":
+                indel_ref_positions.add(cdspos)
+        for ins in ex["insertions"]:
+            if ins.get("kind") in {"insertion", "candidate_large_insertion"}:
+                p = int(ins.get("anchor_qpos",1))
+                if 1 <= p <= exon.length:
+                    indel_ref_positions.add(ref_cds_pos(exon,p))
+
+    for codon_idx in range(1, len(ref_cds)//3 + 1):
+        ps = [3*codon_idx-2, 3*codon_idx-1, 3*codon_idx]
+        if any(p in indel_ref_positions for p in ps):
+            continue
+        if not all(p in projected_ref and projected_ref[p] in DNA for p in ps):
+            continue
+        alt_codon = "".join(projected_ref[p] for p in ps)
+        ref_codon = ref_cds[ps[0]-1:ps[-1]]
+        alt_aa = str(Seq(alt_codon).translate())
+        ref_aa = str(Seq(ref_codon).translate())
+        if alt_aa == "*" and ref_aa != "*":
+            # locate exon containing first base of codon
+            exon = next(e for e in ref_exons if e.cds_start <= ps[0] <= e.cds_end)
+            exonpos = ps[0] - exon.cds_start + 1
+            events.append(make_event("premature_stop", exon, exonpos, {
+                "target_codon": codon_idx,
+                "ref_codon_seq": ref_codon,
+                "alt_codon_seq": alt_codon,
+                "ref_aa": ref_aa,
+                "alt_aa": alt_aa,
+            }, exon_results[exon.index]["confidence"], disruptive=True))
+
+    # Start/stop loss.
+    first3 = [projected_ref.get(i) for i in (1,2,3)]
+    if all(x in DNA for x in first3):
+        alt = "".join(first3)
+        if alt != ref_cds[:3] and str(Seq(alt).translate()) != "M":
+            events.append(make_event("start_lost", ref_exons[0], 1, {
+                "ref_codon_seq": ref_cds[:3], "alt_codon_seq": alt,
+            }, exon_results[1]["confidence"], disruptive=True))
+    lastps = [len(ref_cds)-2, len(ref_cds)-1, len(ref_cds)]
+    last3 = [projected_ref.get(i) for i in lastps]
+    if all(x in DNA for x in last3):
+        alt = "".join(last3)
+        if str(Seq(ref_cds[-3:]).translate()) == "*" and str(Seq(alt).translate()) != "*":
+            events.append(make_event("stop_lost", ref_exons[-1], ref_exons[-1].length-2, {
+                "ref_codon_seq": ref_cds[-3:], "alt_codon_seq": alt,
+            }, exon_results[ref_exons[-1].index]["confidence"], disruptive=True))
+
+    # Translate reconstructed target to locate downstream stops, including consequences of frameshifts.
+    target_cds, mapping = build_target_cds(ref_exons, exon_results)
+    translatable_len = (len(target_cds)//3)*3
+    target_prot = str(Seq(target_cds[:translatable_len]).translate()) if translatable_len >= 3 else ""
+    frame_events = sorted(
+        [e for e in events if "frameshift" in e["event_type"] and e.get("frame_delta")],
+        key=lambda e: e.get("cds_pos") or 10**12,
+    )
+    seen_frameshift_blocks = set()
+    for i, aa in enumerate(target_prot[:-1], 1):
+        if aa != "*":
+            continue
+        tstart = (i-1)*3
+        anchors = [p for p in mapping[tstart:tstart+3] if p]
+        if not anchors:
+            continue
+        anchor = int(statistics.median(anchors))
+        upstream = [e for e in frame_events if (e.get("cds_pos") or 0) <= anchor]
+        cum = sum(int(e.get("frame_delta",0)) for e in upstream) % 3
+        if cum:
+            # Report the first stop reached in each distinct uncompensated frameshift block.
+            block_key = tuple((e.get("cds_pos"), e.get("frame_delta")) for e in upstream)
+            if block_key in seen_frameshift_blocks:
+                continue
+            seen_frameshift_blocks.add(block_key)
+            exon = next((e for e in ref_exons if e.cds_start <= anchor <= e.cds_end), ref_exons[-1])
+            ep = max(1, min(exon.length, anchor - exon.cds_start + 1))
+            events.append(make_event("frameshift_induced_stop", exon, ep, {
+                "target_codon": i,
+                "reference_anchor_cds_pos": anchor,
+                "cumulative_frame_offset": cum,
+                "upstream_frameshift_events": len(upstream),
+            }, "MEDIUM", disruptive=True))
+
+    return events, all_variants
+
+
+# -----------------------------------------------------------------------------
+# One assembly
+# -----------------------------------------------------------------------------
+
+def analyze_assembly(row: Dict[str, str], args_dict: Dict[str, Any], ref_serialized: List[Dict[str,Any]], ref_cds: str,
+                     genome_map: Dict[str,str]) -> Dict[str, Any]:
+    args = argparse.Namespace(**args_dict)
+    ref_exons = [RefExon(**x) for x in ref_serialized]
+    accession = row["Assembly Accession"]
+    organism = row["Organism Name"]
+    species = row.get("Species Key") or species_key(organism)
+    adir = Path(args.outdir) / "assemblies" / safe_name(accession)
+    adir.mkdir(parents=True, exist_ok=True)
+    analysis_json = adir / "analysis.json"
+    if args.resume and analysis_json.exists() and analysis_json.stat().st_size > 100:
+        try:
+            with open(analysis_json) as f:
+                previous = json.load(f)
+            previous_status = previous.get("status", "")
+            if previous_status in {"ok", "no_blast_hit", "no_primary_reference_hit"}:
+                return previous
+            logging.info("Retrying %s because existing analysis.json has status=%s",
+                         accession, previous_status or "<missing>")
+        except Exception as e:
+            logging.warning("Could not reuse existing analysis.json for %s (%s); re-running assembly",
+                            accession, e)
+
+    result: Dict[str, Any] = {
+        "pipeline_version": VERSION,
+        "gene": getattr(args, "gene", ""),
+        "target_taxon": getattr(args, "taxon", ""),
+        "assembly_accession": accession,
+        "assembly_name": row.get("Assembly Name", ""),
+        "organism_name": organism,
+        "species_key": species,
+        "organism_taxid": row.get("Organism TaxID", ""),
+        "assembly_level": row.get("Assembly Level", ""),
+        "assembly_release_date": row.get("Assembly Release Date", ""),
+        "assembly_qc_score": row.get("Assembly QC Score", ""),
+        "status": "started",
+        "error": "",
+        "query_mode": "primary",
+        "rescue_locus_hint": {},
+        "locus": {},
+        "locus_candidates": [],
+        "exons": [],
+        "events": [],
+        "all_variants": [],
+    }
+    downloaded_here = False
+    try:
+        if accession in genome_map:
+            genome = Path(genome_map[accession])
+            if not genome.exists():
+                raise FileNotFoundError(f"Genome map path does not exist: {genome}")
+            if str(genome).lower().endswith(".gz"):
+                raise ValueError("Local --genome-map FASTA must be uncompressed for BLAST/SeqIO random access")
+        else:
+            ensure_disk_headroom(Path(args.outdir), _as_int(row.get("Total Sequence Length")),
+                                 getattr(args, "min_free_space_gb", 5.0))
+            genome = download_genome(
+                accession, Path(args.outdir) / "cache" / "genomes", args.datasets_exe,
+                retries=args.download_retries, backoff=args.download_backoff,
+                ftp_fallback=not args.no_ftp_fallback,
+            )
+            downloaded_here = True
+        result["genome_fasta"] = str(genome)
+
+        primary_blast = adir / "blast.tsv.gz"
+        run_blast(Path(args.exons), genome, primary_blast, args.blastn_exe,
+                  args.blast_threads, args.force_blast)
+        blast = load_blast(primary_blast)
+        candidates = locus_candidates(blast, ref_exons, args.max_locus_gap)
+        expected = max(1, len(ref_exons))
+        weak = (not candidates or
+                candidates[0].get("exon_count", 0) < max(1, int(math.ceil(expected * getattr(args, "rescue_trigger_exon_fraction", 0.40)))) or
+                candidates[0].get("coverage_sum", 0.0) / expected < getattr(args, "rescue_trigger_coverage", 0.45))
+
+        hint = None
+        blast_used = blast
+        if weak and getattr(args, "discovery_queries", ""):
+            dq = Path(args.discovery_queries)
+            if dq.exists() and dq.stat().st_size > 0:
+                try:
+                    hint = rescue_locus_hint(
+                        dq, genome, adir / "rescue_panel_blast.tsv.gz", args.blastn_exe,
+                        args.blast_threads, args.max_locus_gap, args.force_blast)
+                    if hint:
+                        result["rescue_locus_hint"] = hint
+                    # Always re-search with the primary coordinate reference at higher sensitivity.
+                    # Secondary orthologs may identify the neighborhood, but never define event coordinates.
+                    sensitive_path = adir / "primary_sensitive_blast.tsv.gz"
+                    run_blast_sensitive(Path(args.exons), genome, sensitive_path,
+                                        args.blastn_exe, args.blast_threads, args.force_blast)
+                    sensitive = load_blast(sensitive_path)
+                    scands = locus_candidates(sensitive, ref_exons, args.max_locus_gap)
+                    scands = prioritize_candidates_with_rescue(scands, hint,
+                                                               getattr(args, "rescue_locus_flank", 500_000))
+                    if scands:
+                        # Prefer the rescue-consistent candidate. If there is no hint, prefer the
+                        # sensitive result only when its standard locus score is stronger.
+                        if hint or not candidates or scands[0].get("score", 0) > candidates[0].get("score", 0):
+                            candidates = scands
+                            blast_used = sensitive
+                            result["query_mode"] = "multi_reference_rescue_then_primary_sensitive"
+                except Exception as e:
+                    logging.warning("Rescue-query stage failed for %s: %s", accession, e)
+                    result["rescue_error"] = f"{type(e).__name__}: {e}"
+
+        result["locus_candidates"] = [
+            {k:v for k,v in c.items() if k != "indices"}
+            for c in candidates[:args.keep_locus_candidates]
+        ]
+        if not candidates:
+            result["status"] = "no_primary_reference_hit"
+            reason = "No primary-reference coding exon BLAST hit passed the search settings."
+            if hint:
+                reason += " Close-ortholog rescue queries found a candidate locus, but the primary reference could not be recovered sufficiently for coordinate-consistent disruption calling."
+            reason += " This is not by itself evidence of gene loss."
+            result["events"] = [{
+                "event_type": "gene_unresolved_no_hit", "exon":"", "exon_index":None,
+                "confidence":"LOW", "gene_disrupting":False, "reason": reason,
+            }]
+            with open(analysis_json,"w") as f:
+                json.dump(result,f,indent=2,default=str)
+            if downloaded_here and not getattr(args, "keep_genomes", False):
+                shutil.rmtree(Path(args.outdir)/"cache"/"genomes"/safe_name(accession), ignore_errors=True)
+            return result
+
+        best = candidates[0]
+        best_df = blast_used.loc[best["indices"]].copy()
+        locus = {k:v for k,v in best.items() if k != "indices"}
+        locus["expected_exon_count"] = len(ref_exons)
+        locus["query_mode"] = result["query_mode"]
+        if hint:
+            locus["rescue_reference_panel_id"] = hint.get("reference_panel_id", "")
+            locus["rescue_contig"] = hint.get("contig", "")
+            locus["rescue_start"] = hint.get("start")
+            locus["rescue_end"] = hint.get("end")
+        result["locus"] = locus
+
+        idx = SeqIO.index(str(genome), "fasta")
+        try:
+            locus_seq = get_seq(idx, best["contig"], max(1,best["start"]-args.locus_flank),
+                                best["end"]+args.locus_flank, "+")
+            locus_ns = n_stats(locus_seq)
+            locus.update({f"locus_{k}":v for k,v in locus_ns.items()})
+
+            exon_results: Dict[int, Dict[str, Any]] = {}
+            for exon in ref_exons:
+                hsps = best_df[best_df.qseqid == exon.exon].copy()
+                ex = merge_exon_calls(exon, hsps, idx, best["contig"], best["strand"],
+                                      args.large_indel_threshold)
+                score, grade = exon_confidence(ex, best, len(ref_exons))
+                ex["confidence_score"] = score
+                ex["confidence"] = grade
+                ex["splice"] = splice_motifs(ex, exon, idx, best["contig"], best["strand"], len(ref_exons))
+                if ex["genomic_min"] is not None:
+                    local = get_seq(idx, best["contig"], ex["genomic_min"]-args.exon_n_flank,
+                                    ex["genomic_max"]+args.exon_n_flank, "+")
+                    ex["genomic_n_context"] = n_stats(local)
+                else:
+                    ex["genomic_n_context"] = n_stats("")
+                exon_results[exon.index] = ex
+
+            events, allvars = call_events(ref_exons, ref_cds, exon_results, idx,
+                                          best["contig"], best["strand"], locus_ns)
+
+            # Persist two CDS reconstructions needed by the cetacean timing layer.
+            # raw_target_cds retains supported insertions and omits explicit deletions.
+            # reference_projection is exactly reference-length, ignores insertions and
+            # represents deletions/unresolved positions as N.  The latter provides a
+            # deterministic frame-corrected coordinate system for codon alignment.
+            raw_target_cds, raw_target_map = build_target_cds(ref_exons, exon_results)
+            projection_parts = []
+            for rex in ref_exons:
+                ex = exon_results[rex.index]
+                for base, kind in zip(ex["projected"], ex["projected_kind"]):
+                    projection_parts.append(base if kind == "base" and base in DNA else "N")
+            reference_projection = "".join(projection_parts)
+            result["target_cds_raw"] = raw_target_cds
+            result["target_cds_reference_projection"] = reference_projection
+            result["target_cds_raw_reference_map"] = raw_target_map
+            (adir / "target_cds_raw.fa").write_text(
+                f">{safe_name(species)}|{accession}|raw_reconstructed_CDS\n{raw_target_cds}\n"
+            )
+            (adir / "target_cds_reference_projection.fa").write_text(
+                f">{safe_name(species)}|{accession}|reference_coordinate_projection\n{reference_projection}\n"
+            )
+
+            ex_out = []
+            for exon in ref_exons:
+                ex = exon_results[exon.index]
+                keep = {k:v for k,v in ex.items()
+                        if k not in {"best_calls", "projected", "projected_kind", "primary_hsps"}}
+                ex_out.append(keep)
+            result["exons"] = ex_out
+            result["events"] = events
+            result["all_variants"] = allvars
+            result["status"] = "ok"
+        finally:
+            idx.close()
+
+        with open(analysis_json, "w") as f:
+            json.dump(result, f, indent=2, default=str)
+
+        if downloaded_here and not getattr(args, "keep_genomes", False):
+            shutil.rmtree(Path(args.outdir)/"cache"/"genomes"/safe_name(accession), ignore_errors=True)
+        return result
+    except Exception as e:
+        if logging.getLogger().isEnabledFor(logging.DEBUG):
+            logging.exception("Assembly %s failed", accession)
+        else:
+            logging.error("Assembly %s failed: %s: %s", accession, type(e).__name__, e)
+        result["status"] = "error"
+        result["error"] = f"{type(e).__name__}: {e}"
+        with open(analysis_json, "w") as f:
+            json.dump(result, f, indent=2, default=str)
+        # Failed downloads are intentionally retained to make --resume and diagnosis possible.
+        return result
+
+
+# -----------------------------------------------------------------------------
+# Repeat annotation
+# -----------------------------------------------------------------------------
+
+def collect_insertions(results: List[Dict[str,Any]], min_len: int = 6) -> pd.DataFrame:
+    rows=[]
+    for r in results:
+        for e in r.get("events",[]):
+            if "insertion" not in e.get("event_type",""):
+                continue
+            seq = e.get("sequence","") or ""
+            length = int(e.get("length",len(seq)) or 0)
+            if length < min_len or not seq:
+                continue
+            rid = "INS_" + md5_text("|".join([r["assembly_accession"], str(e.get("exon_index")), str(e.get("exon_pos")), seq]))[:16]
+            rows.append({
+                "repeat_id": rid,
+                "assembly_accession": r["assembly_accession"],
+                "organism_name": r["organism_name"],
+                "species_key": r["species_key"],
+                "exon": e.get("exon"),
+                "exon_index": e.get("exon_index"),
+                "exon_pos": e.get("exon_pos"),
+                "cds_pos": e.get("cds_pos"),
+                "length": length,
+                "sequence": seq,
+                "event_type": e.get("event_type"),
+                "confidence": e.get("confidence"),
+            })
+    return pd.DataFrame(rows)
+
+
+def simple_repeat_features(seq: str) -> Dict[str,Any]:
+    s = seq.upper()
+    if not s:
+        return {"gc_fraction":float("nan"),"entropy":float("nan"),"best_tandem_period":None,"best_tandem_match":0.0}
+    gc=(s.count("G")+s.count("C"))/len(s)
+    counts=Counter(c for c in s if c in DNA)
+    total=sum(counts.values())
+    entropy=0.0
+    if total:
+        for n in counts.values():
+            p=n/total; entropy -= p*math.log2(p)
+    best_p=None; best_match=0.0
+    for p in range(1,min(21,max(2,len(s)//2+1))):
+        comps=sum(1 for i in range(p,len(s)) if s[i] == s[i-p])
+        denom=max(1,len(s)-p)
+        m=comps/denom
+        if m>best_match:
+            best_match=m; best_p=p
+    return {"gc_fraction":gc,"entropy":entropy,"best_tandem_period":best_p,"best_tandem_match":best_match}
+
+
+def run_repeatmasker(insertions: pd.DataFrame, outdir: Path, threads: int,
+                     repeatmasker_exe: Optional[str]) -> pd.DataFrame:
+    if insertions.empty:
+        return insertions.copy()
+    d=outdir/"repeats"; d.mkdir(parents=True,exist_ok=True)
+    fa=d/"insertions.fa"
+    with open(fa,"w") as f:
+        for _,r in insertions.iterrows():
+            f.write(f">{r.repeat_id}\n{r.sequence}\n")
+
+    ann = {rid:{"repeat_name":"","repeat_class_family":"","repeat_divergence":float("nan"),"repeat_coverage":0.0,"repeat_method":"simple"}
+           for rid in insertions.repeat_id}
+
+    if repeatmasker_exe:
+        cmd=[repeatmasker_exe,"-species","mammal","-pa",str(max(1,threads)),"-dir",str(d),str(fa)]
+        try:
+            run_cmd(cmd)
+            out=Path(str(fa)+".out")
+            if not out.exists():
+                out=d/(fa.name+".out")
+            if out.exists():
+                fragments=defaultdict(list)
+                with open(out,errors="replace") as f:
+                    for line in f:
+                        if not line.strip() or line.lstrip().startswith(("SW","score")):
+                            continue
+                        parts=line.split()
+                        if len(parts) < 11 or not re.match(r"^\d",parts[0]):
+                            continue
+                        try:
+                            div=float(parts[1]); qname=parts[4]; qstart=int(parts[5]); qend=int(parts[6])
+                            if parts[8] == "C":
+                                rname=parts[9]; rclass=parts[10]
+                            else:
+                                rname=parts[8]; rclass=parts[9]
+                        except Exception:
+                            continue
+                        fragments[qname].append((qstart,qend,rname,rclass,div))
+                lens=dict(zip(insertions.repeat_id,insertions.length))
+                for rid,fr in fragments.items():
+                    if rid not in ann: continue
+                    cov=union_coverage([(a,b) for a,b,*_ in fr],lens[rid])/lens[rid]
+                    best=max(fr,key=lambda x:x[1]-x[0]+1)
+                    ann[rid]={"repeat_name":best[2],"repeat_class_family":best[3],
+                              "repeat_divergence":mean_or_nan(x[4] for x in fr),
+                              "repeat_coverage":cov,"repeat_method":"RepeatMasker"}
+        except Exception as e:
+            logging.warning("RepeatMasker failed; retaining sequence-composition fallback: %s", e)
+
+    rows=[]
+    for _,r in insertions.iterrows():
+        dct=r.to_dict()
+        dct.update(simple_repeat_features(r.sequence))
+        dct.update(ann[r.repeat_id])
+        if not dct["repeat_name"]:
+            # conservative fallback labels only sequence architecture, not TE family
+            if dct["best_tandem_match"] >= 0.80 and dct["best_tandem_period"] and dct["best_tandem_period"] <= 20:
+                dct["repeat_name"]="tandem-repeat-like"
+                dct["repeat_class_family"]="simple/tandem"
+            elif dct["entropy"] < 1.2:
+                dct["repeat_name"]="low-complexity-like"
+                dct["repeat_class_family"]="low_complexity"
+        rows.append(dct)
+    return pd.DataFrame(rows)
+
+
+# -----------------------------------------------------------------------------
+# Aggregation
+# -----------------------------------------------------------------------------
+
+def flatten_results(results: List[Dict[str,Any]]) -> Tuple[pd.DataFrame,pd.DataFrame,pd.DataFrame,pd.DataFrame]:
+    locus_rows=[]; exon_rows=[]; event_rows=[]; variant_rows=[]
+    for r in results:
+        base={
+            "assembly_accession":r.get("assembly_accession"),
+            "assembly_name":r.get("assembly_name"),
+            "organism_name":r.get("organism_name"),
+            "species_key":r.get("species_key"),
+            "assembly_level":r.get("assembly_level"),
+            "status":r.get("status"),
+        }
+        lr={**base, **{k:v for k,v in r.get("locus",{}).items() if not isinstance(v,(dict,list))}, "error":r.get("error","")}
+        locus_rows.append(lr)
+        for ex in r.get("exons",[]):
+            row={**base}
+            for k,v in ex.items():
+                if k in {"substitutions","deletion_blocks","insertions","missing_blocks"}: continue
+                if isinstance(v,dict):
+                    for k2,v2 in v.items(): row[f"{k}_{k2}"]=v2
+                elif not isinstance(v,list): row[k]=v
+            exon_rows.append(row)
+        for i,e in enumerate(r.get("events",[]),1):
+            event_rows.append({**base,"assembly_event_id":f"{r.get('assembly_accession')}:E{i}",**e})
+        for i,v in enumerate(r.get("all_variants",[]),1):
+            variant_rows.append({**base,"assembly_variant_id":f"{r.get('assembly_accession')}:V{i}",**v})
+    return pd.DataFrame(locus_rows),pd.DataFrame(exon_rows),pd.DataFrame(event_rows),pd.DataFrame(variant_rows)
+
+
+def species_exon_summary(exon_df: pd.DataFrame) -> pd.DataFrame:
+    if exon_df.empty: return pd.DataFrame()
+    rows=[]
+    for (sp,ei,exon),g in exon_df.groupby(["species_key","exon_index","exon"],dropna=False):
+        good=g[g.status=="ok"]
+        rows.append({
+            "species_key":sp,"exon_index":ei,"exon":exon,
+            "assemblies_total":g.assembly_accession.nunique(),
+            "assemblies_ok":good.assembly_accession.nunique(),
+            "coverage_median":median_or_nan(good.coverage),
+            "coverage_max":max(good.coverage) if len(good) else float("nan"),
+            "callable_fraction_median":median_or_nan(good.callable_fraction),
+            "identity_median":median_or_nan(good.identity),
+            "n_aligned_fraction_median":median_or_nan(good.n_aligned_fraction),
+            "confidence_score_median":median_or_nan(good.confidence_score),
+            "high_conf_assemblies":int((good.confidence=="HIGH").sum()) if len(good) else 0,
+            "medium_or_high_assemblies":int(good.confidence.isin(["HIGH","MEDIUM"]).sum()) if len(good) else 0,
+        })
+    return pd.DataFrame(rows)
+
+
+def event_signature(row: pd.Series) -> str:
+    et=str(row.get("event_type", ""))
+    exon=int(row.get("exon_index") or 0) if not pd.isna(row.get("exon_index")) else 0
+    pos=row.get("exon_pos")
+    pos=int(pos) if pos is not None and not pd.isna(pos) else 0
+    if et in {"premature_stop","frameshift_induced_stop"}:
+        cod=row.get("reference_codon")
+        cod=int(cod) if cod is not None and not pd.isna(cod) else int(row.get("target_codon") or 0)
+        return f"{et}|ex{exon}|codon{cod}"
+    if "insertion" in et or "deletion" in et:
+        ln=row.get("length"); ln=int(ln) if ln is not None and not pd.isna(ln) else 0
+        # Pig exon coordinate anchors homologous indels across assemblies.
+        return f"{et}|ex{exon}|pos{pos}|len{ln}"
+    if et in {"probable_exon_deletion","exon_unresolved"}:
+        return f"{et}|ex{exon}"
+    if et.startswith("potential_splice_"):
+        return f"{et}|ex{exon}|{row.get('motif','')}"
+    if et in {"start_lost","stop_lost"}:
+        return et
+    return f"{et}|ex{exon}|pos{pos}"
+
+
+def aggregate_species_events(event_df: pd.DataFrame, exon_df: pd.DataFrame) -> pd.DataFrame:
+    if event_df.empty: return pd.DataFrame()
+    e=event_df.copy()
+    e["event_key"]=e.apply(event_signature,axis=1)
+    rows=[]
+    for (sp,key),g in e.groupby(["species_key","event_key"],dropna=False):
+        # determine callable assemblies from exon confidence where possible
+        exi=g.exon_index.dropna().iloc[0] if g.exon_index.notna().any() else None
+        if exi is not None and not exon_df.empty:
+            exi_int = int(float(exi))
+            eg=exon_df[(exon_df.species_key==sp)&(pd.to_numeric(exon_df["exon_index"], errors="coerce")==exi_int)]
+            callable_acc=set(eg[eg.confidence.isin(["HIGH","MEDIUM"])].assembly_accession)
+        else:
+            callable_acc=set(exon_df[exon_df.species_key==sp].assembly_accession) if not exon_df.empty else set()
+        support_acc=set(g[g.confidence.isin(["HIGH","MEDIUM"])].assembly_accession)
+        support_all=set(g.assembly_accession)
+        callable_n=len(callable_acc)
+        support_n=len(support_acc)
+        support_fraction=support_n/callable_n if callable_n else float("nan")
+        representative=g.sort_values("confidence",key=lambda s:s.map({"HIGH":0,"MEDIUM":1,"LOW":2,"UNRESOLVED":3}).fillna(9)).iloc[0]
+        if support_n >= 2 and callable_n and support_fraction >= 0.6:
+            conf="HIGH"
+        elif support_n >= 1 and (not callable_n or support_fraction >= 0.5):
+            conf="MEDIUM"
+        else:
+            conf="LOW"
+        rows.append({
+            "species_key":sp,"event_key":key,"event_type":representative.event_type,
+            "exon":representative.get("exon"),"exon_index":representative.get("exon_index"),
+            "exon_pos":representative.get("exon_pos"),"cds_pos":representative.get("cds_pos"),
+            "reference_codon":representative.get("reference_codon"),
+            "length":representative.get("length"),"motif":representative.get("motif"),
+            "gene_disrupting":bool(representative.get("gene_disrupting",False)),
+            "supporting_assemblies":len(support_all),"medium_high_supporting_assemblies":support_n,
+            "callable_assemblies":callable_n,"support_fraction":support_fraction,
+            "species_event_confidence":conf,
+            "support_accessions":";".join(sorted(support_acc)),
+        })
+    return pd.DataFrame(rows)
+
+
+# -----------------------------------------------------------------------------
+# Phylogenetic inference
+# -----------------------------------------------------------------------------
+
+def clade_label(clade) -> str:
+    if clade.name:
+        return str(clade.name)
+    tips=[t.name for t in clade.get_terminals()]
+    if len(tips)==1:return tips[0]
+    return f"MRCA[{len(tips)}]: {tips[0]} .. {tips[-1]}"
+
+
+def assign_parents(tree) -> Tuple[Dict[int,Any],Dict[int,int]]:
+    parents={id(tree.root):None}; depth={id(tree.root):0}
+    for cl in tree.find_clades(order="preorder"):
+        for child in cl.clades:
+            parents[id(child)]=cl; depth[id(child)]=depth[id(cl)]+1
+    return parents,depth
+
+
+def fitch_event(tree, states: Dict[str,Optional[int]]) -> Dict[str,Any]:
+    sets={}
+    score=0
+    for cl in tree.find_clades(order="postorder"):
+        if cl.is_terminal():
+            st=states.get(cl.name,None)
+            sets[id(cl)]={0,1} if st is None else {int(st)}
+        else:
+            childsets=[sets[id(c)] for c in cl.clades]
+            inter=set.intersection(*childsets) if childsets else {0,1}
+            if inter:
+                sets[id(cl)]=inter
+            else:
+                sets[id(cl)]=set.union(*childsets)
+                score += 1
+    # Root intact when equally parsimonious.
+    assigned={id(tree.root): (0 if 0 in sets[id(tree.root)] else 1)}
+    origins=[]; reversions=[]
+    parents,depth=assign_parents(tree)
+    for cl in tree.find_clades(order="preorder"):
+        if cl is tree.root: continue
+        p=parents[id(cl)]
+        pst=assigned[id(p)]
+        sset=sets[id(cl)]
+        st=pst if pst in sset else (0 if 0 in sset else 1)
+        assigned[id(cl)]=st
+        if pst==0 and st==1:
+            origins.append({"node":clade_label(cl),"depth":depth[id(cl)],"n_descendants":len(cl.get_terminals()),
+                            "descendants":[t.name for t in cl.get_terminals()]})
+        elif pst==1 and st==0:
+            reversions.append({"node":clade_label(cl),"depth":depth[id(cl)],"n_descendants":len(cl.get_terminals()),
+                               "descendants":[t.name for t in cl.get_terminals()]})
+    return {"parsimony_score":score,"origins":origins,"reversions":reversions}
+
+
+def phylogenetic_summary(species_events: pd.DataFrame, species_exons: pd.DataFrame,
+                         tree_path: Path) -> pd.DataFrame:
+    if species_events.empty or not tree_path.exists(): return pd.DataFrame()
+    tree=Phylo.read(str(tree_path),"newick")
+    tips={t.name for t in tree.get_terminals()}
+    rows=[]
+    for key,g in species_events.groupby("event_key"):
+        rep=g.iloc[0]
+        exi=rep.get("exon_index")
+        states={sp:None for sp in tips}
+        positives=set(g[g.species_event_confidence.isin(["HIGH","MEDIUM"])].species_key) & tips
+        for sp in positives: states[sp]=1
+        # High/medium exon recovery provides evidence of absence if the event is not called.
+        if exi is not None and not pd.isna(exi) and not species_exons.empty:
+            exi_int = int(float(exi))
+            sg=species_exons[pd.to_numeric(species_exons["exon_index"], errors="coerce")==exi_int]
+            for _,r in sg.iterrows():
+                sp=r.species_key
+                if sp not in tips or sp in positives: continue
+                if (r.medium_or_high_assemblies or 0) >= 1 and (r.coverage_max or 0) >= 0.75:
+                    states[sp]=0
+        else:
+            for sp in tips-positives: states[sp]=0
+        inf=fitch_event(tree,states)
+        # MRCA summary for all positive tips
+        mrca=""; mrca_fraction=float("nan"); outside_pos=0
+        if positives:
+            m=tree.common_ancestor(list(positives)) if len(positives)>1 else next(t for t in tree.get_terminals() if t.name in positives)
+            mrca=clade_label(m)
+            desc={t.name for t in m.get_terminals()}
+            callable_desc=[sp for sp in desc if states.get(sp) is not None]
+            mrca_fraction=sum(states.get(sp)==1 for sp in callable_desc)/len(callable_desc) if callable_desc else float("nan")
+            outside_pos=sum(states.get(sp)==1 for sp in tips-desc)
+        rows.append({
+            "event_key":key,"event_type":rep.event_type,"exon":rep.get("exon"),"exon_index":exi,
+            "positive_species":len(positives),"positive_species_list":";".join(sorted(positives)),
+            "mrca":mrca,"mrca_callable_support_fraction":mrca_fraction,"positive_species_outside_mrca":outside_pos,
+            "parsimony_score":inf["parsimony_score"],
+            "inferred_origins":" | ".join(x["node"] for x in inf["origins"]),
+            "origin_details":json.dumps(inf["origins"],sort_keys=True),
+            "inferred_reversions":" | ".join(x["node"] for x in inf["reversions"]),
+            "chronology_note":"Relative phylogenetic chronology only; no absolute age inferred without a dated tree.",
+        })
+    return pd.DataFrame(rows).sort_values(["positive_species","event_key"],ascending=[False,True])
+
+
+def annotate_repeat_event_keys(repeat_df: pd.DataFrame) -> pd.DataFrame:
+    if repeat_df.empty: return repeat_df
+    r=repeat_df.copy()
+    def key(x):
+        fam=x.get("repeat_class_family") or x.get("repeat_name") or "unclassified"
+        # ±10 nt anchor tolerance approximated by 20-nt bins for split-HSP placement jitter.
+        pos=int(x.get("exon_pos") or 0)
+        bucket=int(round(pos/20)*20)
+        return f"repeat_insertion|ex{int(x.exon_index)}|pos~{bucket}|{fam}"
+    r["repeat_event_key"]=r.apply(key,axis=1)
+    return r
+
+
+def aggregate_species_repeats(repeat_df: pd.DataFrame, species_exons: pd.DataFrame) -> pd.DataFrame:
+    if repeat_df.empty:
+        return pd.DataFrame()
+    rows=[]
+    for (sp,key),g in repeat_df.groupby(["species_key","repeat_event_key"]):
+        exi=int(float(g.exon_index.iloc[0]))
+        eg=species_exons[(species_exons.species_key==sp)&(pd.to_numeric(species_exons["exon_index"],errors="coerce")==exi)] if not species_exons.empty else pd.DataFrame()
+        callable_n=int(eg.medium_or_high_assemblies.iloc[0]) if len(eg) and not pd.isna(eg.medium_or_high_assemblies.iloc[0]) else 0
+        support_acc=set(g.assembly_accession)
+        support_n=len(support_acc)
+        sf=support_n/callable_n if callable_n else float("nan")
+        if support_n>=2 and callable_n and sf>=0.6:
+            conf="HIGH"
+        elif support_n>=1 and (not callable_n or sf>=0.5):
+            conf="MEDIUM"
+        else:
+            conf="LOW"
+        fam=g.repeat_class_family.replace("",pd.NA).dropna() if "repeat_class_family" in g.columns else pd.Series(dtype=object)
+        rn=g.repeat_name.replace("",pd.NA).dropna() if "repeat_name" in g.columns else pd.Series(dtype=object)
+        rows.append({
+            "species_key":sp,"repeat_event_key":key,"exon_index":exi,
+            "exon_pos_median":median_or_nan(g.exon_pos),"length_median":median_or_nan(g.length),
+            "repeat_class_family":fam.mode().iloc[0] if len(fam) else "unclassified",
+            "repeat_name":rn.mode().iloc[0] if len(rn) else "unclassified",
+            "supporting_assemblies":support_n,"callable_assemblies":callable_n,
+            "support_fraction":sf,"species_repeat_confidence":conf,
+            "support_accessions":";".join(sorted(support_acc)),
+        })
+    return pd.DataFrame(rows)
+
+
+def repeat_phylogeny(species_repeat_df: pd.DataFrame, species_exons: pd.DataFrame, tree_path: Path) -> pd.DataFrame:
+    if species_repeat_df.empty or not tree_path.exists(): return pd.DataFrame()
+    tree=Phylo.read(str(tree_path),"newick"); tips={t.name for t in tree.get_terminals()}
+    rows=[]
+    for key,g in species_repeat_df.groupby("repeat_event_key"):
+        positives=set(g[g.species_repeat_confidence.isin(["HIGH","MEDIUM"])].species_key)&tips
+        exi=int(float(g.exon_index.iloc[0]))
+        states={sp:None for sp in tips}
+        for sp in positives: states[sp]=1
+        eg=species_exons[pd.to_numeric(species_exons["exon_index"], errors="coerce")==int(float(exi))] if not species_exons.empty else pd.DataFrame()
+        for _,r in eg.iterrows():
+            sp=r.species_key
+            if sp in tips and sp not in positives and (r.medium_or_high_assemblies or 0)>=1 and (r.coverage_max or 0)>=0.75:
+                states[sp]=0
+        inf=fitch_event(tree,states)
+        rows.append({
+            "repeat_event_key":key,"exon_index":exi,
+            "repeat_class_family":g.repeat_class_family.replace("",pd.NA).dropna().mode().iloc[0] if g.repeat_class_family.replace("",pd.NA).dropna().size else "unclassified",
+            "repeat_name":g.repeat_name.replace("",pd.NA).dropna().mode().iloc[0] if g.repeat_name.replace("",pd.NA).dropna().size else "unclassified",
+            "positive_species":len(positives),"positive_species_list":";".join(sorted(positives)),
+            "parsimony_score":inf["parsimony_score"],
+            "inferred_origins":" | ".join(x["node"] for x in inf["origins"]),
+            "origin_details":json.dumps(inf["origins"],sort_keys=True),
+            "chronology_note":"Relative phylogenetic chronology inferred from presence/absence; RepeatMasker divergence is reported separately when available.",
+        })
+    return pd.DataFrame(rows).sort_values(["positive_species","repeat_event_key"],ascending=[False,True])
+
+
+# -----------------------------------------------------------------------------
+# HTML report and SVG tree
+# -----------------------------------------------------------------------------
+
+def status_counts(species_events: pd.DataFrame) -> Dict[str,int]:
+    if species_events.empty: return {}
+    d=defaultdict(int)
+    for sp,g in species_events.groupby("species_key"):
+        d[sp]=int(((g.gene_disrupting==True)&g.species_event_confidence.isin(["HIGH","MEDIUM"])).sum())
+    return dict(d)
+
+
+def tree_svg(tree_path: Path, species_events: pd.DataFrame, species_exons: pd.DataFrame) -> str:
+    if not tree_path.exists(): return "<p>Tree unavailable.</p>"
+    tree=Phylo.read(str(tree_path),"newick")
+    tips=tree.get_terminals(); y={id(t):30+i*22 for i,t in enumerate(tips)}
+    depth={id(tree.root):0}
+    for cl in tree.find_clades(order="preorder"):
+        for c in cl.clades: depth[id(c)]=depth[id(cl)]+1
+    def calc_y(cl):
+        if cl.is_terminal(): return y[id(cl)]
+        vals=[calc_y(c) for c in cl.clades]; y[id(cl)]=sum(vals)/len(vals); return y[id(cl)]
+    calc_y(tree.root)
+    maxd=max(depth.values()) if depth else 1
+    xscale=150; x0=20
+    counts=status_counts(species_events)
+    cov={}
+    if not species_exons.empty:
+        for sp,g in species_exons.groupby("species_key"):
+            cov[sp]=mean_or_nan(g.coverage_max)
+    lines=[]; texts=[]
+    for cl in tree.find_clades(order="preorder"):
+        x=x0+depth[id(cl)]*xscale; yy=y[id(cl)]
+        if cl.clades:
+            cys=[y[id(c)] for c in cl.clades]
+            lines.append(f'<line x1="{x}" y1="{min(cys):.1f}" x2="{x}" y2="{max(cys):.1f}" class="branch"/>')
+            for c in cl.clades:
+                cx=x0+depth[id(c)]*xscale; cy=y[id(c)]
+                lines.append(f'<line x1="{x}" y1="{cy:.1f}" x2="{cx}" y2="{cy:.1f}" class="branch"/>')
+            if cl.name:
+                texts.append(f'<text x="{x+3}" y="{yy-3:.1f}" class="internal">{html.escape(str(cl.name))}</text>')
+        else:
+            sp=cl.name; n=counts.get(sp,0); c=cov.get(sp,float("nan"))
+            cls="disrupted" if n else ("uncertain" if pd.isna(c) or c<0.75 else "intact")
+            label=html.escape(sp)
+            texts.append(f'<a href="#species-{anchor_id(sp)}"><circle cx="{x+4}" cy="{yy:.1f}" r="5" class="{cls}"><title>{label}; disruptions={n}; mean max exon recovery={c:.3f}</title></circle><text x="{x+14}" y="{yy+4:.1f}" class="tip">{label}</text></a>')
+    width=x0+(maxd+1)*xscale+340; height=50+len(tips)*22
+    return f'''<div class="tree-scroll"><svg class="tree" width="{width}" height="{height}" viewBox="0 0 {width} {height}">
+    {''.join(lines)}{''.join(texts)}</svg></div>'''
+
+
+def fmt_pct(x) -> str:
+    try:
+        if pd.isna(x): return "NA"
+        return f"{100*float(x):.1f}%"
+    except Exception:return "NA"
+
+
+def html_table(df: pd.DataFrame, cols: List[str], max_rows: Optional[int]=None, id_:str="") -> str:
+    if df is None or df.empty: return "<p>No records.</p>"
+    d=df[cols].copy() if set(cols).issubset(df.columns) else df.copy()
+    if max_rows: d=d.head(max_rows)
+    out=[f'<table id="{id_}"><thead><tr>']
+    out += [f'<th>{html.escape(str(c))}</th>' for c in d.columns]
+    out.append('</tr></thead><tbody>')
+    for _,r in d.iterrows():
+        out.append('<tr>')
+        for c,v in r.items():
+            if isinstance(v,float) and pd.isna(v): s=""
+            elif isinstance(v,float): s=f"{v:.4g}"
+            else:s=str(v)
+            out.append(f'<td>{html.escape(s)}</td>')
+        out.append('</tr>')
+    out.append('</tbody></table>')
+    return ''.join(out)
+
+
+def exon_boxes(sp: str, g: pd.DataFrame, sev: pd.DataFrame, n_exons: int) -> str:
+    boxes=[]
+    for i in range(1, n_exons + 1):
+        x = g[pd.to_numeric(g["exon_index"], errors="coerce") == i] if (g is not None and not g.empty and "exon_index" in g.columns) else pd.DataFrame()
+        if len(x):
+            r=x.iloc[0]; cov=float(r.coverage_max) if not pd.isna(r.coverage_max) else 0.0
+            conf=int(r.medium_or_high_assemblies or 0)
+        else: cov=0.0; conf=0
+        events = sev[pd.to_numeric(sev["exon_index"], errors="coerce") == i] if (sev is not None and not sev.empty and "exon_index" in sev.columns) else pd.DataFrame()
+        ndis=int(((events.gene_disrupting==True)&events.species_event_confidence.isin(["HIGH","MEDIUM"])).sum()) if len(events) else 0
+        cls="exon-bad" if ndis else ("exon-low" if cov<0.75 else "exon-good")
+        boxes.append(f'<div class="exonbox {cls}"><b>Exon {i}</b><span>{fmt_pct(cov)} recovered</span><span>{conf} callable assemblies</span><span>{ndis} disruption(s)</span></div>')
+    return '<div class="exonrow">'+''.join(boxes)+'</div>'
+
+
+def write_html_report(outdir: Path, targets: pd.DataFrame, locus_df: pd.DataFrame, exon_df: pd.DataFrame,
+                      event_df: pd.DataFrame, species_exons: pd.DataFrame, species_events: pd.DataFrame,
+                      phylo_df: pd.DataFrame, repeats: pd.DataFrame, repeat_phylo_df: pd.DataFrame,
+                      tree_path: Path, ref_exons: List[RefExon], ref_cds: str,
+                      run_meta: Optional[Dict[str, Any]] = None) -> Path:
+    run_meta = run_meta or {}
+    gene = str(run_meta.get("gene", "gene"))
+    taxon = str(run_meta.get("taxon_name") or run_meta.get("taxon") or "target taxon")
+    primary = run_meta.get("primary_reference", {}) or {}
+    primary_species = str(primary.get("taxname") or primary.get("query_species") or "automatically selected reference")
+    primary_tx = str(primary.get("transcript_accession") or "")
+    report=outdir/"report.html"
+    species=sorted(set(targets["Species Key"]))
+    failed=int((locus_df.status!="ok").sum()) if not locus_df.empty else len(targets)
+    disruptive=species_events[(species_events.gene_disrupting==True)&species_events.species_event_confidence.isin(["HIGH","MEDIUM"])] if not species_events.empty else pd.DataFrame()
+    shared=phylo_df[phylo_df.positive_species>=2] if not phylo_df.empty else pd.DataFrame()
+    tree=tree_svg(tree_path,species_events,species_exons)
+    generated=time.strftime("%Y-%m-%d %H:%M:%S")
+
+    css='''
+    body{font-family:Arial,Helvetica,sans-serif;margin:0;color:#18202a;background:#f5f7fa}header{background:#162332;color:white;padding:24px 34px;position:sticky;top:0;z-index:5}header h1{margin:0 0 5px 0;font-size:24px}main{max-width:1500px;margin:auto;padding:25px}.card{background:white;border:1px solid #dce2e8;border-radius:10px;padding:18px;margin:14px 0;box-shadow:0 1px 3px #0001}.metrics{display:flex;gap:12px;flex-wrap:wrap}.metric{background:#eef3f7;padding:12px 16px;border-radius:8px;min-width:150px}.metric b{display:block;font-size:22px}.toc a{margin-right:16px}table{border-collapse:collapse;width:100%;font-size:12px;margin:10px 0}th,td{border:1px solid #dfe4ea;padding:6px;vertical-align:top}th{background:#edf2f6;position:sticky;top:78px}.warn{background:#fff4d6;border-left:4px solid #d89400;padding:10px}.good{background:#e8f6ed}.bad{background:#fdeaea}.tree-scroll{overflow:auto;max-height:900px;border:1px solid #ddd;background:white}.branch{stroke:#657180;stroke-width:1}.tip{font-size:11px;fill:#111}.internal{font-size:9px;fill:#52606d}.intact{fill:#2f855a}.disrupted{fill:#c53030}.uncertain{fill:#b7791f}.exonrow{display:flex;gap:8px;flex-wrap:wrap}.exonbox{width:145px;padding:10px;border-radius:7px;border:1px solid #ccd3db}.exonbox span{display:block;font-size:11px;margin-top:3px}.exon-good{background:#e9f7ef}.exon-low{background:#fff5d9}.exon-bad{background:#fdecec}.species h3{margin-bottom:6px}details{margin:8px 0}code{background:#eef1f4;padding:2px 4px}.small{font-size:11px;color:#52606d}.pill{display:inline-block;padding:2px 7px;border-radius:12px;background:#e8edf2;margin:1px 3px;font-size:11px}a{color:#245b8a;text-decoration:none}a:hover{text-decoration:underline}
+    '''
+    parts=[f'''<!doctype html><html><head><meta charset="utf-8"><title>{html.escape(gene)} {html.escape(taxon)} comparative genomics</title><style>{css}</style></head><body>
+    <header><h1>{html.escape(gene)} comparative genomics across {html.escape(taxon)}</h1><div>Primary reference: {html.escape(primary_species)} {html.escape(primary_tx)}; generated {html.escape(generated)}</div></header><main>
+    <div class="card toc"><b>Navigation:</b> <a href="#overview">Overview</a><a href="#tree">Phylogeny</a><a href="#shared">Shared disruptions</a><a href="#repeats">Repeat insertions</a><a href="#species">Per-species reports</a><a href="#methods">Methods / confidence</a></div>
+    <section id="overview" class="card"><h2>Overview</h2>
+    <div class="metrics"><div class="metric"><b>{len(targets)}</b>assembly targets</div><div class="metric"><b>{len(species)}</b>species/labels</div><div class="metric"><b>{len(ref_exons)}</b>coding exons</div><div class="metric"><b>{len(ref_cds)}</b>reference CDS nt</div><div class="metric"><b>{failed}</b>assemblies not fully analyzed</div><div class="metric"><b>{len(disruptive)}</b>species-event calls</div></div>
+    <p class="warn"><b>Interpretation:</b> failure to recover an exon is not automatically a deletion. The pipeline calls a probable exon deletion only when flanking exons support the same locus and the intervening genomic interval is assembled with low N-content. Otherwise it reports the exon as unresolved.</p>
+    <p>All assembly-level data are retained. Species-level calls summarize agreement across independent assemblies. Hybrids may be analyzed but are excluded from ordinary bifurcating phylogenetic inference unless represented in the supplied tree.</p>
+    <p><b>Reference strategy:</b> disruptive-event coordinates are always defined by one QC-passed primary transcript. Additional phylogenetically close orthologs are used only to rescue locus discovery, after which the primary reference is re-searched at higher sensitivity. This avoids mixing exon coordinates among isoforms or species.</p>
+    <p><b>Storage strategy:</b> genome ZIP packages are removed after validation, successful downloaded genomes are removed after analysis unless <code>--keep-genomes</code> is used, and raw BLAST tables are gzip-compressed.</p>
+    <p><b>Machine-readable data:</b> <a href="tables/assembly_locus_summary.tsv">loci</a> · <a href="tables/assembly_exon_metrics.tsv">exon metrics</a> · <a href="tables/assembly_events.tsv">assembly events</a> · <a href="tables/assembly_all_variants.tsv">all variants</a> · <a href="tables/species_events.tsv">species events</a> · <a href="tables/phylogenetic_event_summary.tsv">phylogenetic events</a> · <a href="tables/repeat_insertions.tsv">repeat insertions</a> · <a href="tables/species_repeat_summary.tsv">species repeat consensus</a></p></section>''']
+
+    parts.append(f'<section id="tree" class="card"><h2>Phylogenetic overview</h2><p>Tip circles link to species reports. Red indicates at least one medium/high-confidence disruptive event; green indicates no such event with generally recoverable exons; amber indicates insufficient recovery.</p>{tree}</section>')
+
+    parts.append('<section id="shared" class="card"><h2>Shared gene-disrupting events and inferred chronology</h2>')
+    if not shared.empty:
+        show=shared[shared.event_key.isin(set(disruptive.event_key))] if not disruptive.empty else shared
+        parts.append(html_table(show,["event_key","event_type","exon","positive_species","mrca","mrca_callable_support_fraction","parsimony_score","inferred_origins","inferred_reversions","chronology_note"]))
+    else: parts.append('<p>No event is currently supported in two or more species.</p>')
+    parts.append('</section>')
+
+    parts.append('<section id="repeats" class="card"><h2>Repeat insertions</h2>')
+    if not repeat_phylo_df.empty:
+        parts.append('<h3>Phylogenetic repeat-insertion groups</h3>')
+        parts.append(html_table(repeat_phylo_df,["repeat_event_key","exon_index","repeat_class_family","repeat_name","positive_species","positive_species_list","parsimony_score","inferred_origins","chronology_note"]))
+    if not repeats.empty:
+        parts.append('<details><summary>All insertion/repeat annotations</summary>')
+        parts.append(html_table(repeats,[c for c in ["repeat_id","assembly_accession","species_key","exon_index","exon_pos","length","repeat_name","repeat_class_family","repeat_divergence","repeat_coverage","repeat_method","best_tandem_period","best_tandem_match","entropy"] if c in repeats.columns]))
+        parts.append('</details>')
+    else: parts.append('<p>No insertion sequences at or above the configured minimum repeat length were recovered.</p>')
+    parts.append('</section>')
+
+    parts.append('<section id="species"><h2>Per-species reports</h2>')
+    for sp in species:
+        sg=species_exons[species_exons.species_key==sp] if not species_exons.empty else pd.DataFrame()
+        se=species_events[species_events.species_key==sp] if not species_events.empty else pd.DataFrame()
+        assemblies=locus_df[locus_df.species_key==sp] if not locus_df.empty else pd.DataFrame()
+        raw_events=event_df[event_df.species_key==sp] if not event_df.empty else pd.DataFrame()
+        parts.append(f'<article id="species-{anchor_id(sp)}" class="card species"><h3>{html.escape(sp)}</h3>')
+        parts.append(exon_boxes(sp,sg,se,len(ref_exons)))
+        parts.append(f'<p><span class="pill">{len(assemblies)} assemblies</span><span class="pill">{len(se)} species-level events</span></p>')
+        if not assemblies.empty and "assembly_accession" in assemblies.columns:
+            blast_links = " · ".join(f'<a href="assemblies/{safe_name(str(a))}/blast.tsv.gz">{html.escape(str(a))}</a>' for a in assemblies.assembly_accession if str(a))
+            if blast_links:
+                parts.append(f'<p class="small"><b>Raw BLAST:</b> {blast_links}</p>')
+        if not se.empty:
+            parts.append('<h4>Species consensus events</h4>')
+            parts.append(html_table(se,[c for c in ["event_key","event_type","exon","exon_pos","cds_pos","reference_codon","length","gene_disrupting","supporting_assemblies","callable_assemblies","support_fraction","species_event_confidence","support_accessions"] if c in se.columns]))
+        if not sg.empty:
+            parts.append('<details><summary>Exon recovery and confidence</summary>')
+            parts.append(html_table(sg,[c for c in ["exon_index","exon","assemblies_total","assemblies_ok","coverage_median","coverage_max","callable_fraction_median","identity_median","n_aligned_fraction_median","confidence_score_median","high_conf_assemblies","medium_or_high_assemblies"] if c in sg.columns]))
+            parts.append('</details>')
+        if not assemblies.empty:
+            parts.append('<details><summary>Assembly/locus details</summary>')
+            parts.append(html_table(assemblies,[c for c in ["assembly_accession","assembly_name","organism_name","assembly_level","status","contig","strand","start","end","span","exon_count","order_coherence","score","locus_n_fraction","locus_longest_n_run","error"] if c in assemblies.columns]))
+            parts.append('</details>')
+        if not raw_events.empty:
+            parts.append('<details><summary>All assembly-level event calls</summary>')
+            parts.append(html_table(raw_events,[c for c in ["assembly_event_id","assembly_accession","organism_name","event_type","exon","exon_pos","cds_pos","reference_codon","length","confidence","gene_disrupting","motif","reason"] if c in raw_events.columns]))
+            parts.append('</details>')
+        parts.append('<p class="small"><a href="#tree">Back to tree</a> | <a href="#overview">Back to overview</a></p></article>')
+    parts.append('</section>')
+
+    parts.append('''<section id="methods" class="card"><h2>Methods and confidence framework</h2>
+    <p><b>Ortholog locus:</b> BLAST HSPs are clustered by contig, strand and genomic proximity. Candidate loci are scored using the number of recovered exons, exon coverage, exon-order coherence and BLAST bit score. The best coherent locus is analyzed.</p>
+    <p><b>Exon recovery:</b> sequence-recovered fraction is the fraction of primary-reference coding-exon positions with an aligned subject base. Callable fraction excludes N and gaps. Identity is computed over callable aligned A/C/G/T positions.</p>
+    <p><b>Frameshifts:</b> explicit BLAST alignment gaps with length not divisible by three are called frameshifting. Large gaps between collinear HSPs are reported as candidate large indels and are deliberately assigned lower confidence unless independently corroborated.</p>
+    <p><b>Premature stops:</b> codons are projected to the primary-reference CDS coordinates. Stops created at callable codons before the reference terminal stop are reported. The reconstructed target CDS is additionally translated to identify stops downstream of frame-changing indels.</p>
+    <p><b>Missing exons:</b> low recovery becomes a probable exon deletion only when adjacent exons identify the same locus and the genomic interval spanning the missing exon is assembled and low in N. Otherwise the result remains unresolved.</p>
+    <p><b>Splice sites:</b> noncanonical two-base motifs at well-recovered exon boundaries are flagged as potential disruptions, not definitive loss, because transcript annotation and rare splice classes may require manual validation.</p>
+    <p><b>Phylogenetic chronology:</b> event presence, confident absence and unknown states are mapped onto the supplied rooted species tree using Fitch parsimony. The report lists minimum-change origins/reversions and MRCA support. This is relative chronology. Absolute ages require a dated phylogeny.</p>
+    <p><b>Repeats:</b> insertion sequences are passed to RepeatMasker when installed. Without RepeatMasker, the fallback can identify only tandem-repeat-like or low-complexity-like sequence architecture and does not claim a transposable-element family.</p>
+    </section>''')
+    parts.append('</main></body></html>')
+    report.write_text(''.join(parts),encoding='utf-8')
+    return report
+
+
+# -----------------------------------------------------------------------------
+# Output writer
+# -----------------------------------------------------------------------------
+
+def write_tsv(df: pd.DataFrame, path: Path) -> None:
+    path.parent.mkdir(parents=True,exist_ok=True)
+    if df is None:
+        df=pd.DataFrame()
+    df2=df.copy()
+    for c in df2.columns:
+        df2[c]=df2[c].map(quote_tsv)
+    df2.to_csv(path,sep='\t',index=False)
+
+
+def load_existing_results(outdir: Path) -> List[Dict[str,Any]]:
+    out=[]
+    for p in sorted((outdir/"assemblies").glob("*/analysis.json")):
+        try:
+            out.append(json.loads(p.read_text()))
+        except Exception as e:
+            logging.warning("Cannot read %s: %s",p,e)
+    return out
+
+
+def aggregate_and_report(outdir: Path, targets: pd.DataFrame, ref_exons: List[RefExon], ref_cds: str,
+                         tree_path: Path, repeatmasker_exe: Optional[str], repeat_threads:int,
+                         run_meta: Optional[Dict[str, Any]] = None) -> Dict[str,Path]:
+    run_meta = run_meta or {}
+    results=load_existing_results(outdir)
+    locus,exon,events,variants=flatten_results(results)
+    write_tsv(locus,outdir/"tables"/"assembly_locus_summary.tsv")
+    write_tsv(exon,outdir/"tables"/"assembly_exon_metrics.tsv")
+    write_tsv(events,outdir/"tables"/"assembly_events.tsv")
+    write_tsv(variants,outdir/"tables"/"assembly_all_variants.tsv")
+
+    sex=species_exon_summary(exon)
+    sev=aggregate_species_events(events,exon)
+    write_tsv(sex,outdir/"tables"/"species_exon_summary.tsv")
+    write_tsv(sev,outdir/"tables"/"species_events.tsv")
+
+    phy=phylogenetic_summary(sev,sex,tree_path)
+    write_tsv(phy,outdir/"tables"/"phylogenetic_event_summary.tsv")
+
+    ins=collect_insertions(results)
+    rep=run_repeatmasker(ins,outdir,repeat_threads,repeatmasker_exe)
+    rep=annotate_repeat_event_keys(rep) if not rep.empty else rep
+    write_tsv(rep,outdir/"tables"/"repeat_insertions.tsv")
+    sr=aggregate_species_repeats(rep,sex) if not rep.empty else pd.DataFrame()
+    write_tsv(sr,outdir/"tables"/"species_repeat_summary.tsv")
+    rphy=repeat_phylogeny(sr,sex,tree_path) if not sr.empty else pd.DataFrame()
+    write_tsv(rphy,outdir/"tables"/"repeat_phylogenetic_summary.tsv")
+
+    report=write_html_report(outdir,targets,locus,exon,events,sex,sev,phy,rep,rphy,
+                             tree_path,ref_exons,ref_cds,run_meta)
+
+    summary={
+        "pipeline_version":VERSION,
+        "gene":run_meta.get("gene", ""),
+        "target_taxon":run_meta.get("taxon_name") or run_meta.get("taxon", ""),
+        "target_taxid":run_meta.get("taxon_id"),
+        "primary_reference":run_meta.get("primary_reference", {}),
+        "reference_count":len(run_meta.get("reference_manifest", []) or []),
+        "assembly_targets":len(targets),
+        "analysis_json_files":len(results),
+        "status_counts":dict(Counter(r.get("status","") for r in results)),
+        "species_keys":targets["Species Key"].nunique(),
+        "species_event_calls":len(sev),
+        "phylogenetic_event_groups":len(phy),
+        "repeat_insertions":len(rep),
+        "disk_policy":"download package ZIP deleted after extraction; successful genome FASTA deleted unless --keep-genomes",
+    }
+    (outdir/"summary.json").write_text(json.dumps(summary,indent=2,default=str))
+    return {"report":report,"tables":outdir/"tables","summary":outdir/"summary.json"}
+
+
+# -----------------------------------------------------------------------------
+# CLI
+# -----------------------------------------------------------------------------
+
+def parse_args(argv: Optional[Sequence[str]] = None):
+    p=argparse.ArgumentParser(
+        formatter_class=argparse.ArgumentDefaultsHelpFormatter,
+        description="Generalized exon-level gene integrity analysis across all NCBI genome assemblies in a taxonomic group."
+    )
+    p.add_argument("--gene", required=True, help="Gene symbol, for example GPRC6A or APOL5")
+    p.add_argument("--taxon", required=True, help="NCBI taxon name or TaxID at any rank, for example Ruminantia, Felidae, Primates, 9940")
+    p.add_argument("--outdir", required=True, type=Path)
+
+    src=p.add_argument_group("automatic input/reference discovery")
+    src.add_argument("--reference-species", action="append", default=[],
+                     help="Preferred close reference species. Repeat this option to provide several; automatic selection still performs QC.")
+    src.add_argument("--num-references", type=int, default=3,
+                     help="Number of QC-passed close orthologs retained; one is the primary coordinate reference and the rest are rescue queries")
+    src.add_argument("--reference-candidate-species", type=int, default=12,
+                     help="Maximum number of high-quality focal species initially inspected for the gene before ortholog expansion")
+    src.add_argument("--targets-tsv", type=Path, default=None,
+                     help="Optional pre-existing assembly table with Assembly Accession and Organism Name. By default all current assemblies are discovered with NCBI Datasets.")
+    src.add_argument("--reference-exons", type=Path, default=None,
+                     help="Optional manual coding-exon FASTA in CDS order. Bypasses automatic reference transcript selection.")
+    src.add_argument("--tree", type=Path, default=None,
+                     help="Optional rooted Newick tree. By default a topology is generated from NCBI Taxonomy; it has no molecular branch lengths.")
+    src.add_argument("--include-atypical-assemblies", action="store_true",
+                     help="Include assemblies flagged atypical by NCBI. Excluded by default.")
+    src.add_argument("--keep-paired-gca-gcf", action="store_true",
+                     help="Analyze both paired GCA and GCF representations. By default a paired GCA is skipped when the GCF is present.")
+
+    run=p.add_argument_group("analysis and storage")
+    run.add_argument("--genome-map",type=Path,default=None,
+                     help="Optional TSV with Assembly Accession and local uncompressed Genome FASTA columns; bypasses downloads for mapped accessions")
+    run.add_argument("--workers",type=int,default=1,
+                     help="Assemblies processed concurrently. One is safest for disk usage with large eukaryotic genomes.")
+    run.add_argument("--blast-threads",type=int,default=4,help="Threads per blastn process")
+    run.add_argument("--repeat-threads",type=int,default=4)
+    run.add_argument("--max-assemblies",type=int,default=0,help="0 means all; use a small value for validation")
+    run.add_argument("--start-at",type=int,default=0,help="0-based row offset after target filtering")
+    run.add_argument("--num-shards",type=int,default=1,help="Deterministic sharding for HPC/job arrays")
+    run.add_argument("--shard-index",type=int,default=0,help="0-based shard index")
+    run.add_argument("--resume",action="store_true",help="Reuse completed per-assembly JSON and BLAST files")
+    run.add_argument("--force-blast",action="store_true")
+    run.add_argument("--keep-genomes",action="store_true",
+                     help="Retain downloaded genome FASTA files after successful analysis. Default is to delete them to control disk use.")
+    run.add_argument("--min-free-space-gb",type=float,default=5.0,
+                     help="Minimum free-space floor checked before each genome download; an assembly-specific dynamic requirement is also applied")
+    run.add_argument("--download-retries",type=int,default=4)
+    run.add_argument("--download-backoff",type=float,default=15.0)
+    run.add_argument("--no-ftp-fallback",action="store_true",
+                     help="Disable fallback to the official NCBI genomes FTP/HTTPS tree after Datasets download retries")
+    run.add_argument("--max-locus-gap",type=int,default=2_000_000)
+    run.add_argument("--locus-flank",type=int,default=10_000)
+    run.add_argument("--exon-n-flank",type=int,default=100)
+    run.add_argument("--large-indel-threshold",type=int,default=20)
+    run.add_argument("--keep-locus-candidates",type=int,default=5)
+    run.add_argument("--rescue-trigger-exon-fraction",type=float,default=0.40,
+                     help="Trigger multi-reference rescue when the best ordinary locus recovers fewer than this fraction of primary exons")
+    run.add_argument("--rescue-trigger-coverage",type=float,default=0.45,
+                     help="Trigger rescue when mean primary-exon coverage at the best locus falls below this fraction")
+    run.add_argument("--rescue-locus-flank",type=int,default=500_000,
+                     help="Window around a multi-reference rescue locus used to prioritize the sensitive primary-reference result")
+    run.add_argument("--report-only",action="store_true",
+                     help="Rebuild aggregate tables/report from an existing output directory; gene/taxon are still required for provenance")
+    run.add_argument("--skip-report",action="store_true",
+                     help="Analyze assemblies but skip aggregation/report, useful for HPC shards")
+    run.add_argument("--log-level",choices=["DEBUG","INFO","WARNING","ERROR"],default="INFO")
+    return p.parse_args(argv)
+
+
+def _prepare_manual_reference(args, outdir: Path) -> Dict[str, Any]:
+    src = args.reference_exons.resolve()
+    if not src.exists():
+        raise FileNotFoundError(f"Manual --reference-exons does not exist: {src}")
+    dst = outdir / "reference_exons.fa"
+    if src != dst:
+        shutil.copy2(src, dst)
+    exons, cds = load_reference_exons(dst)
+    refdir = outdir / "references" / "R01_manual"
+    refdir.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(dst, refdir / "coding_exons.fa")
+    (refdir / "cds.fna").write_text(f">{safe_name(args.gene)}|manual_primary_CDS\n{cds}\n")
+    rescue = outdir / "references" / "discovery_queries.fa"
+    with open(rescue, "w") as f:
+        for i, e in enumerate(exons, 1):
+            f.write(f">R01|exon_{i:03d}|manual|{safe_name(args.gene)}\n{e.seq}\n")
+    meta = {
+        "gene_id":None, "symbol":args.gene, "tax_id":None, "taxname":"manual reference",
+        "query_species":"manual reference", "transcript_accession":"manual", "score":None,
+        "accepted":True, "primary_reference":True, "reference_directory":str(refdir),
+        "coding_exon_count":len(exons), "cds_length":len(cds),
+    }
+    pd.DataFrame([meta]).to_csv(outdir/"references"/"reference_manifest.tsv",sep="\t",index=False)
+    return {"manifest":[meta],"primary":meta,"primary_exons":dst,
+            "primary_cds":refdir/"cds.fna","discovery_queries":rescue}
+
+
+def main(argv: Optional[Sequence[str]] = None):
+    args=parse_args(argv)
+    args.outdir=args.outdir.resolve(); args.outdir.mkdir(parents=True,exist_ok=True)
+    logging.basicConfig(
+        level=getattr(logging,args.log_level), format="%(asctime)s %(levelname)s %(message)s",
+        handlers=[logging.StreamHandler(sys.stderr),logging.FileHandler(args.outdir/"pipeline.log")],
+        force=True,
+    )
+    logging.info("Generalized gene/taxon pipeline v%s | gene=%s | taxon=%s",VERSION,args.gene,args.taxon)
+
+    blastn_exe=require_exe("blastn", required=not args.report_only)
+    datasets_exe=require_exe("datasets", required=not args.report_only)
+    repeatmasker_exe=require_exe("RepeatMasker", required=False)
+    if not repeatmasker_exe:
+        logging.warning("RepeatMasker not found. Repeat family/class annotation will use conservative sequence-composition fallback only.")
+
+    run_meta_path=args.outdir/"run_metadata.json"
+    if args.report_only:
+        targets_path=args.outdir/"targets_used.tsv"
+        exons_path=args.outdir/"reference_exons.fa"
+        tree_path=args.tree.resolve() if args.tree else args.outdir/"species_tree.newick"
+        if not targets_path.exists() or not exons_path.exists() or not tree_path.exists():
+            raise RuntimeError("--report-only requires targets_used.tsv, reference_exons.fa, and species_tree.newick in the output directory (or --tree)")
+        targets=load_targets(targets_path,False)
+        ref_exons,ref_cds=load_reference_exons(exons_path)
+        run_meta=json.loads(run_meta_path.read_text()) if run_meta_path.exists() else {"gene":args.gene,"taxon":args.taxon}
+        outputs=aggregate_and_report(args.outdir,targets,ref_exons,ref_cds,tree_path,
+                                     repeatmasker_exe,args.repeat_threads,run_meta)
+        print(outputs["report"])
+        return
+
+    # 1. Resolve taxon and discover all current genomes.
+    taxon_info=resolve_taxon(args.taxon,datasets_exe)
+    logging.info("Resolved taxon: %s (TaxID %s; rank=%s)",taxon_info["name"],taxon_info["tax_id"],taxon_info.get("rank",""))
+    if args.targets_tsv:
+        targets=load_targets(args.targets_tsv,drop_paired_duplicates=not args.keep_paired_gca_gcf)
+        if "Assembly QC Score" not in targets.columns:
+            targets["Assembly QC Score"]=[assembly_quality_score(r) for r in targets.to_dict(orient="records")]
+        (args.outdir/"inputs").mkdir(parents=True,exist_ok=True)
+        targets.to_csv(args.outdir/"inputs"/"targets_discovered.tsv",sep="\t",index=False)
+        all_targets=targets.copy()
+    else:
+        all_targets,targets=discover_target_assemblies(
+            taxon_info["tax_id"],datasets_exe,args.outdir,
+            include_atypical=args.include_atypical_assemblies,
+            drop_paired_duplicates=not args.keep_paired_gca_gcf,
+        )
+    if targets.empty:
+        raise RuntimeError("No target assemblies remain after filtering")
+
+    # 2. Automatically obtain and QC close ortholog references, unless explicitly supplied.
+    if args.reference_exons:
+        refs=_prepare_manual_reference(args,args.outdir)
+    else:
+        refs=select_reference_panel(
+            args.gene,taxon_info,targets,datasets_exe,args.outdir,
+            num_references=max(1,args.num_references),
+            candidate_species=max(1,args.reference_candidate_species),
+            explicit_species=args.reference_species,
+        )
+    ref_exons,ref_cds=load_reference_exons(Path(refs["primary_exons"]))
+    if len(ref_cds) < 3 or len(ref_cds)%3:
+        raise RuntimeError("Primary reference CDS failed final frame validation")
+    logging.info("Primary reference: %s | %s | %d coding exons | %d nt CDS",
+                 refs["primary"].get("taxname") or refs["primary"].get("query_species"),
+                 refs["primary"].get("transcript_accession"),len(ref_exons),len(ref_cds))
+
+    # 3. Build or copy a tree. Auto-tree is a taxonomy topology, not a dated molecular phylogeny.
+    tree_path=args.outdir/"species_tree.newick"
+    if args.tree:
+        shutil.copy2(args.tree.resolve(),tree_path)
+        tree_source="user-supplied Newick"
+    else:
+        taxonomy_tree_from_targets(taxon_info,targets,datasets_exe,tree_path)
+        tree_source="NCBI Taxonomy-derived topology (no branch lengths)"
+
+    if args.num_shards<1 or not (0<=args.shard_index<args.num_shards):
+        raise ValueError("Invalid --num-shards/--shard-index")
+    targets=targets.iloc[max(0,args.start_at):].reset_index(drop=True)
+    if args.num_shards>1:
+        targets=targets.iloc[[i for i in range(len(targets)) if i%args.num_shards==args.shard_index]].reset_index(drop=True)
+    if args.max_assemblies>0:
+        targets=targets.head(args.max_assemblies).copy()
+    logging.info("Targets in this run: %d accessions, %d species keys",len(targets),targets["Species Key"].nunique())
+    targets.to_csv(args.outdir/"targets_used.tsv",sep="\t",index=False)
+
+    run_meta={
+        "pipeline_version":VERSION,
+        "gene":args.gene,
+        "taxon":args.taxon,
+        "taxon_name":taxon_info["name"],
+        "taxon_id":taxon_info["tax_id"],
+        "taxon_rank":taxon_info.get("rank",""),
+        "tree_source":tree_source,
+        "primary_reference":refs["primary"],
+        "reference_manifest":refs["manifest"],
+        "reference_candidate_qc":"references/reference_candidate_qc.tsv" if (args.outdir/"references"/"reference_candidate_qc.tsv").exists() else "",
+        "all_assemblies_discovered":len(all_targets),
+        "assemblies_after_pair_filter":len(targets),
+        "storage_policy":{
+            "keep_genomes":bool(args.keep_genomes),
+            "minimum_free_space_gb":args.min_free_space_gb,
+            "gene_package_zips_retained":False,
+            "genome_package_zips_retained":False,
+            "raw_blast_compression":"gzip",
+        },
+    }
+    run_meta_path.write_text(json.dumps(run_meta,indent=2,default=str))
+
+    gmap={k:str(v) for k,v in load_genome_map(args.genome_map).items()}
+    args_dict=vars(args).copy()
+    args_dict.update({
+        "outdir":str(args.outdir),
+        "exons":str(refs["primary_exons"]),
+        "discovery_queries":str(refs["discovery_queries"]),
+        "blastn_exe":blastn_exe,
+        "datasets_exe":datasets_exe,
+    })
+    refser=[asdict(e) for e in ref_exons]
+    rows=targets.to_dict(orient="records")
+    if args.workers<=1:
+        for i,row in enumerate(rows,1):
+            logging.info("[%d/%d] %s | %s",i,len(rows),row["Assembly Accession"],row["Organism Name"])
+            analyze_assembly(row,args_dict,refser,ref_cds,gmap)
+    else:
+        logging.warning("workers=%d can multiply peak disk use because several genome FASTAs may coexist",args.workers)
+        with ThreadPoolExecutor(max_workers=args.workers) as ex:
+            fut={ex.submit(analyze_assembly,row,args_dict,refser,ref_cds,gmap):row for row in rows}
+            done=0
+            for f in as_completed(fut):
+                done+=1; row=fut[f]
+                try:
+                    r=f.result(); logging.info("[%d/%d] completed %s: %s",done,len(rows),row["Assembly Accession"],r.get("status"))
+                except Exception:
+                    logging.exception("Unhandled worker failure for %s",row["Assembly Accession"])
+
+    if args.skip_report:
+        logging.info("Assembly analysis complete; aggregation/report skipped by --skip-report")
+        print(args.outdir)
+        return
+
+    outputs=aggregate_and_report(args.outdir,targets,ref_exons,ref_cds,tree_path,
+                                 repeatmasker_exe,args.repeat_threads,run_meta)
+    logging.info("HTML report: %s",outputs["report"])
+    logging.info("Tables: %s",outputs["tables"])
+    print(outputs["report"])
+
+
+
+
+
+# =============================================================================
+# Cetacean stem-lineage gene-loss extension (v3)
+# =============================================================================
+#
+# Design goals:
+#   * one required input: a gene symbol;
+#   * a frozen, phylogenetically distributed cetacean + terrestrial-outgroup panel;
+#   * persistent compressed genome cache shared across many genes;
+#   * conservative disruption evidence inherited from the v2 engine above;
+#   * reference-coordinate codon alignment that neutralizes frame disruptions for codeml;
+#   * PAML branch-category omega estimates and Meredith-style loss dating;
+#   * ready-to-run SRA short-read verification manifests and query FASTA files.
+#
+# The absolute ages used for the default cetacean-stem bracket are deliberately
+# explicit and auditable rather than hidden in code.  They are the mean ages from
+# McGowen et al. (2020, Systematic Biology): Whippomorpha = 53.92 Ma and crown
+# Cetacea = 36.72 Ma.  Users can override them on the command line.
+
+CETACEAN_PANEL_VERSION = "2026-08-v1"
+DEFAULT_WHIPPOMORPHA_AGE_MA = 53.92
+DEFAULT_CETACEA_AGE_MA = 36.72
+DEFAULT_FUNCTIONAL_TO_PSEUDOGENE_DS_RATIO = 0.70
+
+# One slot is one desired phylogenetic position. Candidate alternatives are used
+# only when the preferred species lacks an assembly meeting the defensible QC tier.
+CETACEAN_PANEL_SLOTS = [
+    # terrestrial cetartiodactyl outgroups, progressively closer to Cetacea
+    {"slot":"land_tylopoda", "role":"land", "clade":"Tylopoda", "candidates":["Camelus dromedarius", "Camelus bactrianus"]},
+    {"slot":"land_suina", "role":"land", "clade":"Suina", "candidates":["Sus scrofa"]},
+    {"slot":"land_bovid", "role":"land", "clade":"Ruminantia", "candidates":["Bos taurus"]},
+    {"slot":"land_caprine", "role":"land", "clade":"Ruminantia", "candidates":["Ovis aries", "Capra hircus"]},
+    {"slot":"land_cervid", "role":"land", "clade":"Ruminantia", "candidates":["Cervus elaphus", "Odocoileus virginianus"]},
+    {"slot":"land_hippo_common", "role":"hippo", "clade":"Hippopotamidae", "candidates":["Hippopotamus amphibius"]},
+    {"slot":"land_hippo_pygmy", "role":"hippo", "clade":"Hippopotamidae", "candidates":["Choeropsis liberiensis"]},
+
+    # Mysticeti
+    {"slot":"mysticeti_balaenid", "role":"cetacean", "suborder":"Mysticeti", "clade":"Balaenidae", "candidates":["Balaena mysticetus", "Eubalaena glacialis"]},
+    {"slot":"mysticeti_gray", "role":"cetacean", "suborder":"Mysticeti", "clade":"Balaenopteroidea", "candidates":["Eschrichtius robustus"]},
+    {"slot":"mysticeti_rorqual_1", "role":"cetacean", "suborder":"Mysticeti", "clade":"Balaenopteridae", "candidates":["Balaenoptera musculus", "Balaenoptera physalus"]},
+    {"slot":"mysticeti_rorqual_2", "role":"cetacean", "suborder":"Mysticeti", "clade":"Balaenopteridae", "candidates":["Balaenoptera acutorostrata", "Megaptera novaeangliae"]},
+
+    # Odontoceti: early divergences, river-dolphin lineages, and Delphinoidea
+    {"slot":"odontoceti_physeter", "role":"cetacean", "suborder":"Odontoceti", "clade":"Physeteroidea", "candidates":["Physeter macrocephalus"]},
+    {"slot":"odontoceti_kogia", "role":"cetacean", "suborder":"Odontoceti", "clade":"Physeteroidea", "candidates":["Kogia breviceps"]},
+    {"slot":"odontoceti_platanista", "role":"cetacean", "suborder":"Odontoceti", "clade":"Platanistidae", "candidates":["Platanista gangetica"]},
+    {"slot":"odontoceti_ziphiid", "role":"cetacean", "suborder":"Odontoceti", "clade":"Ziphiidae", "candidates":["Ziphius cavirostris", "Mesoplodon densirostris"]},
+    {"slot":"odontoceti_inia", "role":"cetacean", "suborder":"Odontoceti", "clade":"Iniidae", "candidates":["Inia geoffrensis"]},
+    {"slot":"odontoceti_lipotes", "role":"cetacean", "suborder":"Odontoceti", "clade":"Lipotidae", "candidates":["Lipotes vexillifer"]},
+    {"slot":"odontoceti_monodontid", "role":"cetacean", "suborder":"Odontoceti", "clade":"Monodontidae", "candidates":["Monodon monoceros", "Delphinapterus leucas"]},
+    {"slot":"odontoceti_phocoenid", "role":"cetacean", "suborder":"Odontoceti", "clade":"Phocoenidae", "candidates":["Phocoena phocoena", "Neophocaena asiaeorientalis"]},
+    {"slot":"odontoceti_delphinid_1", "role":"cetacean", "suborder":"Odontoceti", "clade":"Delphinidae", "candidates":["Orcinus orca"]},
+    {"slot":"odontoceti_delphinid_2", "role":"cetacean", "suborder":"Odontoceti", "clade":"Delphinidae", "candidates":["Tursiops truncatus"]},
+    {"slot":"odontoceti_delphinid_3", "role":"cetacean", "suborder":"Odontoceti", "clade":"Delphinidae", "candidates":["Lagenorhynchus obliquidens", "Delphinus delphis"]},
+]
+
+
+def _panel_quality_tier(r: Dict[str, Any]) -> Tuple[Optional[str], str]:
+    """Return an auditable assembly QC tier or reject the assembly.
+
+    Tier A: current, non-atypical chromosome/complete assembly, or exceptionally
+            contiguous scaffold assembly.
+    Tier B: non-atypical scaffold assembly with strong contiguity.
+    Hard reject: contig-only, implausible mammalian assembly size, or very low N50.
+    """
+    if bool(r.get("Atypical")):
+        return None, "atypical assembly"
+    level = str(r.get("Assembly Level", "")).lower()
+    contig_n50 = _as_int(r.get("Contig N50"), 0) or 0
+    scaffold_n50 = _as_int(r.get("Scaffold N50"), 0) or 0
+    size = _as_int(r.get("Total Sequence Length"), 0) or 0
+    if size and not (1_500_000_000 <= size <= 4_500_000_000):
+        return None, f"implausible cetartiodactyl genome span ({size})"
+    if "contig" in level and "scaffold" not in level:
+        return None, "contig-level assembly"
+    if level in {"complete genome", "complete"} or "chromosome" in level:
+        if contig_n50 and contig_n50 < 100_000:
+            return None, f"chromosome assembly but contig N50 <100 kb ({contig_n50})"
+        return "A", "chromosome/complete assembly"
+    if "scaffold" in level:
+        if contig_n50 >= 1_000_000 and (scaffold_n50 == 0 or scaffold_n50 >= 10_000_000):
+            return "A", "scaffold assembly; contig N50 >=1 Mb and scaffold N50 >=10 Mb"
+        if contig_n50 >= 250_000 and (scaffold_n50 == 0 or scaffold_n50 >= 2_000_000):
+            return "B", "scaffold assembly; contig N50 >=250 kb and scaffold N50 >=2 Mb"
+        return None, f"scaffold contiguity below threshold (contig N50={contig_n50}, scaffold N50={scaffold_n50})"
+    return None, f"unsupported assembly level: {r.get('Assembly Level','')}"
+
+
+def _discover_species_assemblies(species: str, datasets_exe: str) -> List[Dict[str, Any]]:
+    rows = datasets_json(
+        datasets_exe,
+        ["summary", "genome", "taxon", species, "--limit", "all", "--assembly-version", "current", "--exclude-atypical"],
+        retries=3, backoff=3.0, allow_failure=True,
+    )
+    parsed = [parse_genome_report(x) for x in rows]
+    exact = []
+    for r in parsed:
+        if not r.get("Assembly Accession"):
+            continue
+        # Avoid silently selecting a related species returned by a broad taxon query.
+        if species_key(r.get("Organism Name", "")).lower() != species_key(species).lower():
+            continue
+        tier, reason = _panel_quality_tier(r)
+        r["Panel QC Tier"] = tier or "REJECT"
+        r["Panel QC Rationale"] = reason
+        r["Assembly QC Score"] = assembly_quality_score(r)
+        exact.append(r)
+    return exact
+
+
+def _assembly_sort_key(r: Dict[str, Any]):
+    tier_rank = {"A": 0, "B": 1}.get(r.get("Panel QC Tier"), 9)
+    gcf_rank = 0 if str(r.get("Assembly Accession", "")).startswith("GCF_") else 1
+    refcat = str(r.get("RefSeq Category", "")).lower()
+    cat_rank = 0 if "reference" in refcat else 1 if "representative" in refcat else 2
+    return (tier_rank, gcf_rank, cat_rank, -float(r.get("Assembly QC Score", 0.0)), str(r.get("Assembly Accession", "")))
+
+
+def select_or_load_cetacean_panel(cache_root: Path, datasets_exe: str, refresh: bool = False) -> pd.DataFrame:
+    panel_dir = cache_root / "panel" / CETACEAN_PANEL_VERSION
+    panel_dir.mkdir(parents=True, exist_ok=True)
+    manifest = panel_dir / "selected_assemblies.tsv"
+    audit = panel_dir / "assembly_selection_audit.tsv"
+    if manifest.exists() and not refresh:
+        df = pd.read_csv(manifest, sep="\t", dtype=str).fillna("")
+        for c in ["Organism TaxID", "Total Sequence Length", "Contig N50", "Scaffold N50"]:
+            if c in df.columns:
+                df[c] = pd.to_numeric(df[c], errors="coerce")
+        if "Assembly QC Score" in df.columns:
+            df["Assembly QC Score"] = pd.to_numeric(df["Assembly QC Score"], errors="coerce")
+        logging.info("Using frozen shared species panel: %s", manifest)
+        return df
+
+    selected = []
+    audit_rows = []
+    for slot in CETACEAN_PANEL_SLOTS:
+        slot_candidates = []
+        for pref_i, sp in enumerate(slot["candidates"]):
+            found = _discover_species_assemblies(sp, datasets_exe)
+            for r in found:
+                rr = dict(r)
+                rr.update({
+                    "Panel Slot": slot["slot"], "Panel Role": slot["role"],
+                    "Panel Suborder": slot.get("suborder", ""), "Panel Clade": slot.get("clade", ""),
+                    "Candidate Preference": pref_i + 1, "Requested Candidate": sp,
+                })
+                audit_rows.append(rr)
+                if rr.get("Panel QC Tier") in {"A", "B"}:
+                    slot_candidates.append(rr)
+        if not slot_candidates:
+            logging.warning("No assembly passed QC for panel slot %s (%s)", slot["slot"], ", ".join(slot["candidates"]))
+            continue
+        # Prefer the listed species order first only when QC tier is equal, then assembly quality.
+        slot_candidates.sort(key=lambda r: (_assembly_sort_key(r), int(r.get("Candidate Preference", 99))))
+        best = slot_candidates[0]
+        # If the best assembly comes from a lower-priority candidate but the preferred species has
+        # an equal QC tier, preserve preferred taxon identity unless the assembly score difference is large.
+        preferred_same_tier = [x for x in slot_candidates if int(x.get("Candidate Preference", 99)) == 1 and x.get("Panel QC Tier") == best.get("Panel QC Tier")]
+        if preferred_same_tier:
+            preferred_same_tier.sort(key=_assembly_sort_key)
+            p = preferred_same_tier[0]
+            if float(best.get("Assembly QC Score", 0)) - float(p.get("Assembly QC Score", 0)) < 10:
+                best = p
+        selected.append(best)
+
+    if not selected:
+        raise RuntimeError("No cetacean/outgroup assemblies passed panel QC")
+    df = pd.DataFrame(selected).drop_duplicates(subset=["Species Key"], keep="first")
+    # Defensible minimum phylogenetic coverage.
+    n_cet = int((df["Panel Role"] == "cetacean").sum())
+    n_land = int(df["Panel Role"].isin(["land", "hippo"]).sum())
+    n_mys = int((df.get("Panel Suborder", "") == "Mysticeti").sum())
+    n_odo = int((df.get("Panel Suborder", "") == "Odontoceti").sum())
+    n_hip = int((df["Panel Role"] == "hippo").sum())
+    if n_cet < 10 or n_land < 5 or n_mys < 3 or n_odo < 6 or n_hip < 1:
+        raise RuntimeError(
+            f"Selected panel is phylogenetically underpowered after QC: cetaceans={n_cet}, land/hippo={n_land}, "
+            f"Mysticeti={n_mys}, Odontoceti={n_odo}, hippos={n_hip}. Inspect {audit}."
+        )
+    df.to_csv(manifest, sep="\t", index=False)
+    pd.DataFrame(audit_rows).to_csv(audit, sep="\t", index=False)
+    (panel_dir / "criteria.txt").write_text(
+        "Frozen panel criteria\n"
+        "1. Current, non-atypical NCBI assembly.\n"
+        "2. One assembly per phylogenetic slot/species.\n"
+        "3. Prefer GCF and RefSeq reference/representative records.\n"
+        "4. Tier A: chromosome/complete, or scaffold with contig N50 >=1 Mb and scaffold N50 >=10 Mb.\n"
+        "5. Tier B fallback: scaffold with contig N50 >=250 kb and scaffold N50 >=2 Mb.\n"
+        "6. Reject contig-only and implausible mammalian assembly sizes.\n"
+        "7. Freeze this manifest across genes unless --refresh-panel is requested.\n"
+    )
+    return df
+
+
+def _gzip_file(src: Path, dst: Path) -> None:
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    tmp = dst.with_suffix(dst.suffix + ".tmp")
+    with open(src, "rb") as inp, gzip.open(tmp, "wb", compresslevel=5) as out:
+        shutil.copyfileobj(inp, out, length=8 * 1024 * 1024)
+    tmp.replace(dst)
+
+
+def ensure_shared_compressed_genome(row: Dict[str, Any], cache_root: Path, datasets_exe: str,
+                                    retries: int = 4, backoff: float = 5.0,
+                                    ftp_fallback: bool = True) -> Path:
+    accession = str(row["Assembly Accession"])
+    gdir = cache_root / "genomes" / safe_name(accession)
+    gdir.mkdir(parents=True, exist_ok=True)
+    gz = gdir / f"{safe_name(accession)}.genomic.fna.gz"
+    done = gdir / ".complete.json"
+    if gz.exists() and gz.stat().st_size > 1_000_000 and done.exists():
+        return gz
+    # Reuse the mature v2 downloader, but retain only a compressed FASTA globally.
+    tmp_root = cache_root / "_download_tmp" / f"{safe_name(accession)}_{os.getpid()}"
+    shutil.rmtree(tmp_root, ignore_errors=True)
+    tmp_root.mkdir(parents=True, exist_ok=True)
+    try:
+        fna = download_genome(accession, tmp_root, datasets_exe, retries=retries,
+                              backoff=backoff, ftp_fallback=ftp_fallback)
+        _gzip_file(fna, gz)
+        done.write_text(json.dumps({
+            "accession": accession,
+            "organism": row.get("Organism Name", ""),
+            "compressed_bytes": gz.stat().st_size,
+            "panel_version": CETACEAN_PANEL_VERSION,
+            "created": time.strftime("%Y-%m-%dT%H:%M:%S"),
+        }, indent=2))
+        return gz
+    finally:
+        shutil.rmtree(tmp_root, ignore_errors=True)
+
+
+def materialize_genome(gz: Path, scratch_root: Path, accession: str) -> Path:
+    scratch_root.mkdir(parents=True, exist_ok=True)
+    out = scratch_root / f"{safe_name(accession)}.{os.getpid()}.fna"
+    if out.exists():
+        out.unlink()
+    with gzip.open(gz, "rb") as inp, open(out, "wb") as dst:
+        shutil.copyfileobj(inp, dst, length=8 * 1024 * 1024)
+    return out
+
+
+def _tip_for_slot(df: pd.DataFrame, slot: str) -> Optional[str]:
+    g = df[df["Panel Slot"] == slot]
+    if g.empty:
+        return None
+    return str(g.iloc[0]["Species Key"])
+
+
+def _qnewick(s: str) -> str:
+    return "'" + str(s).replace("'", "''") + "'"
+
+
+def _clade_newick(children: Sequence[Optional[str]], label: str) -> Optional[str]:
+    kids = [x for x in children if x]
+    if not kids:
+        return None
+    if len(kids) == 1:
+        # Retain a named unary clade. Bio.Phylo accepts it and it preserves branch semantics.
+        return f"({kids[0]}){safe_name(label)}"
+    return "(" + ",".join(kids) + ")" + safe_name(label)
+
+
+def build_cetacean_analysis_tree(panel: pd.DataFrame, outpath: Path) -> Path:
+    """Build the fixed biological topology used for shared-event mapping.
+
+    The panel is designed around robust high-level cetacean relationships.  Fine-scale
+    delphinid and rorqual branching is intentionally not used to infer the cetacean-stem
+    event, so minor topology uncertainty in those recent radiations cannot create a false
+    stem call.
+    """
+    tip = lambda slot: (_qnewick(_tip_for_slot(panel, slot)) if _tip_for_slot(panel, slot) else None)
+
+    bovidae = _clade_newick([tip("land_bovid"), tip("land_caprine")], "Bovidae")
+    ruminants = _clade_newick([tip("land_cervid"), bovidae], "Ruminantia")
+    hippos = _clade_newick([tip("land_hippo_common"), tip("land_hippo_pygmy")], "Hippopotamidae")
+
+    rorquals = _clade_newick([tip("mysticeti_rorqual_1"), tip("mysticeti_rorqual_2")], "Balaenopteridae")
+    balaenopteridae = _clade_newick([tip("mysticeti_gray"), rorquals], "Balaenopteroidea")
+    mysticeti = _clade_newick([tip("mysticeti_balaenid"), balaenopteridae], "Mysticeti")
+
+    physeteroidea = _clade_newick([tip("odontoceti_physeter"), tip("odontoceti_kogia")], "Physeteroidea")
+    river = _clade_newick([tip("odontoceti_inia"), tip("odontoceti_lipotes")], "RiverDolphinGrade")
+    monophoc = _clade_newick([tip("odontoceti_monodontid"), tip("odontoceti_phocoenid")], "Monodontoidea")
+    delphinid_pair = _clade_newick([tip("odontoceti_delphinid_2"), tip("odontoceti_delphinid_3")], "DelphininaeSample")
+    delphinids = _clade_newick([tip("odontoceti_delphinid_1"), delphinid_pair], "Delphinidae")
+    delphinoidea = _clade_newick([monophoc, delphinids], "Delphinoidea")
+    delphinida = _clade_newick([river, delphinoidea], "Delphinida")
+    later_odont = _clade_newick([tip("odontoceti_ziphiid"), delphinida], "CrownOdontocetiCore")
+    non_physeteroid = _clade_newick([tip("odontoceti_platanista"), later_odont], "NonPhyseteroidOdontoceti")
+    odontoceti = _clade_newick([physeteroidea, non_physeteroid], "Odontoceti")
+    cetacea = _clade_newick([mysticeti, odontoceti], "Cetacea")
+    whippomorpha = _clade_newick([hippos, cetacea], "Whippomorpha")
+    crown_arti = _clade_newick([ruminants, whippomorpha], "Cetruminantia")
+    suina_plus = _clade_newick([tip("land_suina"), crown_arti], "Artiofabula")
+    root = _clade_newick([tip("land_tylopoda"), suina_plus], "Cetartiodactyla")
+    if not root:
+        raise RuntimeError("Could not build cetacean panel tree")
+    outpath.parent.mkdir(parents=True, exist_ok=True)
+    outpath.write_text(root + ";\n")
+    return outpath
+
+
+def _slot_members(panel: pd.DataFrame, *, role: Optional[str] = None,
+                  suborder: Optional[str] = None, clade: Optional[str] = None) -> set:
+    d = panel
+    if role is not None:
+        d = d[d["Panel Role"] == role]
+    if suborder is not None:
+        d = d[d["Panel Suborder"] == suborder]
+    if clade is not None:
+        d = d[d["Panel Clade"] == clade]
+    return set(d["Species Key"].astype(str))
+
+
+def species_gene_states(results: List[Dict[str, Any]], panel: pd.DataFrame) -> pd.DataFrame:
+    rows = []
+    result_by_sp = {str(r.get("species_key")): r for r in results if r.get("species_key")}
+    for _, p in panel.iterrows():
+        sp = str(p["Species Key"])
+        r = result_by_sp.get(sp)
+        if not r or r.get("status") != "ok":
+            state, reason, callable_fraction = "UNKNOWN", "assembly analysis not callable", float("nan")
+            disruptive = []
+            strong = []
+            provisional = []
+            derived = []
+        else:
+            ex = r.get("exons", []) or []
+            n = len(ex)
+            callable_n = sum(1 for x in ex if x.get("confidence") in {"HIGH", "MEDIUM"} and float(x.get("coverage", 0) or 0) >= 0.70)
+            callable_fraction = callable_n / n if n else 0.0
+            disruptive = [e for e in r.get("events", []) if e.get("gene_disrupting") and e.get("confidence") in {"HIGH", "MEDIUM"}]
+            provisional = [e for e in disruptive if str(e.get("event_type", "")).startswith("potential_splice_") or str(e.get("event_type", "")).startswith("candidate_")]
+            derived = [e for e in disruptive if str(e.get("event_type", "")) == "frameshift_induced_stop"]
+            # frameshift_induced_stop is a consequence of an upstream indel, not an
+            # independent lesion. It must not upgrade a provisional candidate indel.
+            strong = [e for e in disruptive if e not in provisional and e not in derived]
+            if strong:
+                state = "LOST"
+                reason = f"{len(strong)} medium/high-confidence non-provisional disruptive event(s)"
+            elif provisional:
+                state = "UNKNOWN"
+                reason = f"only provisional splice/candidate disruption evidence ({len(provisional)} event(s)); not promoted to gene loss"
+            elif callable_fraction >= 0.80:
+                state = "INTACT"
+                reason = "no disruptive event and >=80% coding exons callable"
+            else:
+                state = "UNKNOWN"
+                reason = "insufficient callable coding sequence for confident absence"
+        rows.append({
+            "species_key": sp, "panel_slot": p.get("Panel Slot", ""), "panel_role": p.get("Panel Role", ""),
+            "panel_suborder": p.get("Panel Suborder", ""), "gene_state": state,
+            "callable_exon_fraction": callable_fraction, "state_reason": reason,
+            "disruptive_event_count": len(disruptive),
+            "strong_disruptive_event_count": len(strong) if r and r.get("status") == "ok" else 0,
+            "provisional_disruptive_event_count": len(provisional) if r and r.get("status") == "ok" else 0,
+            "derived_consequence_event_count": len(derived) if r and r.get("status") == "ok" else 0,
+            "disruptive_events": ";".join(sorted({str(x.get("event_type", "")) for x in disruptive})),
+        })
+    return pd.DataFrame(rows)
+
+
+def infer_cetacean_stem_gene_loss(states_df: pd.DataFrame, tree_path: Path) -> Dict[str, Any]:
+    tree = Phylo.read(str(tree_path), "newick")
+    state_map = {}
+    for _, r in states_df.iterrows():
+        state_map[str(r.species_key)] = 1 if r.gene_state == "LOST" else 0 if r.gene_state == "INTACT" else None
+    inf = fitch_event(tree, state_map)
+    origins = [x["node"] for x in inf["origins"]]
+    mys = states_df[states_df.panel_suborder == "Mysticeti"]
+    odo = states_df[states_df.panel_suborder == "Odontoceti"]
+    land = states_df[states_df.panel_role.isin(["land", "hippo"])]
+    hip = states_df[states_df.panel_role == "hippo"]
+    metrics = {
+        "mysticeti_lost": int((mys.gene_state == "LOST").sum()),
+        "mysticeti_callable": int(mys.gene_state.isin(["LOST", "INTACT"]).sum()),
+        "odontoceti_lost": int((odo.gene_state == "LOST").sum()),
+        "odontoceti_callable": int(odo.gene_state.isin(["LOST", "INTACT"]).sum()),
+        "land_intact": int((land.gene_state == "INTACT").sum()),
+        "land_callable": int(land.gene_state.isin(["LOST", "INTACT"]).sum()),
+        "hippo_intact": int((hip.gene_state == "INTACT").sum()),
+        "hippo_callable": int(hip.gene_state.isin(["LOST", "INTACT"]).sum()),
+        "parsimony_score": inf["parsimony_score"],
+        "inferred_origins": " | ".join(origins),
+        "inferred_reversions": " | ".join(x["node"] for x in inf["reversions"]),
+    }
+    # Stringent by design. We require both major cetacean suborders and intact
+    # terrestrial evidence, including hippo when callable.
+    stem = (
+        "Cetacea" in origins and
+        metrics["mysticeti_lost"] >= 2 and metrics["odontoceti_lost"] >= 4 and
+        metrics["land_intact"] >= 3 and
+        (metrics["hippo_callable"] == 0 or metrics["hippo_intact"] >= 1) and
+        not inf["reversions"]
+    )
+    metrics["cetacean_stem_loss_supported"] = bool(stem)
+    metrics["decision"] = (
+        "SUPPORTED: loss maps to the stem branch leading to crown Cetacea"
+        if stem else
+        "NOT SUPPORTED at stringent stem-lineage criteria; inspect species states and event mapping"
+    )
+    return metrics
+
+
+def cetacean_stem_shared_events(phy_df: pd.DataFrame, species_events: pd.DataFrame,
+                                 panel: pd.DataFrame) -> pd.DataFrame:
+    if phy_df.empty or species_events.empty:
+        return pd.DataFrame()
+    cet = _slot_members(panel, role="cetacean")
+    land = _slot_members(panel, role="land") | _slot_members(panel, role="hippo")
+    mys = _slot_members(panel, suborder="Mysticeti")
+    odo = _slot_members(panel, suborder="Odontoceti")
+    rows = []
+    for _, pr in phy_df.iterrows():
+        key = pr["event_key"]
+        gene_disrupting_mask = species_events.get("gene_disrupting", pd.Series(False, index=species_events.index)).astype(str).str.lower().isin(["true", "1"])
+        sg = species_events[(species_events.event_key == key) & species_events.species_event_confidence.isin(["HIGH", "MEDIUM"]) & gene_disrupting_mask]
+        pos = set(sg.species_key.astype(str))
+        if not pos:
+            continue
+        land_pos = pos & land
+        cet_pos = pos & cet
+        support_frac = _as_float(pr.get("mrca_callable_support_fraction"), float("nan"))
+        no_reversal = not str(pr.get("inferred_reversions", "")).strip() or str(pr.get("inferred_reversions", "")).strip().lower() == "nan"
+        if (len(cet_pos & mys) >= 2 and len(cet_pos & odo) >= 2 and not land_pos and
+                "Cetacea" in str(pr.get("inferred_origins", "")) and no_reversal and
+                (pd.isna(support_frac) or support_frac >= 0.60)):
+            rr = dict(pr)
+            rr.update({
+                "cetacean_positive_species": len(cet_pos),
+                "mysticeti_positive_species": len(cet_pos & mys),
+                "odontoceti_positive_species": len(cet_pos & odo),
+                "terrestrial_positive_species": 0,
+                "event_evidence_class": ("PROVISIONAL" if str(pr.get("event_type", "")).startswith(("potential_splice_", "candidate_")) else "DIRECT_DISRUPTION"),
+                "stem_branch_older_bound_ma": DEFAULT_WHIPPOMORPHA_AGE_MA,
+                "stem_branch_younger_bound_ma": DEFAULT_CETACEA_AGE_MA,
+            })
+            rows.append(rr)
+    return pd.DataFrame(rows)
+
+
+def _codonize_projection(seq: str, events: Sequence[Dict[str, Any]], ref_len: int) -> Tuple[str, Dict[str, Any]]:
+    s = (seq or "").upper().replace("U", "T")
+    if len(s) < ref_len:
+        s += "N" * (ref_len - len(s))
+    elif len(s) > ref_len:
+        s = s[:ref_len]
+    chars = list(s)
+    masked_codons = set()
+    # Mask codons directly affected by frame-changing events. Downstream coordinates stay
+    # anchored to the primary reference, so the alignment does not inherit the frameshift.
+    for e in events or []:
+        et = str(e.get("event_type", ""))
+        if "frameshift" not in et:
+            continue
+        cp = _as_int(e.get("codon_pos"), None)
+        if cp:
+            masked_codons.add(cp)
+    ncod = len(chars) // 3
+    stop_masked = 0
+    unknown_masked = 0
+    out = []
+    for c in range(1, ncod + 1):
+        cod = "".join(chars[(c-1)*3:c*3])
+        if c in masked_codons or set(cod) - DNA:
+            out.append("NNN")
+            unknown_masked += 1
+            continue
+        aa = str(Seq(cod).translate())
+        if aa == "*":
+            out.append("NNN")
+            stop_masked += 1
+        else:
+            out.append(cod)
+    return "".join(out), {
+        "frameshift_codons_masked": len(masked_codons),
+        "stop_codons_masked": stop_masked,
+        "unknown_codons_masked": unknown_masked,
+    }
+
+
+def build_codon_alignment(outdir: Path, ref_cds: str, results: List[Dict[str, Any]],
+                          panel: pd.DataFrame) -> Tuple[Path, Path, pd.DataFrame, Dict[str, str]]:
+    adir = outdir / "selection_and_timing" / "codon_alignment"
+    adir.mkdir(parents=True, exist_ok=True)
+    # Remove the terminal stop column entirely if the reference contains it.
+    effective_len = len(ref_cds) - 3 if len(ref_cds) >= 3 and str(Seq(ref_cds[-3:]).translate()) == "*" else len(ref_cds)
+    effective_len -= effective_len % 3
+    by_sp = {str(r.get("species_key")): r for r in results if r.get("status") == "ok"}
+    seqs = {}
+    audit_rows = []
+    name_map = {}
+    used = set()
+    for _, p in panel.iterrows():
+        sp = str(p["Species Key"])
+        r = by_sp.get(sp)
+        if not r:
+            continue
+        proj = str(r.get("target_cds_reference_projection", ""))
+        if not proj:
+            continue
+        clean, audit = _codonize_projection(proj, r.get("events", []), effective_len)
+        if len(clean) != effective_len:
+            continue
+        base = re.sub(r"[^A-Za-z0-9_]", "_", sp.replace(" ", "_"))[:28] or "taxon"
+        nm = base
+        k = 2
+        while nm in used:
+            nm = (base[:24] + f"_{k}")[:28]; k += 1
+        used.add(nm)
+        name_map[sp] = nm
+        seqs[nm] = clean
+        audit_rows.append({"species_key": sp, "paml_name": nm, **audit,
+                           "aligned_nt": len(clean), "N_fraction": clean.count("N") / max(1, len(clean))})
+    if len(seqs) < 8:
+        raise RuntimeError(f"Only {len(seqs)} species yielded usable codon projections; too few for robust branch analysis")
+    fasta = adir / "cetacean_panel.codon_alignment.fasta"
+    with open(fasta, "w") as f:
+        for nm, seq in seqs.items():
+            f.write(f">{nm}\n{seq}\n")
+    phy = adir / "cetacean_panel.codon_alignment.phy"
+    with open(phy, "w") as f:
+        f.write(f" {len(seqs)} {effective_len}\n")
+        for nm, seq in seqs.items():
+            f.write(f"{nm}  {seq}\n")
+    audit_df = pd.DataFrame(audit_rows)
+    audit_df.to_csv(adir / "alignment_masking_audit.tsv", sep="\t", index=False)
+    pd.DataFrame([{"species_key": k, "paml_name": v} for k, v in name_map.items()]).to_csv(
+        adir / "species_name_map.tsv", sep="\t", index=False)
+    (adir / "README.txt").write_text(
+        "PAML-safe codon alignment method\n"
+        "* Each target CDS is projected onto the primary-reference nucleotide coordinates.\n"
+        "* Inserted bases are excluded from the PAML projection.\n"
+        "* Explicit deletions and unresolved reference positions are N.\n"
+        "* Codons directly affected by frame-changing indels are NNN.\n"
+        "* Premature/terminal stop codons are NNN; the primary-reference terminal stop column is removed.\n"
+        "This preserves homologous codon phase after frame-disrupting events rather than translating a shifted pseudogene frame.\n"
+    )
+    return fasta, phy, audit_df, name_map
+
+
+def _tree_to_paml_labeled(panel_tree: Path, name_map: Dict[str, str], stem_loss: bool) -> str:
+    tree = Phylo.read(str(panel_tree), "newick")
+    # Keep only taxa present in alignment.
+    keep = set(name_map)
+    for tip in list(tree.get_terminals()):
+        if tip.name not in keep:
+            try:
+                tree.prune(tip)
+            except Exception:
+                pass
+    # Rename tips first.
+    for tip in tree.get_terminals():
+        tip.name = name_map.get(tip.name, safe_name(tip.name))
+    parents, _ = assign_parents(tree)
+    cet = next((c for c in tree.find_clades() if c.name == "Cetacea"), None)
+    if cet is None:
+        raise RuntimeError("Cetacea node missing from analysis tree")
+    # PAML branch labels are placed after the child node/tip token. Category 1 is the
+    # transitional cetacean stem, category 2 contains descendant pseudogenic branches.
+    descendant_ids = {id(x) for x in cet.find_clades()}
+
+    def render(cl) -> str:
+        if cl.is_terminal():
+            base = cl.name
+        else:
+            base = "(" + ",".join(render(x) for x in cl.clades) + ")"
+        label = ""
+        if cl is cet:
+            label = " #1"
+        elif id(cl) in descendant_ids:
+            label = " #2"
+        return base + label
+    return render(tree.root) + ";\n"
+
+
+def _parse_codeml_omegas(text: str) -> List[float]:
+    patterns = [
+        r"w \(dN/dS\) for branches:\s*([0-9eE+\-.\s]+)",
+        r"omega \(dN/dS\) =\s*([0-9eE+\-.\s]+)",
+    ]
+    hits = []
+    for pat in patterns:
+        for m in re.finditer(pat, text):
+            vals = []
+            for x in re.findall(r"[-+]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][-+]?\d+)?", m.group(1)):
+                try: vals.append(float(x))
+                except ValueError: pass
+            if vals:
+                hits.append(vals)
+    # Prefer a 3-category line and the latest occurrence.
+    three = [x for x in hits if len(x) >= 3]
+    return three[-1][:3] if three else (hits[-1] if hits else [])
+
+
+def run_paml_branch_models(outdir: Path, alignment_phy: Path, panel_tree: Path,
+                           name_map: Dict[str, str], codeml_exe: str,
+                           stem_loss: bool) -> pd.DataFrame:
+    pdir = outdir / "selection_and_timing" / "paml"
+    pdir.mkdir(parents=True, exist_ok=True)
+    labeled = _tree_to_paml_labeled(panel_tree, name_map, stem_loss)
+    rows = []
+    for cf_name, codon_freq in [("CF1", 1), ("CF2", 2)]:
+        rdir = pdir / cf_name
+        rdir.mkdir(parents=True, exist_ok=True)
+        seq = rdir / "alignment.phy"
+        tree = rdir / "tree.nwk"
+        shutil.copy2(alignment_phy, seq)
+        tree.write_text(labeled)
+        ctl = rdir / "codeml.ctl"
+        ctl.write_text(textwrap.dedent(f"""\
+            seqfile = alignment.phy
+            treefile = tree.nwk
+            outfile = mlc.txt
+            noisy = 3
+            verbose = 1
+            runmode = 0
+            seqtype = 1
+            CodonFreq = {codon_freq}
+            clock = 0
+            aaDist = 0
+            model = 2
+            NSsites = 0
+            icode = 0
+            Mgene = 0
+            fix_kappa = 0
+            kappa = 2
+            fix_omega = 0
+            omega = 0.5
+            getSE = 0
+            RateAncestor = 0
+            Small_Diff = 5e-7
+            cleandata = 0
+            method = 0
+        """))
+        cp = subprocess.run([codeml_exe, ctl.name], cwd=str(rdir), stdout=subprocess.PIPE,
+                            stderr=subprocess.PIPE, text=True, check=False)
+        mlc = rdir / "mlc.txt"
+        combined = (mlc.read_text(errors="replace") if mlc.exists() else "") + "\n" + cp.stdout + "\n" + cp.stderr
+        omegas = _parse_codeml_omegas(combined)
+        row = {
+            "codon_frequency_model": cf_name, "CodonFreq": codon_freq,
+            "returncode": cp.returncode, "omega_functional": float("nan"),
+            "omega_transition": float("nan"), "omega_pseudogene_estimated": float("nan"),
+            "omega_vector": ";".join(map(str, omegas)), "output": str(mlc),
+        }
+        if len(omegas) >= 3:
+            row["omega_functional"], row["omega_transition"], row["omega_pseudogene_estimated"] = omegas[:3]
+            row["omega_background_terrestrial"] = omegas[0]
+            row["omega_cetacean_stem"] = omegas[1]
+            row["omega_crown_cetacea"] = omegas[2]
+            row["crown_category_interpretation"] = "post-loss pseudogenic" if stem_loss else "crown Cetacea (not assumed pseudogenic)"
+        elif stem_loss:
+            row["parse_warning"] = "Could not parse the expected three branch-category omega estimates"
+        rows.append(row)
+    df = pd.DataFrame(rows)
+    df.to_csv(pdir / "paml_omega_summary.tsv", sep="\t", index=False)
+    return df
+
+
+def meredith_component_times(total_branch_myr: float, omega_m: float, omega_f: float,
+                             omega_p: float, functional_ds_ratio: float) -> Tuple[float, float]:
+    """Resolve a mixed branch into functional and pseudogenic durations.
+
+    Let r = dS_functional / dS_pseudogene.  The mixed omega satisfies
+      omega_m = (omega_f*r*Tf + omega_p*Tp)/(r*Tf + Tp),  T=Tf+Tp.
+    Solving gives the expression below. r=1 is Meredith's equal-dS model;
+    r=0.7 reproduces their second model.
+    """
+    r = float(functional_ds_ratio)
+    den = (omega_p - omega_m) + r * (omega_m - omega_f)
+    if not all(math.isfinite(x) for x in [total_branch_myr, omega_m, omega_f, omega_p, r]):
+        return float("nan"), float("nan")
+    if total_branch_myr <= 0 or r <= 0 or den <= 0:
+        return float("nan"), float("nan")
+    tf = total_branch_myr * (omega_p - omega_m) / den
+    tp = total_branch_myr - tf
+    if tf < 0 or tp < 0 or tf > total_branch_myr or tp > total_branch_myr:
+        return float("nan"), float("nan")
+    return tf, tp
+
+
+def build_loss_timing_report(outdir: Path, paml_df: pd.DataFrame, stem_info: Dict[str, Any],
+                             older_age_ma: float, younger_age_ma: float) -> pd.DataFrame:
+    tdir = outdir / "selection_and_timing"
+    tdir.mkdir(parents=True, exist_ok=True)
+    branch_duration = older_age_ma - younger_age_ma
+    rows = []
+    if stem_info.get("cetacean_stem_loss_supported") and branch_duration > 0 and not paml_df.empty:
+        for _, r in paml_df.iterrows():
+            wf = _as_float(r.get("omega_functional"))
+            wm = _as_float(r.get("omega_transition"))
+            wp_est = _as_float(r.get("omega_pseudogene_estimated"))
+            for psource, wp in [("estimated_from_descendant_pseudogene_branches", wp_est), ("fixed_to_1", 1.0)]:
+                for ds_model, ratio in [("equal_synonymous_rates", 1.0), ("functional_dS_0.7x_pseudogene_dS", 0.7)]:
+                    tf, tp = meredith_component_times(branch_duration, wm, wf, wp, ratio)
+                    loss_age = older_age_ma - tf if math.isfinite(tf) else float("nan")
+                    valid = math.isfinite(loss_age) and younger_age_ma <= loss_age <= older_age_ma
+                    rows.append({
+                        "branch": "Whippomorpha_to_Cetacea_stem",
+                        "older_node": "Whippomorpha", "older_bound_ma": older_age_ma,
+                        "younger_node": "Cetacea", "younger_bound_ma": younger_age_ma,
+                        "branch_duration_myr": branch_duration,
+                        "codon_frequency_model": r.get("codon_frequency_model"),
+                        "omega_functional": wf, "omega_mixed_stem": wm,
+                        "omega_pseudogene": wp, "omega_pseudogene_source": psource,
+                        "synonymous_rate_model": ds_model, "functional_to_pseudogene_dS_ratio": ratio,
+                        "functional_duration_myr": tf, "pseudogenic_duration_myr": tp,
+                        "estimated_loss_age_ma": loss_age,
+                        "valid_within_phylogenetic_bracket": bool(valid),
+                    })
+    df = pd.DataFrame(rows)
+    df.to_csv(tdir / "meredith_loss_timing_estimates.tsv", sep="\t", index=False)
+    valid = df[df.get("valid_within_phylogenetic_bracket", pd.Series(dtype=bool)) == True] if not df.empty else pd.DataFrame()
+    summary = {
+        "cetacean_stem_loss_supported": bool(stem_info.get("cetacean_stem_loss_supported")),
+        "phylogenetic_bracket_ma": [older_age_ma, younger_age_ma],
+        "valid_meredith_estimate_count": len(valid),
+        "meredith_min_age_ma": float(valid.estimated_loss_age_ma.min()) if len(valid) else None,
+        "meredith_max_age_ma": float(valid.estimated_loss_age_ma.max()) if len(valid) else None,
+        "meredith_median_age_ma": float(valid.estimated_loss_age_ma.median()) if len(valid) else None,
+        "interpretation": (
+            "Loss is phylogenetically bracketed on the cetacean stem; Meredith estimates refine its position within that branch."
+            if stem_info.get("cetacean_stem_loss_supported") else
+            "No stringent cetacean-stem loss was inferred, so a stem Meredith date is not reported."
+        ),
+    }
+    (tdir / "loss_timing_summary.json").write_text(json.dumps(summary, indent=2))
+    return df
+
+
+def _event_query_sequences(event: Dict[str, Any], ref_cds: str, target_projection: str,
+                           flank: int = 75) -> Tuple[str, str]:
+    """Build compact intact/disrupted allele queries for independent-read validation.
+
+    Indel alleles are reconstructed explicitly from the event call instead of relying on
+    the reference-coordinate projection, which intentionally masks/deletes indel bases.
+    """
+    if str(event.get("event_type", "")).startswith("potential_splice_") and event.get("assembly_genomic_context"):
+        return "", str(event.get("assembly_genomic_context", "")).upper()
+    cds_pos = _as_int(event.get("cds_pos"), None)
+    if not cds_pos:
+        return "", ""
+    pos0 = max(0, cds_pos - 1)
+    length = max(1, _as_int(event.get("length"), 1) or 1)
+    start = max(0, pos0 - flank)
+    end = min(len(ref_cds), pos0 + flank + length + 3)
+    ref = ref_cds[start:end].upper()
+    local_pos = pos0 - start
+    et = str(event.get("event_type", ""))
+    tar = ""
+    if et == "probable_exon_deletion":
+        # A synthetic CDS exon-junction is not a valid genomic WGS query.  Export
+        # the intact reference exon segment so reads can test residual exon coverage.
+        return ref, ""
+    if "deletion" in et and not et.startswith("candidate_"):
+        tar = ref[:local_pos] + ref[min(len(ref), local_pos + length):]
+    elif "insertion" in et and event.get("sequence"):
+        ins = str(event.get("sequence", "")).upper()
+        # event position is the reference anchor. Insert after the anchor base.
+        anchor = min(len(ref), local_pos + 1)
+        tar = ref[:anchor] + ins + ref[anchor:]
+    elif event.get("alt_codon_seq") and event.get("codon_pos"):
+        cp = _as_int(event.get("codon_pos"), None)
+        if cp:
+            cod0 = 3 * (cp - 1)
+            a = cod0 - start
+            tar = ref
+            if 0 <= a <= len(ref) - 3:
+                tar = ref[:a] + str(event.get("alt_codon_seq")).upper() + ref[a+3:]
+    if not tar:
+        proj = (target_projection or "").upper()
+        if proj:
+            tar = proj[start:min(len(proj), end)]
+    return ref, tar
+
+
+def discover_short_read_runs(species: str, max_runs: int = 3) -> List[Dict[str, Any]]:
+    """Best-effort discovery of public Illumina WGS SRA runs without downloading reads."""
+    term = f'"{species}"[Organism] AND WGS[Strategy] AND ILLUMINA[Platform] AND PAIRED[Layout]'
+    try:
+        u = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?" + urllib.parse.urlencode({
+            "db":"sra", "term":term, "retmax":"30", "retmode":"json"
+        })
+        data = json.loads(urllib.request.urlopen(u, timeout=45).read().decode("utf-8"))
+        ids = data.get("esearchresult", {}).get("idlist", [])
+        if not ids:
+            return []
+        s = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?" + urllib.parse.urlencode({
+            "db":"sra", "id":",".join(ids), "retmode":"json"
+        })
+        sm = json.loads(urllib.request.urlopen(s, timeout=45).read().decode("utf-8"))
+        out = []
+        for uid in sm.get("result", {}).get("uids", []):
+            rec = sm.get("result", {}).get(uid, {})
+            run_blob = str(rec.get("runs", ""))
+            for m in re.finditer(r'<Run\s+acc="([SED]RR\d+)"([^>]*)', run_blob):
+                attrs = m.group(2)
+                spots_m = re.search(r'total_spots="(\d+)"', attrs)
+                out.append({
+                    "species_key": species, "sra_run": m.group(1),
+                    "total_spots": int(spots_m.group(1)) if spots_m else None,
+                    "search_term": term,
+                })
+        # largest datasets first, but cap to limit verification work.
+        out.sort(key=lambda x: -(x.get("total_spots") or 0))
+        seen = set(); uniq = []
+        for x in out:
+            if x["sra_run"] not in seen:
+                seen.add(x["sra_run"]); uniq.append(x)
+            if len(uniq) >= max_runs: break
+        return uniq
+    except Exception as e:
+        logging.warning("SRA discovery failed for %s: %s", species, e)
+        return []
+
+
+def write_short_read_verification_bundle(outdir: Path, ref_cds: str, results: List[Dict[str, Any]],
+                                         panel: pd.DataFrame, stem_shared_df: pd.DataFrame,
+                                         discover_sra: bool = True) -> Path:
+    vdir = outdir / "short_read_verification"
+    qdir = vdir / "event_queries"
+    qdir.mkdir(parents=True, exist_ok=True)
+    result_by_sp = {str(r.get("species_key")): r for r in results if r.get("status") == "ok"}
+    stem_keys = set(stem_shared_df.event_key.astype(str)) if not stem_shared_df.empty and "event_key" in stem_shared_df.columns else set()
+    manifest_rows = []
+    for sp, r in result_by_sp.items():
+        for i, e in enumerate(r.get("events", []), 1):
+            if not e.get("gene_disrupting") or e.get("confidence") not in {"HIGH", "MEDIUM"}:
+                continue
+            if str(e.get("event_type", "")) == "frameshift_induced_stop":
+                # Derived consequence; verify the causal upstream frameshift instead.
+                continue
+            eid = "EV_" + md5_text("|".join([sp, str(e.get("event_type")), str(e.get("exon_index")), str(e.get("cds_pos")), str(e.get("length", ""))]))[:14]
+            refq, tarq = _event_query_sequences(e, ref_cds, r.get("target_cds_reference_projection", ""))
+            qfile = qdir / f"{eid}.fa"
+            with open(qfile, "w") as f:
+                if refq:
+                    f.write(f">{eid}|REFERENCE|{safe_name(sp)}|{e.get('event_type','')}\n{refq}\n")
+                if tarq and set(tarq) <= DNA_N and tarq.count("N") / max(1, len(tarq)) <= 0.20:
+                    f.write(f">{eid}|ASSEMBLY_ALLELE|{safe_name(sp)}|{e.get('event_type','')}\n{tarq}\n")
+            if qfile.stat().st_size == 0:
+                qfile.unlink(missing_ok=True)
+            try:
+                ekey = event_signature(pd.Series(e))
+            except Exception:
+                ekey = ""
+            manifest_rows.append({
+                "event_id": eid, "event_key": ekey, "species_key": sp, "assembly_accession": r.get("assembly_accession"),
+                "contig": (r.get("locus", {}) or {}).get("contig", ""),
+                "strand": (r.get("locus", {}) or {}).get("strand", ""),
+                "locus_start": (r.get("locus", {}) or {}).get("start"),
+                "locus_end": (r.get("locus", {}) or {}).get("end"),
+                "event_type": e.get("event_type"), "confidence": e.get("confidence"),
+                "exon_index": e.get("exon_index"), "cds_pos": e.get("cds_pos"),
+                "length": e.get("length"), "gene_disrupting": e.get("gene_disrupting"),
+                "is_shared_cetacean_stem_event": bool(ekey in stem_keys),
+                "genomic_start": e.get("genomic_start") or e.get("subject_start") or e.get("interval_start"),
+                "genomic_end": e.get("genomic_end") or e.get("subject_end") or e.get("interval_end"),
+                "query_fasta": str(qfile.relative_to(vdir)) if qfile.exists() else "",
+                "verification_note": (
+                    "Splice-site query is an assembly-derived genomic context containing the noncanonical motif; require independent read support for that motif."
+                    if str(e.get("event_type", "")).startswith("potential_splice_") else
+                    "Reference-exon query tests whether independent reads retain sequence across a putative exon deletion; interpret absence only relative to local/control depth."
+                    if str(e.get("event_type", "")) == "probable_exon_deletion" else
+                    "Compare intact and disrupted allele-query support in independent WGS reads; inspect read-level alignments and local depth around the variant."
+                ),
+            })
+    mf = pd.DataFrame(manifest_rows)
+    # Exact shared mutation keys are flagged when the phylogenetic layer maps them to the cetacean stem.
+    mf.to_csv(vdir / "event_manifest.tsv", sep="\t", index=False)
+
+    run_rows = []
+    if discover_sra:
+        disrupted_species = sorted(set(mf.species_key.astype(str))) if not mf.empty else []
+        for sp in disrupted_species:
+            run_rows.extend(discover_short_read_runs(sp, max_runs=3))
+    runs = pd.DataFrame(run_rows)
+    runs.to_csv(vdir / "short_read_runs.tsv", sep="\t", index=False)
+
+    remote = vdir / "verify_remote_sra.sh"
+    remote.write_text(r"""#!/usr/bin/env bash
+set -euo pipefail
+# Requires NCBI BLAST+ with blastn_vdb support (BLAST+ 2.13 or newer recommended).
+# Usage: bash verify_remote_sra.sh [threads]
+THREADS="${1:-4}"
+HERE="$(cd "$(dirname "$0")" && pwd)"
+OUT="$HERE/remote_sra_hits"
+mkdir -p "$OUT"
+command -v blastn_vdb >/dev/null || { echo "blastn_vdb not found in PATH" >&2; exit 2; }
+python3 - "$HERE" "$OUT" <<'PY2'
+import csv, pathlib, subprocess, sys
+here=pathlib.Path(sys.argv[1]); out=pathlib.Path(sys.argv[2])
+runs={}
+rp=here/'short_read_runs.tsv'
+if rp.exists():
+    with rp.open() as f:
+        for r in csv.DictReader(f, delimiter='\t'):
+            runs.setdefault(r['species_key'], []).append(r['sra_run'])
+with (here/'event_manifest.tsv').open() as f:
+    for e in csv.DictReader(f, delimiter='\t'):
+        if not e.get('query_fasta'):
+            continue
+        q=here/e['query_fasta']; sp=e['species_key']; eid=e['event_id']
+        for run in runs.get(sp, []):
+            op=out/f'{eid}.{run}.blast.tsv'
+            cmd=['blastn_vdb','-db',run,'-query',str(q),'-task','blastn-short','-dust','no',
+                 '-evalue','1e-5','-outfmt','6 qseqid sseqid pident length mismatch gapopen qstart qend sstart send evalue bitscore','-out',str(op)]
+            print('RUN', ' '.join(cmd), flush=True)
+            subprocess.run(cmd, check=False)
+PY2
+""")
+    remote.chmod(0o755)
+
+    local = vdir / "verify_local_reads.sh"
+    local.write_text(r"""#!/usr/bin/env bash
+set -euo pipefail
+# Fallback for a selected SRR. Downloads only the requested run.
+# Usage: bash verify_local_reads.sh SRR123456 event_queries/EV_x.fa
+RUN="${1:?SRR run required}"
+QUERY="${2:?event query FASTA required}"
+THREADS="${THREADS:-8}"
+command -v prefetch >/dev/null || { echo "prefetch not found" >&2; exit 2; }
+command -v fasterq-dump >/dev/null || { echo "fasterq-dump not found" >&2; exit 2; }
+command -v makeblastdb >/dev/null || { echo "makeblastdb not found" >&2; exit 2; }
+command -v blastn >/dev/null || { echo "blastn not found" >&2; exit 2; }
+prefetch "$RUN"
+mkdir -p "reads_$RUN"
+fasterq-dump --split-files --threads "$THREADS" -O "reads_$RUN" "$RUN"
+cat "reads_$RUN/${RUN}_1.fastq" "reads_$RUN/${RUN}_2.fastq" | awk 'NR%4==1{gsub(/^@/,">");print} NR%4==2{print}' > "reads_$RUN/${RUN}.fa"
+makeblastdb -dbtype nucl -in "reads_$RUN/${RUN}.fa" >/dev/null
+blastn -task blastn-short -dust no -query "$QUERY" -db "reads_$RUN/${RUN}.fa" -outfmt 6 > "reads_$RUN/query_hits.tsv"
+echo "Hits: reads_$RUN/query_hits.tsv"
+""")
+    local.chmod(0o755)
+    (vdir / "README.txt").write_text(
+        "Short-read verification bundle\n\n"
+        "event_manifest.tsv lists every medium/high-confidence gene-disrupting assembly event.\n"
+        "event_queries/*.fa contains the reference and reconstructed assembly allele around the event when coding coordinates are available.\n"
+        "short_read_runs.tsv contains up to three public Illumina WGS SRA runs per affected species when discoverable.\n"
+        "verify_remote_sra.sh queries SRA runs with blastn_vdb from modern NCBI BLAST+ and therefore avoids downloading whole read sets when remote VDB access is available.\n"
+        "verify_local_reads.sh is a slower fallback for an explicitly chosen SRR.\n\n"
+        "Verification criterion: the independent reads should support the disrupted allele at adequate depth and should not exclusively support the intact reference allele. Review repetitive/low-complexity loci manually.\n"
+    )
+    return vdir
+
+
+def write_timing_html(outdir: Path, gene: str, stem_info: Dict[str, Any],
+                      stem_events: pd.DataFrame, paml_df: pd.DataFrame, timing_df: pd.DataFrame) -> Path:
+    p = outdir / "gene_loss_timing_report.html"
+    def dfhtml(df):
+        if df is None or df.empty:
+            return "<p>No rows.</p>"
+        return df.to_html(index=False, escape=True, border=0)
+    valid = timing_df[timing_df.valid_within_phylogenetic_bracket == True] if not timing_df.empty else pd.DataFrame()
+    if len(valid):
+        interval = f"{valid.estimated_loss_age_ma.min():.2f} to {valid.estimated_loss_age_ma.max():.2f} Ma; median {valid.estimated_loss_age_ma.median():.2f} Ma"
+    else:
+        interval = "not estimable"
+    body = f"""<!doctype html><html><head><meta charset='utf-8'><title>{html.escape(gene)} cetacean loss timing</title>
+    <style>body{{font-family:system-ui,Arial;max-width:1200px;margin:2rem auto;padding:0 1rem;line-height:1.45}}table{{border-collapse:collapse;width:100%;font-size:13px}}th,td{{border:1px solid #ddd;padding:5px;vertical-align:top}}th{{background:#f4f4f4}}code{{background:#f4f4f4;padding:2px 4px}}</style></head><body>
+    <h1>{html.escape(gene)}: cetacean gene-loss chronology</h1>
+    <h2>Stem-lineage decision</h2><pre>{html.escape(json.dumps(stem_info, indent=2, default=str))}</pre>
+    <p><b>Phylogenetic bracket:</b> Whippomorpha 53.92 Ma to crown Cetacea 36.72 Ma.</p>
+    <p><b>Meredith-model range:</b> {html.escape(interval)}</p>
+    <h2>Shared mutations mapped to the cetacean stem</h2>{dfhtml(stem_events)}
+    <h2>PAML branch-category omega estimates</h2>{dfhtml(paml_df)}
+    <h2>Meredith et al. timing calculations</h2>{dfhtml(timing_df)}
+    <h2>Interpretation</h2><p>The topology-based bracket and the molecular estimate are reported separately. The molecular estimate is accepted only when omega values yield a biologically valid decomposition inside the branch bracket.</p>
+    </body></html>"""
+    p.write_text(body, encoding="utf-8")
+    return p
+
+
+def cetacean_parse_args(argv: Optional[Sequence[str]] = None):
+    p = argparse.ArgumentParser(
+        prog="cetacean_gene_loss_pipeline_v3.py",
+        description="Infer cetacean-stem gene loss, PAML omega, Meredith-style timing, and SRA verification from a gene symbol."
+    )
+    p.add_argument("gene", help="Protein-coding gene symbol. This is the only required argument.")
+    p.add_argument("--out-root", type=Path, default=Path("cetacean_gene_loss_results"),
+                   help="Parent output directory; each gene gets its own subdirectory")
+    p.add_argument("--cache-root", type=Path, default=Path(os.environ.get("CETACEAN_GENELOSS_CACHE", Path.home()/".cache"/"cetacean_gene_loss")),
+                   help="Persistent shared cache for the frozen panel and compressed genomes")
+    p.add_argument("--refresh-panel", action="store_true", help="Re-evaluate current NCBI assemblies and freeze a new panel manifest")
+    p.add_argument("--resume", action=argparse.BooleanOptionalAction, default=True)
+    p.add_argument("--skip-sra-discovery", action="store_true", help="Create verification queries/scripts without querying SRA metadata")
+    p.add_argument("--whippomorpha-age-ma", type=float, default=DEFAULT_WHIPPOMORPHA_AGE_MA)
+    p.add_argument("--cetacea-age-ma", type=float, default=DEFAULT_CETACEA_AGE_MA)
+    p.add_argument("--blast-threads", type=int, default=4)
+    p.add_argument("--repeat-threads", type=int, default=2)
+    p.add_argument("--min-free-space-gb", type=float, default=8.0)
+    p.add_argument("--log-level", choices=["DEBUG","INFO","WARNING","ERROR"], default="INFO")
+    p.add_argument("--no-repeatmasker", action="store_true")
+    p.add_argument("--report-only", action="store_true", help="Rebuild timing/report layers from completed per-assembly analyses")
+    return p.parse_args(argv)
+
+
+def _analysis_namespace_for_cetacean(args, outdir: Path, refs: Dict[str, Any], blastn_exe: str,
+                                     datasets_exe: str) -> Dict[str, Any]:
+    # Defaults mirror the mature v2 CLI so the evidence engine behaves identically.
+    return {
+        "gene": args.gene, "taxon": "Cetacea", "outdir": str(outdir), "resume": bool(args.resume),
+        "min_free_space_gb": args.min_free_space_gb, "datasets_exe": datasets_exe,
+        "download_retries": 4, "download_backoff": 5.0, "no_ftp_fallback": False,
+        "exons": str(refs["primary_exons"]), "blastn_exe": blastn_exe,
+        "blast_threads": max(1, args.blast_threads), "force_blast": False,
+        "max_locus_gap": 2_000_000, "rescue_trigger_exon_fraction": 0.40,
+        "rescue_trigger_coverage": 0.45, "discovery_queries": str(refs["discovery_queries"]),
+        "rescue_locus_flank": 500_000, "keep_locus_candidates": 5, "locus_flank": 20_000,
+        "large_indel_threshold": 50, "exon_n_flank": 100, "keep_genomes": True,
+    }
+
+
+def write_cache_inventory(outdir: Path, panel: pd.DataFrame, cache_root: Path) -> Path:
+    rows = []
+    total = 0
+    for _, r in panel.iterrows():
+        acc = str(r.get("Assembly Accession", ""))
+        gz = cache_root / "genomes" / safe_name(acc) / f"{safe_name(acc)}.genomic.fna.gz"
+        size = gz.stat().st_size if gz.exists() else 0
+        total += size
+        rows.append({
+            "assembly_accession": acc, "species_key": r.get("Species Key", ""),
+            "compressed_genome_path": str(gz), "compressed_bytes": size,
+            "compressed_gib": size / (1024**3), "present": gz.exists(),
+        })
+    path = outdir / "inputs" / "shared_genome_cache_inventory.tsv"
+    pd.DataFrame(rows).to_csv(path, sep="\t", index=False)
+    (outdir / "inputs" / "shared_genome_cache_summary.json").write_text(json.dumps({
+        "panel_genomes": len(rows), "compressed_bytes": total,
+        "compressed_gib": total / (1024**3),
+        "policy": "compressed genomes are shared across genes; uncompressed scratch is deleted after each species"
+    }, indent=2))
+    return path
+
+
+def _safe_read_tsv(path: Path) -> pd.DataFrame:
+    try:
+        return pd.read_csv(path, sep="\t") if path.exists() else pd.DataFrame()
+    except (pd.errors.EmptyDataError, UnicodeDecodeError):
+        return pd.DataFrame()
+
+
+def cetacean_main(argv: Optional[Sequence[str]] = None):
+    args = cetacean_parse_args(argv)
+    gene = safe_name(args.gene.upper())
+    outdir = (args.out_root / gene).resolve()
+    outdir.mkdir(parents=True, exist_ok=True)
+    cache_root = args.cache_root.expanduser().resolve()
+    cache_root.mkdir(parents=True, exist_ok=True)
+    logging.basicConfig(
+        level=getattr(logging, args.log_level), format="%(asctime)s %(levelname)s %(message)s",
+        handlers=[logging.StreamHandler(sys.stderr), logging.FileHandler(outdir / "pipeline.log")], force=True,
+    )
+    logging.info("Cetacean gene-loss pipeline v%s | gene=%s", VERSION, args.gene)
+
+    datasets_exe = require_exe("datasets", required=not args.report_only)
+    blastn_exe = require_exe("blastn", required=not args.report_only)
+    codeml_exe = require_exe("codeml", required=False)
+    repeatmasker_exe = None if args.no_repeatmasker else require_exe("RepeatMasker", required=False)
+
+    panel_local = outdir / "inputs" / "selected_species_panel.tsv"
+    if args.report_only:
+        if not panel_local.exists():
+            raise RuntimeError("--report-only requires inputs/selected_species_panel.tsv from a completed run")
+        panel = pd.read_csv(panel_local, sep="\t").fillna("")
+    else:
+        panel = select_or_load_cetacean_panel(cache_root, datasets_exe, refresh=args.refresh_panel)
+        panel_local.parent.mkdir(parents=True, exist_ok=True)
+        panel.to_csv(panel_local, sep="\t", index=False)
+
+    tree_path = build_cetacean_analysis_tree(panel, outdir / "species_tree.newick")
+
+    # Build reference panel from close terrestrial relatives. This avoids anchoring event
+    # coordinates to a cetacean allele that may already be pseudogenized.
+    refs_manifest = outdir / "references" / "reference_manifest.tsv"
+    if args.report_only:
+        if not (outdir / "reference_exons.fa").exists():
+            raise RuntimeError("--report-only requires reference_exons.fa")
+        refs = {"primary_exons": outdir / "reference_exons.fa", "discovery_queries": outdir / "references" / "discovery_queries.fa"}
+    else:
+        taxon_info = resolve_taxon("Cetacea", datasets_exe)
+        explicit_refs = [x for x in [
+            _tip_for_slot(panel, "land_hippo_common"), _tip_for_slot(panel, "land_hippo_pygmy"),
+            _tip_for_slot(panel, "land_bovid"), _tip_for_slot(panel, "land_suina")
+        ] if x]
+        refs = select_reference_panel(args.gene, taxon_info, panel, datasets_exe, outdir,
+                                      num_references=3, candidate_species=10, explicit_species=explicit_refs)
+
+    ref_exons, ref_cds = load_reference_exons(Path(refs["primary_exons"]))
+    if len(ref_cds) % 3:
+        raise RuntimeError("Primary reference CDS is not in-frame")
+    panel.to_csv(outdir / "targets_used.tsv", sep="\t", index=False)
+
+    if not args.report_only:
+        adict = _analysis_namespace_for_cetacean(args, outdir, refs, blastn_exe, datasets_exe)
+        refser = [asdict(e) for e in ref_exons]
+        scratch = cache_root / "scratch"
+        rows = panel.to_dict(orient="records")
+        for i, row in enumerate(rows, 1):
+            acc = str(row["Assembly Accession"])
+            sp = str(row["Species Key"])
+            analysis_json = outdir / "assemblies" / safe_name(acc) / "analysis.json"
+            if args.resume and analysis_json.exists():
+                try:
+                    old = json.loads(analysis_json.read_text())
+                    if old.get("status") in {"ok", "no_primary_reference_hit", "no_blast_hit"} and old.get("target_cds_reference_projection", ""):
+                        logging.info("[%d/%d] resume %s | %s", i, len(rows), acc, sp)
+                        continue
+                except Exception:
+                    pass
+            logging.info("[%d/%d] %s | %s", i, len(rows), acc, sp)
+            ensure_disk_headroom(cache_root, _as_int(row.get("Total Sequence Length")), args.min_free_space_gb)
+            gz = ensure_shared_compressed_genome(row, cache_root, datasets_exe)
+            ensure_disk_headroom(scratch, _as_int(row.get("Total Sequence Length")), args.min_free_space_gb)
+            fna = materialize_genome(gz, scratch, acc)
+            try:
+                one_adict = dict(adict)
+                # If an older analysis.json exists without the v3 CDS projections, force this
+                # assembly to be recomputed instead of allowing the v2 resume shortcut.
+                if analysis_json.exists():
+                    try:
+                        prior = json.loads(analysis_json.read_text())
+                        if not prior.get("target_cds_reference_projection"):
+                            one_adict["resume"] = False
+                    except Exception:
+                        one_adict["resume"] = False
+                analyze_assembly(row, one_adict, refser, ref_cds, {acc: str(fna)})
+            finally:
+                fna.unlink(missing_ok=True)
+                # SeqIO index artifacts are not expected for SeqIO.index, but clean common leftovers.
+                for suffix in [".fai", ".nhr", ".nin", ".nsq"]:
+                    Path(str(fna) + suffix).unlink(missing_ok=True)
+
+    write_cache_inventory(outdir, panel, cache_root)
+
+    run_meta = {
+        "pipeline_version": VERSION, "gene": args.gene, "taxon": "Cetacea",
+        "taxon_name": "Cetacea", "tree_source": "fixed high-level cetartiodactyl/cetacean panel topology",
+        "panel_version": CETACEAN_PANEL_VERSION,
+        "panel_manifest": str(panel_local),
+        "shared_cache": str(cache_root),
+        "primary_reference": (refs.get("primary", {}) if isinstance(refs, dict) else {}),
+        "reference_manifest": (refs.get("manifest", []) if isinstance(refs, dict) else []),
+        "storage_policy": {
+            "persistent": "one gzip-compressed genome FASTA per frozen assembly, shared across genes",
+            "per_gene": "BLAST/event/locus outputs plus reconstructed CDS; uncompressed genome scratch deleted after each species",
+            "gene_package_zips_retained": False, "genome_download_zips_retained": False,
+        },
+        "absolute_age_calibration_ma": {
+            "Whippomorpha": args.whippomorpha_age_ma, "Cetacea": args.cetacea_age_ma,
+            "citation_note": "McGowen et al. 2020 Systematic Biology mean divergence-time estimates; command-line overridable",
+        },
+    }
+    (outdir / "run_metadata.json").write_text(json.dumps(run_meta, indent=2, default=str))
+
+    # Preserve every original aggregate table and HTML report first.
+    original_outputs = aggregate_and_report(outdir, panel, ref_exons, ref_cds, tree_path,
+                                            repeatmasker_exe, args.repeat_threads, run_meta)
+    results = load_existing_results(outdir)
+    tables = outdir / "tables"
+    species_events = _safe_read_tsv(tables / "species_events.tsv")
+    phy = _safe_read_tsv(tables / "phylogenetic_event_summary.tsv")
+
+    states = species_gene_states(results, panel)
+    states.to_csv(tables / "species_gene_state.tsv", sep="\t", index=False)
+    stem_info = infer_cetacean_stem_gene_loss(states, tree_path)
+    pd.DataFrame([stem_info]).to_csv(tables / "cetacean_stem_loss_call.tsv", sep="\t", index=False)
+    stem_events = cetacean_stem_shared_events(phy, species_events, panel)
+    stem_events.to_csv(tables / "cetacean_stem_shared_events.tsv", sep="\t", index=False)
+
+    # Chronological bracket is always reported for an inferred stem event.
+    chrono = pd.DataFrame([{
+        "gene": args.gene,
+        "inferred_loss_branch": "Whippomorpha_to_Cetacea" if stem_info["cetacean_stem_loss_supported"] else "not_stringently_mapped_to_cetacean_stem",
+        "older_bound_node": "Whippomorpha", "older_bound_ma": args.whippomorpha_age_ma,
+        "younger_bound_node": "crown Cetacea", "younger_bound_ma": args.cetacea_age_ma,
+        "cetacean_stem_loss_supported": stem_info["cetacean_stem_loss_supported"],
+        "interpretation": stem_info["decision"],
+    }])
+    chrono.to_csv(tables / "phylogenetic_gene_loss_timing.tsv", sep="\t", index=False)
+
+    pdir = outdir / "selection_and_timing" / "paml"; pdir.mkdir(parents=True, exist_ok=True)
+    try:
+        _, alignment_phy, alignment_audit, name_map = build_codon_alignment(outdir, ref_cds, results, panel)
+        if codeml_exe:
+            paml_df = run_paml_branch_models(outdir, alignment_phy, tree_path, name_map, codeml_exe,
+                                             bool(stem_info["cetacean_stem_loss_supported"]))
+        else:
+            paml_df = pd.DataFrame([{
+                "codon_frequency_model":"NOT_RUN", "returncode":127,
+                "parse_warning":"codeml not found on PATH. Install PAML and rerun with --report-only after analyses are complete."
+            }])
+            paml_df.to_csv(pdir / "paml_omega_summary.tsv", sep="\t", index=False)
+            logging.warning("codeml not found. PAML/Meredith numerical timing cannot be completed until PAML is installed.")
+    except Exception as e:
+        logging.error("Codon alignment/PAML layer could not be completed: %s", e)
+        paml_df = pd.DataFrame([{
+            "codon_frequency_model":"NOT_RUN", "returncode":1,
+            "parse_warning":f"Codon alignment/PAML unavailable: {type(e).__name__}: {e}"
+        }])
+        paml_df.to_csv(pdir / "paml_omega_summary.tsv", sep="\t", index=False)
+
+    timing_df = build_loss_timing_report(outdir, paml_df, stem_info,
+                                         args.whippomorpha_age_ma, args.cetacea_age_ma)
+    timing_df.to_csv(tables / "meredith_gene_loss_timing.tsv", sep="\t", index=False)
+    vdir = write_short_read_verification_bundle(outdir, ref_cds, results, panel, stem_events,
+                                                discover_sra=not args.skip_sra_discovery)
+    timing_report = write_timing_html(outdir, args.gene, stem_info, stem_events, paml_df, timing_df)
+
+    # Human-readable top-level index of newly added outputs.
+    (outdir / "CETACEAN_TIMING_OUTPUTS.txt").write_text(
+        f"Original evidence report: {original_outputs['report']}\n"
+        f"Loss timing report: {timing_report}\n"
+        "Key tables:\n"
+        "  tables/species_gene_state.tsv\n"
+        "  tables/cetacean_stem_loss_call.tsv\n"
+        "  tables/cetacean_stem_shared_events.tsv\n"
+        "  tables/phylogenetic_gene_loss_timing.tsv\n"
+        "  tables/meredith_gene_loss_timing.tsv\n"
+        "PAML/alignment:\n"
+        "  selection_and_timing/codon_alignment/\n"
+        "  selection_and_timing/paml/\n"
+        f"Short-read verification: {vdir}\n"
+    )
+    logging.info("Original report: %s", original_outputs["report"])
+    logging.info("Timing report: %s", timing_report)
+    print(timing_report)
+
+
+if __name__ == "__main__":
+    cetacean_main()

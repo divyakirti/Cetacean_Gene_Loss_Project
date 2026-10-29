@@ -1,0 +1,192 @@
+gene	missing_type	status	detail
+AANAT	CONSERVATION_INPUT	NEEDS_CONSERVATION_RUN	No gene-specific CNE/phastCons result file was found. This is NOT evidence that the gene has no CNEs.
+AANAT	GENE_COORDINATES	COORDINATES_UNRESOLVED	No compatible existing gene-coordinate table was found; distance/location ranking is therefore limited.
+ACSM3	CONSERVATION_INPUT	NEEDS_CONSERVATION_RUN	No gene-specific CNE/phastCons result file was found. This is NOT evidence that the gene has no CNEs.
+ACSM3	LOSS_CALL_REVIEW	NO_GENE_LEVEL_LOSS_CALL_AVAILABLE	No decisive structured call and no gene_loss_master_report.html were available.
+ADGRG7	CONSERVATION_INPUT	NEEDS_CONSERVATION_RUN	No gene-specific CNE/phastCons result file was found. This is NOT evidence that the gene has no CNEs.
+ADGRG7	GENE_COORDINATES	COORDINATES_UNRESOLVED	No compatible existing gene-coordinate table was found; distance/location ranking is therefore limited.
+ADGRG7	LOSS_CALL_REVIEW	NO_GENE_LEVEL_LOSS_CALL_AVAILABLE	No decisive structured call and no gene_loss_master_report.html were available.
+ADH4	CONSERVATION_INPUT	NEEDS_CONSERVATION_RUN	No gene-specific CNE/phastCons result file was found. This is NOT evidence that the gene has no CNEs.
+ADH4	GENE_COORDINATES	COORDINATES_UNRESOLVED	No compatible existing gene-coordinate table was found; distance/location ranking is therefore limited.
+ADH4	LOSS_CALL_REVIEW	NO_EXPLICIT_GENE_LEVEL_CALL	No unambiguous gene-level call found; event-level evidence was not promoted to a gene-level call.
+ANKZF1	CONSERVATION_INPUT	NEEDS_CONSERVATION_RUN	No gene-specific CNE/phastCons result file was found. This is NOT evidence that the gene has no CNEs.
+ANKZF1	LOSS_CALL_REVIEW	NO_GENE_LEVEL_LOSS_CALL_AVAILABLE	No decisive structured call and no gene_loss_master_report.html were available.
+ANXA9	CONSERVATION_INPUT	NEEDS_CONSERVATION_RUN	No gene-specific CNE/phastCons result file was found. This is NOT evidence that the gene has no CNEs.
+ANXA9	GENE_COORDINATES	COORDINATES_UNRESOLVED	No compatible existing gene-coordinate table was found; distance/location ranking is therefore limited.
+ANXA9	LOSS_CALL_REVIEW	NO_EXPLICIT_GENE_LEVEL_CALL	No unambiguous gene-level call found; event-level evidence was not promoted to a gene-level call.
+ARHGAP8	CONSERVATION_INPUT	NEEDS_CONSERVATION_RUN	No gene-specific CNE/phastCons result file was found. This is NOT evidence that the gene has no CNEs.
+ARHGAP8	GENE_COORDINATES	COORDINATES_UNRESOLVED	No compatible existing gene-coordinate table was found; distance/location ranking is therefore limited.
+ARHGAP8	LOSS_CALL_REVIEW	NO_GENE_LEVEL_LOSS_CALL_AVAILABLE	No decisive structured call and no gene_loss_master_report.html were available.
+ASIC5	CONSERVATION_INPUT	NEEDS_CONSERVATION_RUN	No gene-specific CNE/phastCons result file was found. This is NOT evidence that the gene has no CNEs.
+ASIC5	LOSS_CALL_REVIEW	NO_GENE_LEVEL_LOSS_CALL_AVAILABLE	No decisive structured call and no gene_loss_master_report.html were available.
+ATP13A5	CONSERVATION_INPUT	NEEDS_CONSERVATION_RUN	No gene-specific CNE/phastCons result file was found. This is NOT evidence that the gene has no CNEs.
+ATP13A5	GENE_COORDINATES	COORDINATES_UNRESOLVED	No compatible existing gene-coordinate table was found; distance/location ranking is therefore limited.
+ATP13A5	LOSS_CALL_REVIEW	NO_GENE_LEVEL_LOSS_CALL_AVAILABLE	No decisive structured call and no gene_loss_master_report.html were available.
+BDH1	GENE_COORDINATES	COORDINATES_UNRESOLVED	No compatible existing gene-coordinate table was found; distance/location ranking is therefore limited.
+C12ORF56	CONSERVATION_INPUT	NEEDS_CONSERVATION_RUN	No gene-specific CNE/phastCons result file was found. This is NOT evidence that the gene has no CNEs.
+C12ORF56	GENE_COORDINATES	COORDINATES_UNRESOLVED	No compatible existing gene-coordinate table was found; distance/location ranking is therefore limited.
+C12ORF56	LOSS_CALL_REVIEW	NO_GENE_LEVEL_LOSS_CALL_AVAILABLE	No decisive structured call and no gene_loss_master_report.html were available.
+C16ORF90	CONSERVATION_INPUT	NEEDS_CONSERVATION_RUN	No gene-specific CNE/phastCons result file was found. This is NOT evidence that the gene has no CNEs.
+C16ORF90	LOSS_CALL_REVIEW	NO_GENE_LEVEL_LOSS_CALL_AVAILABLE	No decisive structured call and no gene_loss_master_report.html were available.
+C1ORF105	CONSERVATION_INPUT	NEEDS_CONSERVATION_RUN	No gene-specific CNE/phastCons result file was found. This is NOT evidence that the gene has no CNEs.
+C1ORF105	GENE_COORDINATES	COORDINATES_UNRESOLVED	No compatible existing gene-coordinate table was found; distance/location ranking is therefore limited.
+C1ORF105	LOSS_CALL_REVIEW	NO_GENE_LEVEL_LOSS_CALL_AVAILABLE	No decisive structured call and no gene_loss_master_report.html were available.
+CAPN13	CONSERVATION_INPUT	NEEDS_CONSERVATION_RUN	No gene-specific CNE/phastCons result file was found. This is NOT evidence that the gene has no CNEs.
+CAPN13	GENE_COORDINATES	COORDINATES_UNRESOLVED	No compatible existing gene-coordinate table was found; distance/location ranking is therefore limited.
+CAPN13	LOSS_CALL_REVIEW	NO_GENE_LEVEL_LOSS_CALL_AVAILABLE	No decisive structured call and no gene_loss_master_report.html were available.
+CCDC129	CONSERVATION_INPUT	NEEDS_CONSERVATION_RUN	No gene-specific CNE/phastCons result file was found. This is NOT evidence that the gene has no CNEs.
+CCDC129	LOSS_CALL_REVIEW	NO_GENE_LEVEL_LOSS_CALL_AVAILABLE	No decisive structured call and no gene_loss_master_report.html were available.
+CPA4	CONSERVATION_INPUT	NEEDS_CONSERVATION_RUN	No gene-specific CNE/phastCons result file was found. This is NOT evidence that the gene has no CNEs.
+CPA4	GENE_COORDINATES	COORDINATES_UNRESOLVED	No compatible existing gene-coordinate table was found; distance/location ranking is therefore limited.
+CPA4	LOSS_CALL_REVIEW	NO_GENE_LEVEL_LOSS_CALL_AVAILABLE	No decisive structured call and no gene_loss_master_report.html were available.
+CYP4X1	CONSERVATION_INPUT	NEEDS_CONSERVATION_RUN	No gene-specific CNE/phastCons result file was found. This is NOT evidence that the gene has no CNEs.
+CYP4X1	GENE_COORDINATES	COORDINATES_UNRESOLVED	No compatible existing gene-coordinate table was found; distance/location ranking is therefore limited.
+CYP4X1	LOSS_CALL_REVIEW	NO_EXPLICIT_GENE_LEVEL_CALL	No unambiguous gene-level call found; event-level evidence was not promoted to a gene-level call.
+DDX58	CONSERVATION_INPUT	NEEDS_CONSERVATION_RUN	No gene-specific CNE/phastCons result file was found. This is NOT evidence that the gene has no CNEs.
+DDX58	GENE_COORDINATES	COORDINATES_UNRESOLVED	No compatible existing gene-coordinate table was found; distance/location ranking is therefore limited.
+DDX58	LOSS_CALL_REVIEW	NO_GENE_LEVEL_LOSS_CALL_AVAILABLE	No decisive structured call and no gene_loss_master_report.html were available.
+DEFB134	CONSERVATION_INPUT	NEEDS_CONSERVATION_RUN	No gene-specific CNE/phastCons result file was found. This is NOT evidence that the gene has no CNEs.
+DEFB134	LOSS_CALL_REVIEW	NO_EXPLICIT_GENE_LEVEL_CALL	No unambiguous gene-level call found; event-level evidence was not promoted to a gene-level call.
+DGAT2L6	CONSERVATION_INPUT	NEEDS_CONSERVATION_RUN	No gene-specific CNE/phastCons result file was found. This is NOT evidence that the gene has no CNEs.
+DGAT2L6	GENE_COORDINATES	COORDINATES_UNRESOLVED	No compatible existing gene-coordinate table was found; distance/location ranking is therefore limited.
+DGAT2L6	LOSS_CALL_REVIEW	NO_GENE_LEVEL_LOSS_CALL_AVAILABLE	No decisive structured call and no gene_loss_master_report.html were available.
+DSG4	CONSERVATION_INPUT	NEEDS_CONSERVATION_RUN	No gene-specific CNE/phastCons result file was found. This is NOT evidence that the gene has no CNEs.
+DSG4	LOSS_CALL_REVIEW	NO_GENE_LEVEL_LOSS_CALL_AVAILABLE	No decisive structured call and no gene_loss_master_report.html were available.
+ECT2L	CONSERVATION_INPUT	NEEDS_CONSERVATION_RUN	No gene-specific CNE/phastCons result file was found. This is NOT evidence that the gene has no CNEs.
+ECT2L	GENE_COORDINATES	COORDINATES_UNRESOLVED	No compatible existing gene-coordinate table was found; distance/location ranking is therefore limited.
+ECT2L	LOSS_CALL_REVIEW	NO_GENE_LEVEL_LOSS_CALL_AVAILABLE	No decisive structured call and no gene_loss_master_report.html were available.
+ELOVL3	CONSERVATION_INPUT	NEEDS_CONSERVATION_RUN	No gene-specific CNE/phastCons result file was found. This is NOT evidence that the gene has no CNEs.
+ELOVL3	LOSS_CALL_REVIEW	NO_GENE_LEVEL_LOSS_CALL_AVAILABLE	No decisive structured call and no gene_loss_master_report.html were available.
+F12	LOSS_CALL_REVIEW	NO_GENE_LEVEL_LOSS_CALL_AVAILABLE	No decisive structured call and no gene_loss_master_report.html were available.
+FABP12	CONSERVATION_INPUT	NEEDS_CONSERVATION_RUN	No gene-specific CNE/phastCons result file was found. This is NOT evidence that the gene has no CNEs.
+FABP12	LOSS_CALL_REVIEW	NO_GENE_LEVEL_LOSS_CALL_AVAILABLE	No decisive structured call and no gene_loss_master_report.html were available.
+FAM149A	CONSERVATION_INPUT	NEEDS_CONSERVATION_RUN	No gene-specific CNE/phastCons result file was found. This is NOT evidence that the gene has no CNEs.
+FAM149A	LOSS_CALL_REVIEW	NO_GENE_LEVEL_LOSS_CALL_AVAILABLE	No decisive structured call and no gene_loss_master_report.html were available.
+FCGR1A	CONSERVATION_INPUT	NEEDS_CONSERVATION_RUN	No gene-specific CNE/phastCons result file was found. This is NOT evidence that the gene has no CNEs.
+FCGR1A	GENE_COORDINATES	COORDINATES_UNRESOLVED	No compatible existing gene-coordinate table was found; distance/location ranking is therefore limited.
+FCGR1A	LOSS_CALL_REVIEW	NO_EXPLICIT_GENE_LEVEL_CALL	No unambiguous gene-level call found; event-level evidence was not promoted to a gene-level call.
+FFAR3	CONSERVATION_INPUT	NEEDS_CONSERVATION_RUN	No gene-specific CNE/phastCons result file was found. This is NOT evidence that the gene has no CNEs.
+FFAR3	LOSS_CALL_REVIEW	NO_GENE_LEVEL_LOSS_CALL_AVAILABLE	No decisive structured call and no gene_loss_master_report.html were available.
+FMO1	CONSERVATION_INPUT	NEEDS_CONSERVATION_RUN	No gene-specific CNE/phastCons result file was found. This is NOT evidence that the gene has no CNEs.
+FMO1	LOSS_CALL_REVIEW	NO_GENE_LEVEL_LOSS_CALL_AVAILABLE	No decisive structured call and no gene_loss_master_report.html were available.
+GARIN1A	CONSERVATION_INPUT	NEEDS_CONSERVATION_RUN	No gene-specific CNE/phastCons result file was found. This is NOT evidence that the gene has no CNEs.
+GARIN1A	GENE_COORDINATES	COORDINATES_UNRESOLVED	No compatible existing gene-coordinate table was found; distance/location ranking is therefore limited.
+GARIN1A	LOSS_CALL_REVIEW	NO_GENE_LEVEL_LOSS_CALL_AVAILABLE	No decisive structured call and no gene_loss_master_report.html were available.
+GLYATL3	CONSERVATION_INPUT	NEEDS_CONSERVATION_RUN	No gene-specific CNE/phastCons result file was found. This is NOT evidence that the gene has no CNEs.
+GLYATL3	GENE_COORDINATES	COORDINATES_UNRESOLVED	No compatible existing gene-coordinate table was found; distance/location ranking is therefore limited.
+GLYATL3	LOSS_CALL_REVIEW	NO_EXPLICIT_GENE_LEVEL_CALL	No unambiguous gene-level call found; event-level evidence was not promoted to a gene-level call.
+HERC6	CONSERVATION_INPUT	NEEDS_CONSERVATION_RUN	No gene-specific CNE/phastCons result file was found. This is NOT evidence that the gene has no CNEs.
+HERC6	GENE_COORDINATES	COORDINATES_UNRESOLVED	No compatible existing gene-coordinate table was found; distance/location ranking is therefore limited.
+HERC6	LOSS_CALL_REVIEW	NO_GENE_LEVEL_LOSS_CALL_AVAILABLE	No decisive structured call and no gene_loss_master_report.html were available.
+HSD17B11	CONSERVATION_INPUT	NEEDS_CONSERVATION_RUN	No gene-specific CNE/phastCons result file was found. This is NOT evidence that the gene has no CNEs.
+HSD17B11	LOSS_CALL_REVIEW	NO_GENE_LEVEL_LOSS_CALL_AVAILABLE	No decisive structured call and no gene_loss_master_report.html were available.
+IL1F10	CONSERVATION_INPUT	NEEDS_CONSERVATION_RUN	No gene-specific CNE/phastCons result file was found. This is NOT evidence that the gene has no CNEs.
+IL1F10	GENE_COORDINATES	COORDINATES_UNRESOLVED	No compatible existing gene-coordinate table was found; distance/location ranking is therefore limited.
+IL1F10	LOSS_CALL_REVIEW	NO_EXPLICIT_GENE_LEVEL_CALL	No unambiguous gene-level call found; event-level evidence was not promoted to a gene-level call.
+IL31RA	CONSERVATION_INPUT	NEEDS_CONSERVATION_RUN	No gene-specific CNE/phastCons result file was found. This is NOT evidence that the gene has no CNEs.
+IL31RA	GENE_COORDINATES	COORDINATES_UNRESOLVED	No compatible existing gene-coordinate table was found; distance/location ranking is therefore limited.
+IL31RA	LOSS_CALL_REVIEW	NO_GENE_LEVEL_LOSS_CALL_AVAILABLE	No decisive structured call and no gene_loss_master_report.html were available.
+IQCA1P1	CONSERVATION_INPUT	NEEDS_CONSERVATION_RUN	No gene-specific CNE/phastCons result file was found. This is NOT evidence that the gene has no CNEs.
+IQCA1P1	GENE_COORDINATES	COORDINATES_UNRESOLVED	No compatible existing gene-coordinate table was found; distance/location ranking is therefore limited.
+IQCA1P1	LOSS_CALL_REVIEW	NO_GENE_LEVEL_LOSS_CALL_AVAILABLE	No decisive structured call and no gene_loss_master_report.html were available.
+IRGC	CONSERVATION_INPUT	NEEDS_CONSERVATION_RUN	No gene-specific CNE/phastCons result file was found. This is NOT evidence that the gene has no CNEs.
+IRGC	GENE_COORDINATES	COORDINATES_UNRESOLVED	No compatible existing gene-coordinate table was found; distance/location ranking is therefore limited.
+IRGC	LOSS_CALL_REVIEW	NO_GENE_LEVEL_LOSS_CALL_AVAILABLE	No decisive structured call and no gene_loss_master_report.html were available.
+KLK11	CONSERVATION_INPUT	NEEDS_CONSERVATION_RUN	No gene-specific CNE/phastCons result file was found. This is NOT evidence that the gene has no CNEs.
+KLK11	LOSS_CALL_REVIEW	NO_GENE_LEVEL_LOSS_CALL_AVAILABLE	No decisive structured call and no gene_loss_master_report.html were available.
+KLKB1	CONSERVATION_INPUT	NEEDS_CONSERVATION_RUN	No gene-specific CNE/phastCons result file was found. This is NOT evidence that the gene has no CNEs.
+KLKB1	LOSS_CALL_REVIEW	NO_GENE_LEVEL_LOSS_CALL_AVAILABLE	No decisive structured call and no gene_loss_master_report.html were available.
+LYPD2	CONSERVATION_INPUT	NEEDS_CONSERVATION_RUN	No gene-specific CNE/phastCons result file was found. This is NOT evidence that the gene has no CNEs.
+LYPD2	GENE_COORDINATES	COORDINATES_UNRESOLVED	No compatible existing gene-coordinate table was found; distance/location ranking is therefore limited.
+LYPD2	LOSS_CALL_REVIEW	NO_EXPLICIT_GENE_LEVEL_CALL	No unambiguous gene-level call found; event-level evidence was not promoted to a gene-level call.
+LYPD5	CONSERVATION_INPUT	NEEDS_CONSERVATION_RUN	No gene-specific CNE/phastCons result file was found. This is NOT evidence that the gene has no CNEs.
+LYPD5	LOSS_CALL_REVIEW	NO_GENE_LEVEL_LOSS_CALL_AVAILABLE	No decisive structured call and no gene_loss_master_report.html were available.
+MAP3K19	CONSERVATION_INPUT	NEEDS_CONSERVATION_RUN	No gene-specific CNE/phastCons result file was found. This is NOT evidence that the gene has no CNEs.
+MAP3K19	LOSS_CALL_REVIEW	NO_GENE_LEVEL_LOSS_CALL_AVAILABLE	No decisive structured call and no gene_loss_master_report.html were available.
+MGST2	CONSERVATION_INPUT	NEEDS_CONSERVATION_RUN	No gene-specific CNE/phastCons result file was found. This is NOT evidence that the gene has no CNEs.
+MGST2	LOSS_CALL_REVIEW	NO_GENE_LEVEL_LOSS_CALL_AVAILABLE	No decisive structured call and no gene_loss_master_report.html were available.
+MMP12	CONSERVATION_INPUT	NEEDS_CONSERVATION_RUN	No gene-specific CNE/phastCons result file was found. This is NOT evidence that the gene has no CNEs.
+MMP12	GENE_COORDINATES	COORDINATES_UNRESOLVED	No compatible existing gene-coordinate table was found; distance/location ranking is therefore limited.
+MMP12	LOSS_CALL_REVIEW	NO_GENE_LEVEL_LOSS_CALL_AVAILABLE	No decisive structured call and no gene_loss_master_report.html were available.
+MS4A5	CONSERVATION_INPUT	NEEDS_CONSERVATION_RUN	No gene-specific CNE/phastCons result file was found. This is NOT evidence that the gene has no CNEs.
+MS4A5	LOSS_CALL_REVIEW	NO_EXPLICIT_GENE_LEVEL_CALL	No unambiguous gene-level call found; event-level evidence was not promoted to a gene-level call.
+MSS51	CONSERVATION_INPUT	NEEDS_CONSERVATION_RUN	No gene-specific CNE/phastCons result file was found. This is NOT evidence that the gene has no CNEs.
+MSS51	GENE_COORDINATES	COORDINATES_UNRESOLVED	No compatible existing gene-coordinate table was found; distance/location ranking is therefore limited.
+MSS51	LOSS_CALL_REVIEW	NO_GENE_LEVEL_LOSS_CALL_AVAILABLE	No decisive structured call and no gene_loss_master_report.html were available.
+NOX1	CONSERVATION_INPUT	NEEDS_CONSERVATION_RUN	No gene-specific CNE/phastCons result file was found. This is NOT evidence that the gene has no CNEs.
+NOX1	GENE_COORDINATES	COORDINATES_UNRESOLVED	No compatible existing gene-coordinate table was found; distance/location ranking is therefore limited.
+NOX1	LOSS_CALL_REVIEW	NO_GENE_LEVEL_LOSS_CALL_AVAILABLE	No decisive structured call and no gene_loss_master_report.html were available.
+NQO1	CONSERVATION_INPUT	NEEDS_CONSERVATION_RUN	No gene-specific CNE/phastCons result file was found. This is NOT evidence that the gene has no CNEs.
+NQO1	LOSS_CALL_REVIEW	NO_EXPLICIT_GENE_LEVEL_CALL	No unambiguous gene-level call found; event-level evidence was not promoted to a gene-level call.
+NR1I3	CONSERVATION_INPUT	NEEDS_CONSERVATION_RUN	No gene-specific CNE/phastCons result file was found. This is NOT evidence that the gene has no CNEs.
+NR1I3	GENE_COORDINATES	COORDINATES_UNRESOLVED	No compatible existing gene-coordinate table was found; distance/location ranking is therefore limited.
+NR1I3	LOSS_CALL_REVIEW	NO_GENE_LEVEL_LOSS_CALL_AVAILABLE	No decisive structured call and no gene_loss_master_report.html were available.
+PAPL	CONSERVATION_INPUT	NEEDS_CONSERVATION_RUN	No gene-specific CNE/phastCons result file was found. This is NOT evidence that the gene has no CNEs.
+PAPL	LOSS_CALL_REVIEW	NO_GENE_LEVEL_LOSS_CALL_AVAILABLE	No decisive structured call and no gene_loss_master_report.html were available.
+PGLYRP1	CONSERVATION_INPUT	NEEDS_CONSERVATION_RUN	No gene-specific CNE/phastCons result file was found. This is NOT evidence that the gene has no CNEs.
+PGLYRP1	LOSS_CALL_REVIEW	NO_GENE_LEVEL_LOSS_CALL_AVAILABLE	No decisive structured call and no gene_loss_master_report.html were available.
+PGLYRP3	CONSERVATION_INPUT	NEEDS_CONSERVATION_RUN	No gene-specific CNE/phastCons result file was found. This is NOT evidence that the gene has no CNEs.
+PGLYRP3	GENE_COORDINATES	COORDINATES_UNRESOLVED	No compatible existing gene-coordinate table was found; distance/location ranking is therefore limited.
+PGLYRP3	LOSS_CALL_REVIEW	NO_GENE_LEVEL_LOSS_CALL_AVAILABLE	No decisive structured call and no gene_loss_master_report.html were available.
+PGLYRP4	CONSERVATION_INPUT	NEEDS_CONSERVATION_RUN	No gene-specific CNE/phastCons result file was found. This is NOT evidence that the gene has no CNEs.
+PGLYRP4	GENE_COORDINATES	COORDINATES_UNRESOLVED	No compatible existing gene-coordinate table was found; distance/location ranking is therefore limited.
+PGLYRP4	LOSS_CALL_REVIEW	NO_EXPLICIT_GENE_LEVEL_CALL	No unambiguous gene-level call found; event-level evidence was not promoted to a gene-level call.
+PLA2G2A	CONSERVATION_INPUT	NEEDS_CONSERVATION_RUN	No gene-specific CNE/phastCons result file was found. This is NOT evidence that the gene has no CNEs.
+PLA2G2A	GENE_COORDINATES	COORDINATES_UNRESOLVED	No compatible existing gene-coordinate table was found; distance/location ranking is therefore limited.
+PLA2G2A	LOSS_CALL_REVIEW	NO_EXPLICIT_GENE_LEVEL_CALL	No unambiguous gene-level call found; event-level evidence was not promoted to a gene-level call.
+POLM	CONSERVATION_INPUT	NEEDS_CONSERVATION_RUN	No gene-specific CNE/phastCons result file was found. This is NOT evidence that the gene has no CNEs.
+POLM	GENE_COORDINATES	COORDINATES_UNRESOLVED	No compatible existing gene-coordinate table was found; distance/location ranking is therefore limited.
+POLM	LOSS_CALL_REVIEW	NO_GENE_LEVEL_LOSS_CALL_AVAILABLE	No decisive structured call and no gene_loss_master_report.html were available.
+PON1	CONSERVATION_INPUT	NEEDS_CONSERVATION_RUN	No gene-specific CNE/phastCons result file was found. This is NOT evidence that the gene has no CNEs.
+PON1	GENE_COORDINATES	COORDINATES_UNRESOLVED	No compatible existing gene-coordinate table was found; distance/location ranking is therefore limited.
+PON1	LOSS_CALL_REVIEW	NO_GENE_LEVEL_LOSS_CALL_AVAILABLE	No decisive structured call and no gene_loss_master_report.html were available.
+PPP3R2	CONSERVATION_INPUT	NEEDS_CONSERVATION_RUN	No gene-specific CNE/phastCons result file was found. This is NOT evidence that the gene has no CNEs.
+PPP3R2	LOSS_CALL_REVIEW	NO_EXPLICIT_GENE_LEVEL_CALL	No unambiguous gene-level call found; event-level evidence was not promoted to a gene-level call.
+PSORS1C2	CONSERVATION_INPUT	NEEDS_CONSERVATION_RUN	No gene-specific CNE/phastCons result file was found. This is NOT evidence that the gene has no CNEs.
+PSORS1C2	LOSS_CALL_REVIEW	NO_GENE_LEVEL_LOSS_CALL_AVAILABLE	No decisive structured call and no gene_loss_master_report.html were available.
+REG4	CONSERVATION_INPUT	NEEDS_CONSERVATION_RUN	No gene-specific CNE/phastCons result file was found. This is NOT evidence that the gene has no CNEs.
+REG4	GENE_COORDINATES	COORDINATES_UNRESOLVED	No compatible existing gene-coordinate table was found; distance/location ranking is therefore limited.
+REG4	LOSS_CALL_REVIEW	NO_GENE_LEVEL_LOSS_CALL_AVAILABLE	No decisive structured call and no gene_loss_master_report.html were available.
+SEC14L3	CONSERVATION_INPUT	NEEDS_CONSERVATION_RUN	No gene-specific CNE/phastCons result file was found. This is NOT evidence that the gene has no CNEs.
+SEC14L3	LOSS_CALL_REVIEW	NO_GENE_LEVEL_LOSS_CALL_AVAILABLE	No decisive structured call and no gene_loss_master_report.html were available.
+SERPINB12	CONSERVATION_INPUT	NEEDS_CONSERVATION_RUN	No gene-specific CNE/phastCons result file was found. This is NOT evidence that the gene has no CNEs.
+SERPINB12	GENE_COORDINATES	COORDINATES_UNRESOLVED	No compatible existing gene-coordinate table was found; distance/location ranking is therefore limited.
+SERPINB12	LOSS_CALL_REVIEW	NO_EXPLICIT_GENE_LEVEL_CALL	No unambiguous gene-level call found; event-level evidence was not promoted to a gene-level call.
+SERPINB7	CONSERVATION_INPUT	NEEDS_CONSERVATION_RUN	No gene-specific CNE/phastCons result file was found. This is NOT evidence that the gene has no CNEs.
+SERPINB7	LOSS_CALL_REVIEW	NO_EXPLICIT_GENE_LEVEL_CALL	No unambiguous gene-level call found; event-level evidence was not promoted to a gene-level call.
+SLC28A1	CONSERVATION_INPUT	NEEDS_CONSERVATION_RUN	No gene-specific CNE/phastCons result file was found. This is NOT evidence that the gene has no CNEs.
+SLC28A1	GENE_COORDINATES	COORDINATES_UNRESOLVED	No compatible existing gene-coordinate table was found; distance/location ranking is therefore limited.
+SLC28A1	LOSS_CALL_REVIEW	NO_GENE_LEVEL_LOSS_CALL_AVAILABLE	No decisive structured call and no gene_loss_master_report.html were available.
+SLC47A1	CONSERVATION_INPUT	NEEDS_CONSERVATION_RUN	No gene-specific CNE/phastCons result file was found. This is NOT evidence that the gene has no CNEs.
+SLC47A1	GENE_COORDINATES	COORDINATES_UNRESOLVED	No compatible existing gene-coordinate table was found; distance/location ranking is therefore limited.
+SLC47A1	LOSS_CALL_REVIEW	NO_GENE_LEVEL_LOSS_CALL_AVAILABLE	No decisive structured call and no gene_loss_master_report.html were available.
+SLC4A9	CONSERVATION_INPUT	NEEDS_CONSERVATION_RUN	No gene-specific CNE/phastCons result file was found. This is NOT evidence that the gene has no CNEs.
+SLC4A9	GENE_COORDINATES	COORDINATES_UNRESOLVED	No compatible existing gene-coordinate table was found; distance/location ranking is therefore limited.
+SLC4A9	LOSS_CALL_REVIEW	NO_GENE_LEVEL_LOSS_CALL_AVAILABLE	No decisive structured call and no gene_loss_master_report.html were available.
+SLC6A18	CONSERVATION_INPUT	NEEDS_CONSERVATION_RUN	No gene-specific CNE/phastCons result file was found. This is NOT evidence that the gene has no CNEs.
+SLC6A18	LOSS_CALL_REVIEW	NO_GENE_LEVEL_LOSS_CALL_AVAILABLE	No decisive structured call and no gene_loss_master_report.html were available.
+SPINK7	CONSERVATION_INPUT	NEEDS_CONSERVATION_RUN	No gene-specific CNE/phastCons result file was found. This is NOT evidence that the gene has no CNEs.
+SPINK7	LOSS_CALL_REVIEW	NO_EXPLICIT_GENE_LEVEL_CALL	No unambiguous gene-level call found; event-level evidence was not promoted to a gene-level call.
+SPMIP5	CONSERVATION_INPUT	NEEDS_CONSERVATION_RUN	No gene-specific CNE/phastCons result file was found. This is NOT evidence that the gene has no CNEs.
+SPMIP5	GENE_COORDINATES	COORDINATES_UNRESOLVED	No compatible existing gene-coordinate table was found; distance/location ranking is therefore limited.
+SPMIP5	LOSS_CALL_REVIEW	NO_GENE_LEVEL_LOSS_CALL_AVAILABLE	No decisive structured call and no gene_loss_master_report.html were available.
+TAS1R3	CONSERVATION_INPUT	NEEDS_CONSERVATION_RUN	No gene-specific CNE/phastCons result file was found. This is NOT evidence that the gene has no CNEs.
+TAS1R3	GENE_COORDINATES	COORDINATES_UNRESOLVED	No compatible existing gene-coordinate table was found; distance/location ranking is therefore limited.
+TAS1R3	LOSS_CALL_REVIEW	NO_GENE_LEVEL_LOSS_CALL_AVAILABLE	No decisive structured call and no gene_loss_master_report.html were available.
+TGM5	CONSERVATION_INPUT	NEEDS_CONSERVATION_RUN	No gene-specific CNE/phastCons result file was found. This is NOT evidence that the gene has no CNEs.
+TGM5	LOSS_CALL_REVIEW	NO_GENE_LEVEL_LOSS_CALL_AVAILABLE	No decisive structured call and no gene_loss_master_report.html were available.
+TGM6	CONSERVATION_INPUT	NEEDS_CONSERVATION_RUN	No gene-specific CNE/phastCons result file was found. This is NOT evidence that the gene has no CNEs.
+TGM6	LOSS_CALL_REVIEW	NO_GENE_LEVEL_LOSS_CALL_AVAILABLE	No decisive structured call and no gene_loss_master_report.html were available.
+TMPRSS11F	CONSERVATION_INPUT	NEEDS_CONSERVATION_RUN	No gene-specific CNE/phastCons result file was found. This is NOT evidence that the gene has no CNEs.
+TMPRSS11F	LOSS_CALL_REVIEW	NO_EXPLICIT_GENE_LEVEL_CALL	No unambiguous gene-level call found; event-level evidence was not promoted to a gene-level call.
+TREM1	CONSERVATION_INPUT	NEEDS_CONSERVATION_RUN	No gene-specific CNE/phastCons result file was found. This is NOT evidence that the gene has no CNEs.
+TREM1	GENE_COORDINATES	COORDINATES_UNRESOLVED	No compatible existing gene-coordinate table was found; distance/location ranking is therefore limited.
+TREM1	LOSS_CALL_REVIEW	NO_EXPLICIT_GENE_LEVEL_CALL	No unambiguous gene-level call found; event-level evidence was not promoted to a gene-level call.
+TRIM14	CONSERVATION_INPUT	NEEDS_CONSERVATION_RUN	No gene-specific CNE/phastCons result file was found. This is NOT evidence that the gene has no CNEs.
+TRIM14	LOSS_CALL_REVIEW	NO_GENE_LEVEL_LOSS_CALL_AVAILABLE	No decisive structured call and no gene_loss_master_report.html were available.
+TRIM34	CONSERVATION_INPUT	NEEDS_CONSERVATION_RUN	No gene-specific CNE/phastCons result file was found. This is NOT evidence that the gene has no CNEs.
+TRIM34	GENE_COORDINATES	COORDINATES_UNRESOLVED	No compatible existing gene-coordinate table was found; distance/location ranking is therefore limited.
+TRIM34	LOSS_CALL_REVIEW	NO_GENE_LEVEL_LOSS_CALL_AVAILABLE	No decisive structured call and no gene_loss_master_report.html were available.
+WDR49	CONSERVATION_INPUT	NEEDS_CONSERVATION_RUN	No gene-specific CNE/phastCons result file was found. This is NOT evidence that the gene has no CNEs.
+WDR49	GENE_COORDINATES	COORDINATES_UNRESOLVED	No compatible existing gene-coordinate table was found; distance/location ranking is therefore limited.
+WDR49	LOSS_CALL_REVIEW	NO_GENE_LEVEL_LOSS_CALL_AVAILABLE	No decisive structured call and no gene_loss_master_report.html were available.

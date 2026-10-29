@@ -1,0 +1,8 @@
+chrom	source	feature	start	end	strand	attributes
+NC_000016.10	BestRefSeq%2CGnomon	gene	20674405	20797581	+	ID=gene-ACSM3;Dbxref=GeneID:6296,HGNC:HGNC:10522,MIM:145505;Name=ACSM3;description=acyl-CoA synthetase medium chain family member 3;gbkey=Gene;gene=ACSM3;gene_biotype=protein_coding;gene_synonym=SA,SAH
+NC_000016.10	BestRefSeq	gene	20733664	20741818	-	ID=gene-THUMPD1;Dbxref=GeneID:55623,HGNC:HGNC:23807,MIM:616662;Name=THUMPD1;description=THUMP domain 1 NAT10 acetyltransferase adaptor;gbkey=Gene;gene=THUMPD1;gene_biotype=protein_coding;gene_synonym=NEDSOA,Tan1
+NC_000016.10	BestRefSeq	gene	20780193	20806472	-	ID=gene-ERI2;Dbxref=GeneID:112479,HGNC:HGNC:30541;Name=ERI2;description=ERI1 exoribonuclease family member 2;gbkey=Gene;gene=ERI2;gene_biotype=protein_coding;gene_synonym=EXOD1,ZGRF5
+NC_000016.10	BestRefSeq%2CGnomon	gene	20806425	20849665	+	ID=gene-REXO5;Dbxref=GeneID:81691,HGNC:HGNC:24661;Name=REXO5;description=RNA exonuclease 5;gbkey=Gene;gene=REXO5;gene_biotype=protein_coding;gene_synonym=NEF-sp
+NC_000016.10	Gnomon	gene	20830579	20839811	-	ID=gene-LOC105371121;Dbxref=GeneID:105371121;Name=LOC105371121;description=uncharacterized LOC105371121;gbkey=Gene;gene=LOC105371121;gene_biotype=lncRNA
+NC_000016.10	BestRefSeq	gene	20854925	20900358	-	ID=gene-DCUN1D3;Dbxref=GeneID:123879,HGNC:HGNC:28734,MIM:616167;Name=DCUN1D3;description=defective in cullin neddylation 1 domain containing 3;gbkey=Gene;gene=DCUN1D3;gene_biotype=protein_coding;gene_synonym=44M2.4,DCNL3,SCCRO3
+NC_000016.10	BestRefSeq%2CGnomon	gene	20899882	20925006	+	ID=gene-LYRM1;Dbxref=GeneID:57149,HGNC:HGNC:25074,MIM:614709;Name=LYRM1;description=LYR motif containing 1;gbkey=Gene;gene=LYRM1;gene_biotype=protein_coding;gene_synonym=A211C6.1

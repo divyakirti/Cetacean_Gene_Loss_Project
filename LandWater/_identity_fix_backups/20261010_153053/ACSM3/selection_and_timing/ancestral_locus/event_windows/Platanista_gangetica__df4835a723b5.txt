@@ -1,0 +1,21 @@
+EVENT                                                                                                                            
+ANCESTRAL_PROXY              ACCTTACAAATATCCCAGAAAGGTAGAATTTATTCAAGAGCTGCCAAAGACTATNAGT---------------------------------------GGG
+PRIMARY_REFERENCE            ACCTTACAAATATCCCAGAAAGATAGAATTTATTCAAGAGCTGCCAAAGACTATCAGT---------------------------------------GGG
+REF:Bos taurus               ACCTTACAAATATCCCAGAAAGGTAGAATTTATTCAGGAGCTGCCAAAGACTATTAGT---------------------------------------GGG
+REF:Camelus bactrianus       ACCTTACAAATATCCCAGGAAGGTAGAATTTATTCAAGAGCTGCCAAAGACTGTCAGT---------------------------------------GGG
+REF:Cervus elaphus           ACCTTACAAATATCCCAGAAAGGTAGAATTTATTCAAGAGCTGCCAAAGACTATTAGT---------------------------------------GGG
+REF:Ovis aries               ACCTTACAAGTATCCCAGAAAGGTAGAATTTATTCAAGAGCTGCCAAAGACTATTAGT---------------------------------------GGG
+REF:Sus scrofa               ACCTTACAAATATCCCAGAAAGATAGAATTTATTCAAGAGCTGCCAAAGACTATCAGT---------------------------------------GGG
+TARGET:Platanista gangetica  ACCTTACAAATATCCCAGGAAGNTAGAATTTATTCAAGAGCTGCCAAAGACTAATAGT---------------------------------------GGG
+TARGET_vs_ANCESTOR           ||||||||||||||||||x||| ||||||||||||||||||||||||||||||x |||                                       |||
+
+EVENT                                                     ^                  
+ANCESTRAL_PROXY              AAGATAAAAAGAAANGAACTGAGGAAGAAAGAATGGGAAACAATTTAA
+PRIMARY_REFERENCE            AAGATAAAAAGAAATGAACTGAGGAAGAAGGAATGGAAAAAAATTTAA
+REF:Bos taurus               AAGATAAAAAGAAACGAACTGAGGAAGAAAGAATGGGAAACAATTTAA
+REF:Camelus bactrianus       AAGATAAAAAGGAAGGAACTGAAGAAGACAGAATGGGAAACAATTTAA
+REF:Cervus elaphus           AAGATAAAAAGAAATGAACTGAGGAAGAAAGAATGGGAAACAACTTAA
+REF:Ovis aries               AAGATAAAAAGAAATGAACTGAGGAAGAAAGAATGGGAAACAATTTAA
+REF:Sus scrofa               AAGATAAAAAGAAATGAACTGAGGAAGAAGGAATGGAAAAAAATTTAA
+TARGET:Platanista gangetica  AAGATAAAAAGAAATGAACTGAGGAAGAAA!AATGGGAAACAATTTAA
+TARGET_vs_ANCESTOR           |||||||||||||| ||||||||||||||| |||||||||||||||||

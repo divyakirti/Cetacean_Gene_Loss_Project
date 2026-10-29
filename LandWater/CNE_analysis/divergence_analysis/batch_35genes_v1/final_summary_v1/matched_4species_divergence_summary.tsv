@@ -1,0 +1,5 @@
+species	n_cnes	mean_p_distance_pct	median_p_distance_pct	min_p_distance_pct	max_p_distance_pct	mean_comparable_coverage_pct
+Orcinus_orca	10	4.9322	4.765000000000001	1.988	8.117	97.3031
+Eschrichtius_robustus	10	5.150499999999999	5.086	2.121	7.848	97.27680000000001
+Hippopotamus_amphibius	10	4.8297	4.415	2.994	7.731	96.8909
+Bos_taurus	10	5.5073	5.136	2.736	8.968	97.3419

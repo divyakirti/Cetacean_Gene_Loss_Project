@@ -1,0 +1,5 @@
+species	CNE_candidates	FLANKED_candidates	both	CNE_only	FLANKED_only
+Bos_taurus	75	357	75	0	282
+Eschrichtius_robustus	88	511	88	0	423
+Hippopotamus_amphibius	91	460	90	1	370
+Orcinus_orca	84	486	83	1	403

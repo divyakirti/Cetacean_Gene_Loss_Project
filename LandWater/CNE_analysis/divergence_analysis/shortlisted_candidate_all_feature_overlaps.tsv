@@ -1,0 +1,134 @@
+target_gene	chrom	candidate_start	candidate_end	candidate_length	feature_type	feature_start	feature_end	strand	feature_name	gene	product	overlap_bp
+FMO1	chr1	171269457	171271688	2231	region	1	248956422	+	1			2231
+FMO1	chr1	171269457	171271688	2231	gene	171248494	171285978	+	FMO1	FMO1	flavin containing dimethylaniline monoxygenase 1	2231
+FMO1	chr1	171269457	171271688	2231	mRNA	171248494	171285978	+	XM_005245038.5	FMO1	flavin containing dimethylaniline monoxygenase 1%2C transcript variant X4	2231
+FMO1	chr1	171269457	171271688	2231	mRNA	171248494	171285978	+	XM_006711241.5	FMO1	flavin containing dimethylaniline monoxygenase 1%2C transcript variant X1	2231
+FMO1	chr1	171269457	171271688	2231	mRNA	171248494	171285961	+	NM_001282693.2	FMO1	flavin containing dimethylaniline monoxygenase 1%2C transcript variant 3	2231
+FMO1	chr1	171269457	171271688	2231	mRNA	171248494	171285961	+	NM_001282694.2	FMO1	flavin containing dimethylaniline monoxygenase 1%2C transcript variant 4	2231
+FMO1	chr1	171269457	171271688	2231	mRNA	171248494	171285961	+	NM_002021.3	FMO1	flavin containing dimethylaniline monoxygenase 1%2C transcript variant 2	2231
+FMO1	chr1	171269457	171271688	2231	mRNA	171248494	171284497	+	XM_006711242.5	FMO1	flavin containing dimethylaniline monoxygenase 1%2C transcript variant X3	2231
+FMO1	chr1	171269457	171271688	2231	mRNA	171257923	171285978	+	NM_001282692.1	FMO1	flavin containing dimethylaniline monoxygenase 1%2C transcript variant 1	2231
+FMO1	chr1	171269457	171271688	2231	mRNA	171268996	171285978	+	XM_005245037.4	FMO1	flavin containing dimethylaniline monoxygenase 1%2C transcript variant X2	2231
+FMO1	chr1	171269457	171271688	2231	pseudogene	171270963	171271588	-	HMGB1P11	HMGB1P11	high mobility group box 1 pseudogene 11	626
+MGST2	chr4	139697603	139698557	954	region	1	190214555	+	4			954
+MGST2	chr4	139697603	139698557	954	gene	139665819	139754618	+	MGST2	MGST2	microsomal glutathione S-transferase 2	954
+MGST2	chr4	139697603	139698557	954	mRNA	139665819	139754618	+	XM_017008211.3	MGST2	microsomal glutathione S-transferase 2%2C transcript variant X1	954
+MGST2	chr4	139697603	139698557	954	mRNA	139665819	139741884	+	XM_047415701.1	MGST2	microsomal glutathione S-transferase 2%2C transcript variant X4	954
+MGST2	chr4	139697603	139698557	954	mRNA	139665819	139740745	+	NM_001204366.2	MGST2	microsomal glutathione S-transferase 2%2C transcript variant 2	954
+MGST2	chr4	139697603	139698557	954	mRNA	139665819	139740745	+	NM_001204367.2	MGST2	microsomal glutathione S-transferase 2%2C transcript variant 3	954
+MGST2	chr4	139697603	139698557	954	mRNA	139665819	139733128	+	XM_017008212.3	MGST2	microsomal glutathione S-transferase 2%2C transcript variant X2	954
+MGST2	chr4	139697603	139698557	954	mRNA	139665819	139716765	+	XM_017008213.2	MGST2	microsomal glutathione S-transferase 2%2C transcript variant X3	954
+MGST2	chr4	139697603	139698557	954	mRNA	139665819	139704243	+	NM_002413.5	MGST2	microsomal glutathione S-transferase 2%2C transcript variant 1	954
+MGST2	chr4	139697603	139698557	954	mRNA	139665819	139704243	+	NM_001204368.2	MGST2	microsomal glutathione S-transferase 2%2C transcript variant 4	954
+MGST2	chr4	139697603	139698557	954	pseudogene	139697626	139698635	-	H3P16	H3P16	H3 histone pseudogene 16	932
+CCDC129	chr7	31601861	31602786	925	region	1	159345973	+	7			925
+CCDC129	chr7	31478162	31478852	690	region	1	159345973	+	7			690
+CCDC129	chr7	31478162	31478852	690	enhancer	31477592	31478791	.				629
+CCDC129	chr7	31478162	31478852	690	biological_region	31477592	31478791	+	biological region			629
+CCDC129	chr7	31478162	31478852	690	enhancer	31478774	31478863	.				79
+CCDC129	chr7	31478162	31478852	690	biological_region	31478774	31478863	+	biological region			79
+CCDC129	chr7	31601861	31602786	925	gene	31514090	31658720	+	ITPRID1	ITPRID1	ITPR interacting domain containing 1	925
+CCDC129	chr7	31601861	31602786	925	transcript	31517581	31656504	+	NR_047565.3	ITPRID1	ITPR interacting domain containing 1%2C transcript variant 4	925
+CCDC129	chr7	31601861	31602786	925	mRNA	31514090	31656504	+	XM_011515213.3	ITPRID1	ITPR interacting domain containing 1%2C transcript variant X1	925
+CCDC129	chr7	31601861	31602786	925	mRNA	31514090	31656504	+	XM_017011872.3	ITPRID1	ITPR interacting domain containing 1%2C transcript variant X3	925
+CCDC129	chr7	31601861	31602786	925	mRNA	31514090	31656504	+	XM_017011871.3	ITPRID1	ITPR interacting domain containing 1%2C transcript variant X2	925
+CCDC129	chr7	31601861	31602786	925	mRNA	31514090	31656504	+	NM_001257967.3	ITPRID1	ITPR interacting domain containing 1%2C transcript variant 1	925
+CCDC129	chr7	31601861	31602786	925	mRNA	31529757	31658720	+	NM_001257968.3	ITPRID1	ITPR interacting domain containing 1%2C transcript variant 3	925
+CCDC129	chr7	31601861	31602786	925	mRNA	31544996	31656504	+	NM_194300.5	ITPRID1	ITPR interacting domain containing 1%2C transcript variant 2	925
+CCDC129	chr7	31601861	31602786	925	mRNA	31553208	31656504	+	XM_024446692.2	ITPRID1	ITPR interacting domain containing 1%2C transcript variant X4	925
+FABP12	chr8	81616969	81618328	1359	region	1	145138636	+	8			1359
+FABP12	chr8	81616969	81618328	1359	pseudogene	81603884	81631277	-	IMPA1P1	IMPA1P1	inositol monophosphatase 1 pseudogene 1	1359
+FABP12	chr8	81616969	81618328	1359	transcript	81603884	81631277	-	NR_146081.1	IMPA1P1	inositol monophosphatase 1 pseudogene 1	1359
+FABP12	chr8	81616969	81618328	1359	pseudogene	81617147	81618245	-	NIPA2P4	NIPA2P4	NIPA2 pseudogene 4	1099
+PPP3R2	chr9	101558498	101559370	872	region	1	138394717	+	9			872
+PPP3R2	chr9	101558498	101559370	872	gene	101533853	101563344	+	RNF20	RNF20	ring finger protein 20	872
+PPP3R2	chr9	101558498	101559370	872	mRNA	101533853	101563344	+	XM_011518862.2	RNF20	ring finger protein 20%2C transcript variant X1	872
+PPP3R2	chr9	101558498	101559370	872	mRNA	101533853	101563344	+	XM_047423594.1	RNF20	ring finger protein 20%2C transcript variant X2	872
+PPP3R2	chr9	101558498	101559370	872	mRNA	101533853	101563344	+	NM_019592.7	RNF20	ring finger protein 20	872
+ELOVL3	chr10	102280373	102281367	994	region	1	133797422	+	10			994
+ELOVL3	chr10	102280373	102281367	994	gene	102230643	102382896	+	GBF1	GBF1	golgi brefeldin A resistant guanine nucleotide exchange factor 1	994
+ELOVL3	chr10	102280373	102281367	994	transcript	102245532	102382896	+	NR_165086.1	GBF1	golgi brefeldin A resistant guanine nucleotide exchange factor 1%2C transcript variant 10	994
+ELOVL3	chr10	102280373	102281367	994	transcript	102245532	102382896	+	NR_165089.1	GBF1	golgi brefeldin A resistant guanine nucleotide exchange factor 1%2C transcript variant 13	994
+ELOVL3	chr10	102280373	102281367	994	transcript	102245532	102382896	+	NR_165088.1	GBF1	golgi brefeldin A resistant guanine nucleotide exchange factor 1%2C transcript variant 12	994
+ELOVL3	chr10	102280373	102281367	994	transcript	102245532	102382896	+	NR_165085.1	GBF1	golgi brefeldin A resistant guanine nucleotide exchange factor 1%2C transcript variant 9	994
+ELOVL3	chr10	102280373	102281367	994	transcript	102245532	102382896	+	NR_165087.1	GBF1	golgi brefeldin A resistant guanine nucleotide exchange factor 1%2C transcript variant 11	994
+ELOVL3	chr10	102280373	102281367	994	transcript	102245532	102370477	+	XR_001747253.3	GBF1	golgi brefeldin A resistant guanine nucleotide exchange factor 1%2C transcript variant X14	994
+ELOVL3	chr10	102280373	102281367	994	mRNA	102230643	102382896	+	NM_001391924.1	GBF1	golgi brefeldin A resistant guanine nucleotide exchange factor 1%2C transcript variant 16	994
+ELOVL3	chr10	102280373	102281367	994	mRNA	102230643	102382896	+	NM_001391923.1	GBF1	golgi brefeldin A resistant guanine nucleotide exchange factor 1%2C transcript variant 15	994
+ELOVL3	chr10	102280373	102281367	994	mRNA	102245532	102382896	+	NM_001377141.1	GBF1	golgi brefeldin A resistant guanine nucleotide exchange factor 1%2C transcript variant 8	994
+ELOVL3	chr10	102280373	102281367	994	mRNA	102245532	102382896	+	XM_006718047.3	GBF1	golgi brefeldin A resistant guanine nucleotide exchange factor 1%2C transcript variant X1	994
+ELOVL3	chr10	102280373	102281367	994	mRNA	102245532	102382896	+	XM_006718049.3	GBF1	golgi brefeldin A resistant guanine nucleotide exchange factor 1%2C transcript variant X2	994
+ELOVL3	chr10	102280373	102281367	994	mRNA	102245532	102382896	+	XM_011540312.3	GBF1	golgi brefeldin A resistant guanine nucleotide exchange factor 1%2C transcript variant X5	994
+ELOVL3	chr10	102280373	102281367	994	mRNA	102245532	102382896	+	XM_047425970.1	GBF1	golgi brefeldin A resistant guanine nucleotide exchange factor 1%2C transcript variant X6	994
+ELOVL3	chr10	102280373	102281367	994	mRNA	102245532	102382896	+	NM_001411027.1	GBF1	golgi brefeldin A resistant guanine nucleotide exchange factor 1%2C transcript variant 25	994
+ELOVL3	chr10	102280373	102281367	994	mRNA	102245532	102382896	+	NM_001391922.1	GBF1	golgi brefeldin A resistant guanine nucleotide exchange factor 1%2C transcript variant 14	994
+ELOVL3	chr10	102280373	102281367	994	mRNA	102245532	102382896	+	XM_047425971.1	GBF1	golgi brefeldin A resistant guanine nucleotide exchange factor 1%2C transcript variant X7	994
+ELOVL3	chr10	102280373	102281367	994	mRNA	102245532	102382896	+	XM_017016861.3	GBF1	golgi brefeldin A resistant guanine nucleotide exchange factor 1%2C transcript variant X3	994
+ELOVL3	chr10	102280373	102281367	994	mRNA	102245532	102382896	+	NM_001411003.1	GBF1	golgi brefeldin A resistant guanine nucleotide exchange factor 1%2C transcript variant 24	994
+ELOVL3	chr10	102280373	102281367	994	mRNA	102245532	102382896	+	XM_047425969.1	GBF1	golgi brefeldin A resistant guanine nucleotide exchange factor 1%2C transcript variant X4	994
+ELOVL3	chr10	102280373	102281367	994	mRNA	102245532	102382896	+	NM_001377137.1	GBF1	golgi brefeldin A resistant guanine nucleotide exchange factor 1%2C transcript variant 4	994
+ELOVL3	chr10	102280373	102281367	994	mRNA	102245532	102382896	+	NM_001199378.2	GBF1	golgi brefeldin A resistant guanine nucleotide exchange factor 1%2C transcript variant 2	994
+ELOVL3	chr10	102280373	102281367	994	mRNA	102245532	102382896	+	XM_047425972.1	GBF1	golgi brefeldin A resistant guanine nucleotide exchange factor 1%2C transcript variant X8	994
+ELOVL3	chr10	102280373	102281367	994	mRNA	102245532	102382896	+	XM_047425974.1	GBF1	golgi brefeldin A resistant guanine nucleotide exchange factor 1%2C transcript variant X10	994
+ELOVL3	chr10	102280373	102281367	994	mRNA	102245532	102382896	+	NM_001391926.1	GBF1	golgi brefeldin A resistant guanine nucleotide exchange factor 1%2C transcript variant 18	994
+ELOVL3	chr10	102280373	102281367	994	mRNA	102245532	102382896	+	NM_004193.3	GBF1	golgi brefeldin A resistant guanine nucleotide exchange factor 1%2C transcript variant 1	994
+ELOVL3	chr10	102280373	102281367	994	mRNA	102245532	102382896	+	NM_001199379.2	GBF1	golgi brefeldin A resistant guanine nucleotide exchange factor 1%2C transcript variant 3	994
+ELOVL3	chr10	102280373	102281367	994	mRNA	102245532	102382896	+	NM_001391927.1	GBF1	golgi brefeldin A resistant guanine nucleotide exchange factor 1%2C transcript variant 19	994
+ELOVL3	chr10	102280373	102281367	994	mRNA	102245532	102382896	+	NM_001391930.1	GBF1	golgi brefeldin A resistant guanine nucleotide exchange factor 1%2C transcript variant 22	994
+ELOVL3	chr10	102280373	102281367	994	mRNA	102245532	102382896	+	NM_001391929.1	GBF1	golgi brefeldin A resistant guanine nucleotide exchange factor 1%2C transcript variant 21	994
+ELOVL3	chr10	102280373	102281367	994	mRNA	102245532	102382896	+	XM_047425973.1	GBF1	golgi brefeldin A resistant guanine nucleotide exchange factor 1%2C transcript variant X9	994
+ELOVL3	chr10	102280373	102281367	994	mRNA	102245532	102382896	+	NM_001391928.1	GBF1	golgi brefeldin A resistant guanine nucleotide exchange factor 1%2C transcript variant 20	994
+ELOVL3	chr10	102280373	102281367	994	mRNA	102245532	102382896	+	NM_001391925.1	GBF1	golgi brefeldin A resistant guanine nucleotide exchange factor 1%2C transcript variant 17	994
+ELOVL3	chr10	102280373	102281367	994	mRNA	102245532	102382896	+	NM_001377138.1	GBF1	golgi brefeldin A resistant guanine nucleotide exchange factor 1%2C transcript variant 5	994
+ELOVL3	chr10	102280373	102281367	994	mRNA	102245532	102382896	+	NM_001377139.1	GBF1	golgi brefeldin A resistant guanine nucleotide exchange factor 1%2C transcript variant 6	994
+ELOVL3	chr10	102280373	102281367	994	mRNA	102245532	102382896	+	NM_001377140.1	GBF1	golgi brefeldin A resistant guanine nucleotide exchange factor 1%2C transcript variant 7	994
+ELOVL3	chr10	102280373	102281367	994	mRNA	102245532	102382896	+	NM_001391931.1	GBF1	golgi brefeldin A resistant guanine nucleotide exchange factor 1%2C transcript variant 23	994
+ELOVL3	chr10	102280373	102281367	994	mRNA	102245532	102379933	+	XM_011540313.3	GBF1	golgi brefeldin A resistant guanine nucleotide exchange factor 1%2C transcript variant X12	994
+TGM5	chr15	43140147	43141088	941	region	1	101991189	+	15			941
+TGM5	chr15	43140147	43141088	941	gene	43133115	43185144	+	TMEM62	TMEM62	transmembrane protein 62	941
+TGM5	chr15	43140147	43141088	941	transcript	43133115	43185144	+	NR_144541.1	TMEM62	transmembrane protein 62%2C transcript variant 32	941
+TGM5	chr15	43140147	43141088	941	transcript	43133586	43185144	+	NR_144543.2	TMEM62	transmembrane protein 62%2C transcript variant 34	941
+TGM5	chr15	43140147	43141088	941	transcript	43133586	43185144	+	NR_144542.2	TMEM62	transmembrane protein 62%2C transcript variant 33	941
+TGM5	chr15	43140147	43141088	941	transcript	43133586	43185144	+	NR_144544.2	TMEM62	transmembrane protein 62%2C transcript variant 35	941
+TGM5	chr15	43140147	43141088	941	mRNA	43133115	43185144	+	NM_001347004.1	TMEM62	transmembrane protein 62%2C transcript variant 2	941
+TGM5	chr15	43140147	43141088	941	mRNA	43133115	43185144	+	NM_001347009.1	TMEM62	transmembrane protein 62%2C transcript variant 7	941
+TGM5	chr15	43140147	43141088	941	mRNA	43133115	43185144	+	NM_001347024.1	TMEM62	transmembrane protein 62%2C transcript variant 21	941
+TGM5	chr15	43140147	43141088	941	mRNA	43133115	43185144	+	NM_001347014.1	TMEM62	transmembrane protein 62%2C transcript variant 12	941
+TGM5	chr15	43140147	43141088	941	mRNA	43133115	43185144	+	NM_001347008.1	TMEM62	transmembrane protein 62%2C transcript variant 6	941
+TGM5	chr15	43140147	43141088	941	mRNA	43133115	43185144	+	XM_047433103.1	TMEM62	transmembrane protein 62%2C transcript variant X3	941
+TGM5	chr15	43140147	43141088	941	mRNA	43133115	43185144	+	NM_001347019.1	TMEM62	transmembrane protein 62%2C transcript variant 17	941
+TGM5	chr15	43140147	43141088	941	mRNA	43133115	43185144	+	NM_001347025.1	TMEM62	transmembrane protein 62%2C transcript variant 22	941
+TGM5	chr15	43140147	43141088	941	mRNA	43133115	43185144	+	NM_001347030.1	TMEM62	transmembrane protein 62%2C transcript variant 27	941
+TGM5	chr15	43140147	43141088	941	mRNA	43133586	43185144	+	NM_001347006.2	TMEM62	transmembrane protein 62%2C transcript variant 4	941
+TGM5	chr15	43140147	43141088	941	mRNA	43133586	43185144	+	NM_001347015.2	TMEM62	transmembrane protein 62%2C transcript variant 13	941
+TGM5	chr15	43140147	43141088	941	mRNA	43133586	43185144	+	NM_001347013.2	TMEM62	transmembrane protein 62%2C transcript variant 11	941
+TGM5	chr15	43140147	43141088	941	mRNA	43133586	43185144	+	NM_001347028.2	TMEM62	transmembrane protein 62%2C transcript variant 25	941
+TGM5	chr15	43140147	43141088	941	mRNA	43133586	43185144	+	NM_001347007.2	TMEM62	transmembrane protein 62%2C transcript variant 5	941
+TGM5	chr15	43140147	43141088	941	mRNA	43133586	43185144	+	NM_001347012.2	TMEM62	transmembrane protein 62%2C transcript variant 10	941
+TGM5	chr15	43140147	43141088	941	mRNA	43133586	43185144	+	NM_001347021.2	TMEM62	transmembrane protein 62%2C transcript variant 19	941
+TGM5	chr15	43140147	43141088	941	mRNA	43133586	43185144	+	NM_001347029.2	TMEM62	transmembrane protein 62%2C transcript variant 26	941
+TGM5	chr15	43140147	43141088	941	mRNA	43133586	43185144	+	NM_024956.4	TMEM62	transmembrane protein 62%2C transcript variant 1	941
+TGM5	chr15	43140147	43141088	941	mRNA	43133586	43185144	+	NM_001347032.2	TMEM62	transmembrane protein 62%2C transcript variant 29	941
+TGM5	chr15	43140147	43141088	941	mRNA	43133586	43185144	+	XM_047433101.1	TMEM62	transmembrane protein 62%2C transcript variant X1	941
+TGM5	chr15	43140147	43141088	941	mRNA	43133586	43185144	+	XM_047433102.1	TMEM62	transmembrane protein 62%2C transcript variant X2	941
+TGM5	chr15	43140147	43141088	941	mRNA	43133586	43185144	+	NM_001347010.2	TMEM62	transmembrane protein 62%2C transcript variant 8	941
+TGM5	chr15	43140147	43141088	941	mRNA	43133586	43185144	+	NM_001347018.2	TMEM62	transmembrane protein 62%2C transcript variant 16	941
+TGM5	chr15	43140147	43141088	941	mRNA	43133586	43185144	+	NM_001347020.2	TMEM62	transmembrane protein 62%2C transcript variant 18	941
+TGM5	chr15	43140147	43141088	941	mRNA	43133586	43185144	+	NM_001347026.2	TMEM62	transmembrane protein 62%2C transcript variant 23	941
+TGM5	chr15	43140147	43141088	941	mRNA	43133586	43185144	+	NM_001347033.2	TMEM62	transmembrane protein 62%2C transcript variant 30	941
+TGM5	chr15	43140147	43141088	941	mRNA	43133586	43185144	+	NM_001347031.2	TMEM62	transmembrane protein 62%2C transcript variant 28	941
+TGM5	chr15	43140147	43141088	941	mRNA	43133586	43185144	+	NM_001347005.2	TMEM62	transmembrane protein 62%2C transcript variant 3	941
+TGM5	chr15	43140147	43141088	941	mRNA	43133586	43185144	+	NM_001347016.2	TMEM62	transmembrane protein 62%2C transcript variant 14	941
+TGM5	chr15	43140147	43141088	941	mRNA	43133586	43185144	+	NM_001347034.2	TMEM62	transmembrane protein 62%2C transcript variant 31	941
+TGM5	chr15	43140147	43141088	941	mRNA	43133586	43185144	+	NM_001347011.2	TMEM62	transmembrane protein 62%2C transcript variant 9	941
+TGM5	chr15	43140147	43141088	941	mRNA	43133586	43185144	+	NM_001347017.2	TMEM62	transmembrane protein 62%2C transcript variant 15	941
+TGM5	chr15	43140147	43141088	941	mRNA	43133586	43185144	+	NM_001347023.2	TMEM62	transmembrane protein 62%2C transcript variant 20	941
+TGM5	chr15	43140147	43141088	941	mRNA	43133586	43185144	+	NM_001347027.2	TMEM62	transmembrane protein 62%2C transcript variant 24	941
+TGM5	chr15	43140147	43141088	941	mRNA	43133586	43185144	+	XM_024450071.2	TMEM62	transmembrane protein 62%2C transcript variant X6	941
+TGM5	chr15	43140147	43141088	941	mRNA	43133586	43154665	+	XM_024450072.2	TMEM62	transmembrane protein 62%2C transcript variant X7	941
+TGM5	chr15	43140147	43141088	941	mRNA	43135512	43185144	+	XM_047433104.1	TMEM62	transmembrane protein 62%2C transcript variant X4	941
+TGM5	chr15	43140147	43141088	941	mRNA	43135512	43185144	+	XM_047433105.1	TMEM62	transmembrane protein 62%2C transcript variant X5	941
+TGM5	chr15	43140147	43141088	941	pseudogene	43140094	43141267	-	FDPSP10	FDPSP10	farnesyl diphosphate synthase pseudogene 10	941
+NQO1	chr16	69756105	69757948	1843	region	1	90338345	+	16			1843
+NQO1	chr16	69756105	69757948	1843	pseudogene	69755416	69758070	-	NONOP1	NONOP1	non-POU domain containing%2C octamer-binding pseudogene 1	1843
+LYPD5	chr19	43861915	43862704	789	region	1	58617616	+	19			789

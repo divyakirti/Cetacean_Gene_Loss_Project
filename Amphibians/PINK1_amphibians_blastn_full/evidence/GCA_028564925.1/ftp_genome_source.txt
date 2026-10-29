@@ -1,0 +1,2 @@
+/media/disk2/Dissertation/Divya_Kirti_Project/Amphibians/PINK1_genome_cache/GCA_028564925.1/GCA_028564925.1_aRanSyl1.merge_genomic.fna.gz
+https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/028/564/925/GCA_028564925.1_aRanSyl1.merge/GCA_028564925.1_aRanSyl1.merge_genomic.fna.gz

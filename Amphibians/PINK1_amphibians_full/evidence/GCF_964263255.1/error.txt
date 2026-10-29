@@ -1,0 +1,18 @@
+command failed (1): datasets download genome accession GCF_964263255.1 --include genome --filename /media/disk2/Dissertation/Divya_Kirti_Project/Amphibians/PINK1_amphibians_full/scratch/gls_130ufw2i/assembly.zip
+ 2/5
+[1A[2K[1A[2K[1A[2K[1A[2KCollecting 1 genome record [================================================] 100% 1/1
+Downloading: /media/disk2/Dissertation/Divya_Kirti_Project/Amphibians/PINK1_amphibians_full/scratch/gls_130ufw2i/assembly.zip    7.25GB invalid zip archive
+Validating package files [==================>-----------------------------]  40% 2/5
+[1A[2K[1A[2K[1A[2K[1A[2KCollecting 1 genome record [================================================] 100% 1/1
+Downloading: /media/disk2/Dissertation/Divya_Kirti_Project/Amphibians/PINK1_amphibians_full/scratch/gls_130ufw2i/assembly.zip    7.25GB invalid zip archive
+Validating package files [==================>-----------------------------]  40% 2/5
+[1A[2K[1A[2K[1A[2K[1A[2KCollecting 1 genome record [================================================] 100% 1/1
+Downloading: /media/disk2/Dissertation/Divya_Kirti_Project/Amphibians/PINK1_amphibians_full/scratch/gls_130ufw2i/assembly.zip    7.25GB invalid zip archive
+Validating package files [==================>-----------------------------]  40% 2/5
+[1A[2K[1A[2K[1A[2K[1A[2KCollecting 1 genome record [================================================] 100% 1/1
+Downloading: /media/disk2/Dissertation/Divya_Kirti_Project/Amphibians/PINK1_amphibians_full/scratch/gls_130ufw2i/assembly.zip    7.25GB invalid zip archive
+Validating package files [==================>-----------------------------]  40% 2/5
+Error: Internal error (invalid zip archive). Please try again
+
+Use datasets download genome accession <command> --help for detailed help about a command.
+

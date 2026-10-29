@@ -1,0 +1,8 @@
+{
+  "panel_genomes": 24,
+  "compressed_bytes": 20446051142,
+  "compressed_gib": 19.041868990287185,
+  "primary_compressed_gib": 16.698646185919642,
+  "validation_compressed_gib": 2.3432228043675423,
+  "policy": "compressed genomes are shared across genes; uncompressed scratch is deleted after each species"
+}

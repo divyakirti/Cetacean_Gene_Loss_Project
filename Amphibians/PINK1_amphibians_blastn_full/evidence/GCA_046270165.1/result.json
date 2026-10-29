@@ -1,0 +1,11 @@
+{
+  "accession": "GCA_046270165.1",
+  "species": "taxon_756416",
+  "level": "Scaffold",
+  "status": "technical_failure",
+  "complete": false,
+  "queries_total": 968,
+  "queries_completed": 0,
+  "query_fingerprint": "55178712f4b0c0b3ee049e924871f0138b236ffeb1e08c7058aa56256517f065",
+  "error": "MD5 valid, but gzip invalid: CRC check failed 0x165d500b != 0x55c9245d"
+}

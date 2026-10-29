@@ -1,0 +1,273 @@
+species	accession	level	status	complete	queries_total	queries_completed	queries_with_hits	hsp_count	contigs_with_hits	top_contig	top_start	top_end	top_identity	top_bitscore	error
+taxon_45623	GCF_965119305.1	Chromosome	hit_detected	True	968	968	92	122388	223	ref|NC_138780.1|	22288191	22289257	86.072	1281.0	
+taxon_8324	GCF_964263255.1	Chromosome	technical_failure	False	968	0	0	0	0						FTP genome MD5 mismatch after retries; see /media/disk2/Dissertation/Divya_Kirti_Project/Amphibians/PINK1_amphibians_blastn_full/evidence/GCF_964263255.1/ftp_download.log; not evidence of gene loss
+taxon_256425	GCF_964261635.1	Chromosome	technical_failure	False	968	0	0	0	0						FTP genome MD5 mismatch after retries; see /media/disk2/Dissertation/Divya_Kirti_Project/Amphibians/PINK1_amphibians_blastn_full/evidence/GCF_964261635.1/ftp_download.log; not evidence of gene loss
+taxon_8323	GCF_964204655.1	Chromosome	technical_failure	False	968	0	0	0	0						FTP genome MD5 mismatch after retries; see /media/disk2/Dissertation/Divya_Kirti_Project/Amphibians/PINK1_amphibians_blastn_full/evidence/GCF_964204655.1/ftp_download.log; not evidence of gene loss
+taxon_8407	GCF_905171775.1	Chromosome	technical_failure	False	968	0	0	0	0						FTP genome MD5 mismatch after retries; see /media/disk2/Dissertation/Divya_Kirti_Project/Amphibians/PINK1_amphibians_blastn_full/evidence/GCF_905171775.1/ftp_download.log; not evidence of gene loss
+taxon_8384	GCF_905171765.1	Chromosome	hit_detected	True	968	968	211	69709	129	ref|NC_053391.1|	133956124	133956848	82.904	765.0	
+taxon_260995	GCF_902459505.2	Chromosome	hit_detected	True	968	968	156	3049	19	ref|NC_047092.1|	67196181	67196905	81.402	720.0	
+taxon_1415580	GCF_901765095.2	Chromosome	hit_detected	True	968	968	53	28854	176	ref|NC_044031.1|	74743578	74743857	69.792	121.0	
+taxon_194408	GCF_901001135.2	Chromosome	hit_detected	True	968	968	84	1887	53	ref|NC_042615.1|	135445045	135445288	72.691	131.0	
+taxon_326986	GCF_055691185.1	Chromosome	hit_detected	True	968	968	78	41517	110	ref|NC_139228.1|	18798036	18799097	80.461	1001.0	
+taxon_490064	GCF_051348905.1	Chromosome	hit_detected	True	968	968	64	123163	41	ref|NC_135233.1|	760082336	760083405	82.841	1130.0	
+taxon_43563	GCF_050947455.1	Chromosome	hit_detected	True	968	968	61	74679	238	ref|NC_134698.1|	21829632	21830720	84.892	1265.0	
+taxon_238106	GCF_048569485.1	Chromosome	hit_detected	True	968	968	86	72610	311	ref|NC_134357.1|	368678367	368679443	83.09	1155.0	
+taxon_8400	GCF_042186555.1	Chromosome	hit_detected	True	968	968	100	170028	90	ref|NC_133331.1|	195072619	195073746	81.245	1113.0	
+taxon_8296	GCF_040938575.1	Chromosome	technical_failure	False	968	0	0	0	0						FTP genome MD5 mismatch after retries; see /media/disk2/Dissertation/Divya_Kirti_Project/Amphibians/PINK1_amphibians_blastn_full/evidence/GCF_040938575.1/ftp_download.log; not evidence of gene loss
+taxon_752182	GCF_040937935.1	Chromosome	hit_detected	True	968	968	86	34144	107	ref|NC_090649.1|	301648971	301649655	75.242	497.0	
+taxon_76066	GCF_040894005.1	Chromosome	hit_detected	True	968	968	53	49729	138	ref|NC_092420.1|	54720209	54720999	83.875	832.0	
+taxon_8439	GCF_040206685.1	Chromosome	hit_detected	True	968	968	78	13685	285	ref|NC_134494.1|	51378885	51379515	69.41	273.0	
+taxon_3061075	GCF_038048845.1	Chromosome	hit_detected	True	968	968	64	79459	163	ref|NC_134403.1|	317364702	317365379	74.037	445.0	
+taxon_191477	GCF_036172605.1	Chromosome	hit_detected	True	968	968	100	14896	32	ref|NC_086321.1|	340939721	340940704	80.409	953.0	
+taxon_57060	GCF_035609145.1	Chromosome	hit_detected	True	968	968	64	18183	66	ref|NC_089841.1|	236679180	236680291	81.94	1126.0	
+taxon_111125	GCF_032444005.1	Chromosome	hit_detected	True	968	968	57	82687	77	ref|NC_091282.1|	258105983	258107051	82.472	1108.0	
+taxon_30357	GCF_032062135.1	Chromosome	hit_detected	True	968	968	70	10708	144	ref|NC_092863.1|	13413228	13413946	79.837	649.0	
+taxon_238119	GCF_031893055.1	Chromosome	hit_detected	True	968	968	82	31528	134	ref|NC_134266.1|	47473607	47474668	82.07	1087.0	
+taxon_8319	GCF_031143425.1	Chromosome	hit_detected	True	968	968	67	1053	17	ref|NC_090440.1|	8783835	8784509	66.519	152.0	
+taxon_327740	GCF_029499605.1	Chromosome	hit_detected	True	968	968	71	98689	218	ref|NC_079193.1|	330518588	330519157	74.57	360.0	
+taxon_495146	GCF_028390025.1	Chromosome	hit_detected	True	968	968	75	32235	245	ref|NC_086447.1|	814055317	814056395	84.615	1225.0	
+taxon_150705	GCF_027789765.1	Chromosome	hit_detected	True	968	968	105	44480	337	ref|NC_091454.1|	55926263	55927396	80.907	1107.0	
+taxon_8345	GCF_027579735.1	Chromosome	hit_detected	True	968	968	215	34439	191	ref|NC_069503.1|	690791832	690792901	88.394	1357.0	
+taxon_233779	GCF_027358695.1	Chromosome	hit_detected	True	968	968	79	15816	16	ref|NC_071097.1|	3210802	3211677	80.0	811.0	
+taxon_8355	GCF_017654675.1	Chromosome	hit_detected	True	968	968	67	3971	19	ref|NC_054378.1|	40930887	40931606	79.947	672.0	
+taxon_30331	GCF_014858855.1	Chromosome	hit_detected	True	968	968	191	66716	223	ref|NW_025334700.1|	479152	479876	82.904	765.0	
+taxon_8364	GCF_000004195.4	Chromosome	hit_detected	True	968	968	118	6303	15	ref|NC_030679.2|	71902616	71903322	81.969	712.0	
+taxon_111132	GCF_046119375.1	Scaffold	hit_detected	True	968	968	116	131657	340	ref|NW_027362761.1|	1036425936	1036426969	84.71	1161.0	
+taxon_8404	GCF_037356315.1	Scaffold	hit_detected	True	968	968	91	80404	133	ref|NW_027507686.1|	41424968	41425965	84.95	1131.0	
+taxon_125878	GCF_000935625.1	Scaffold	hit_detected	True	968	968	64	2804	791	ref|NW_017306432.1|	241850	242477	72.741	371.0	
+taxon_386267	GCF_062004578.1	Contig	hit_detected	True	968	968	113	43633	595	ref|NW_028318350.1|	1286126	1286793	70.622	324.0	
+taxon_92724	GCF_039654945.1	Contig	hit_detected	True	968	968	67	86336	302	ref|NW_027361691.1|	390126	391259	81.462	1134.0	
+taxon_3041213	GCF_031769625.1	Contig	hit_detected	True	968	968	59	14019	523	ref|NW_028284730.1|	13578460	13579582	83.803	1232.0	
+taxon_323754	GCA_988324905.1	Chromosome	technical_failure	False	968	0	0	0	0						FTP genome MD5 mismatch after retries; see /media/disk2/Dissertation/Divya_Kirti_Project/Amphibians/PINK1_amphibians_blastn_full/evidence/GCA_988324905.1/ftp_download.log; not evidence of gene loss
+taxon_147302	GCA_982398585.1	Chromosome	technical_failure	False	968	0	0	0	0						FTP genome MD5 mismatch after retries; see /media/disk2/Dissertation/Divya_Kirti_Project/Amphibians/PINK1_amphibians_blastn_full/evidence/GCA_982398585.1/ftp_download.log; not evidence of gene loss
+taxon_30326	GCA_978041865.1	Chromosome	hit_detected	True	968	968	151	58979	61	emb|OZ405029.1|	83979488	83980212	83.039	770.0	
+taxon_8348	GCA_964205305.1	Chromosome	hit_detected	True	968	968	222	33997	309	emb|CAXNTJ010000241.1|	399201	400266	87.697	1367.0	
+taxon_61616	GCA_933207985.1	Chromosome	technical_failure	False	968	0	0	0	0						FTP genome MD5 mismatch after retries; see /media/disk2/Dissertation/Divya_Kirti_Project/Amphibians/PINK1_amphibians_blastn_full/evidence/GCA_933207985.1/ftp_download.log; not evidence of gene loss
+taxon_187954	GCA_062052849.1	Chromosome	technical_failure	False	968	0	0	0	0						FTP genome MD5 mismatch after retries; see /media/disk2/Dissertation/Divya_Kirti_Project/Amphibians/PINK1_amphibians_blastn_full/evidence/GCA_062052849.1/ftp_download.log; not evidence of gene loss
+taxon_111367	GCA_062046045.1	Chromosome	technical_failure	False	968	0	0	0	0						FTP genome MD5 mismatch after retries; see /media/disk2/Dissertation/Divya_Kirti_Project/Amphibians/PINK1_amphibians_blastn_full/evidence/GCA_062046045.1/ftp_download.log; not evidence of gene loss
+taxon_8305	GCA_061212105.1	Chromosome	technical_failure	False	968	0	0	0	0						FTP genome MD5 mismatch after retries; see /media/disk2/Dissertation/Divya_Kirti_Project/Amphibians/PINK1_amphibians_blastn_full/evidence/GCA_061212105.1/ftp_download.log; not evidence of gene loss
+taxon_107247	GCA_060712405.1	Chromosome	hit_detected	True	968	968	65	91129	182	gb|CM193586.1|	114050149	114051205	73.272	630.0	
+taxon_43048	GCA_060551615.1	Chromosome	technical_failure	False	968	0	0	0	0						FTP genome MD5 mismatch after retries; see /media/disk2/Dissertation/Divya_Kirti_Project/Amphibians/PINK1_amphibians_blastn_full/evidence/GCA_060551615.1/ftp_download.log; not evidence of gene loss
+taxon_1380561	GCA_060511685.1	Chromosome	technical_failure	False	968	0	0	0	0						FTP genome MD5 mismatch after retries; see /media/disk2/Dissertation/Divya_Kirti_Project/Amphibians/PINK1_amphibians_blastn_full/evidence/GCA_060511685.1/ftp_download.log; not evidence of gene loss
+taxon_109177	GCA_060496945.1	Chromosome	technical_failure	False	968	0	0	0	0						FTP genome MD5 mismatch after retries; see /media/disk2/Dissertation/Divya_Kirti_Project/Amphibians/PINK1_amphibians_blastn_full/evidence/GCA_060496945.1/ftp_download.log; not evidence of gene loss
+taxon_663277	GCA_060175755.1	Chromosome	hit_detected	True	968	968	63	43700	52	gb|CM189998.1|	85891583	85892572	77.033	787.0	
+taxon_109965	GCA_060123405.1	Chromosome	hit_detected	True	968	968	81	34322	74	gb|CM189289.1|	12086547	12087219	72.845	404.0	
+taxon_8409	GCA_058640855.1	Chromosome	hit_detected	True	968	968	77	55069	124	gb|CM178708.1|	28609491	28610570	86.326	1306.0	
+taxon_242564	GCA_058322085.1	Chromosome	hit_detected	True	968	968	90	135819	393	gb|CM177954.1|	298055494	298056040	72.021	297.0	
+taxon_2249823	GCA_056747305.1	Chromosome	hit_detected	True	968	968	56	55816	84	gb|CM163455.1|	46678828	46679887	79.908	962.0	
+taxon_194198	GCA_056512365.2	Chromosome	hit_detected	True	968	968	76	159628	139	gb|CM175631.1|	61909194	61909718	72.022	298.0	
+taxon_3018543	GCA_056363575.1	Chromosome	hit_detected	True	968	968	72	42728	47	gb|CM150603.1|	41808341	41809372	75.204	765.0	
+taxon_356179	GCA_055470885.1	Chromosome	hit_detected	True	968	968	71	230919	211	gb|CM144310.1|	192613922	192614929	84.902	1140.0	
+taxon_85089	GCA_054954225.1	Chromosome	hit_detected	True	968	968	81	18950	54	gb|CM143233.1|	21180738	21181769	78.326	890.0	
+taxon_30317	GCA_054668525.1	Chromosome	hit_detected	True	968	968	58	14103	33	gb|CM138694.1|	5303598	5304297	80.749	760.0	
+taxon_265040	GCA_054131545.1	Chromosome	hit_detected	True	968	968	81	53239	13	gb|CM134770.1|	150431815	150432796	77.366	768.0	
+taxon_110108	GCA_054084005.1	Chromosome	hit_detected	True	968	968	82	72594	126	gb|CM133597.1|	27198574	27199298	82.768	761.0	
+taxon_79015	GCA_052815355.1	Chromosome	hit_detected	True	968	968	79	28432	127	gb|CM127972.1|	146898536	146899142	69.388	261.0	
+taxon_52100	GCA_050004315.1	Chromosome	technical_failure	False	968	0	0	0	0						FTP genome MD5 mismatch after retries; see /media/disk2/Dissertation/Divya_Kirti_Project/Amphibians/PINK1_amphibians_blastn_full/evidence/GCA_050004315.1/ftp_download.log; not evidence of gene loss
+taxon_43514	GCA_048565345.1	Chromosome	hit_detected	True	968	968	64	92407	242	gb|CM108995.1|	181422727	181423400	69.814	299.0	
+taxon_288555	GCA_038501925.1	Chromosome	hit_detected	True	968	968	87	4003	52	gb|CM076679.1|	42412433	42413148	81.511	722.0	
+taxon_30338	GCA_037900795.1	Chromosome	hit_detected	True	968	968	139	43545	226	gb|JBBAIU010002986.1|	13513	14237	83.039	770.0	
+taxon_43566	GCA_037306015.1	Chromosome	hit_detected	True	968	968	79	18427	96	gb|CM074713.1|	144282606	144283651	87.009	1315.0	
+taxon_2829185	GCA_036250615.1	Chromosome	hit_detected	True	968	968	90	16595	206	gb|CM070037.1|	48799055	48799641	70.24	276.0	
+taxon_233781	GCA_036172795.1	Chromosome	hit_detected	True	968	968	76	10437	16	gb|CM069862.1|	197818332	197819341	81.18	1058.0	
+taxon_8453	GCA_033557465.1	Chromosome	technical_failure	False	968	0	0	0	0						FTP genome MD5 mismatch after retries; see /media/disk2/Dissertation/Divya_Kirti_Project/Amphibians/PINK1_amphibians_blastn_full/evidence/GCA_033557465.1/ftp_download.log; not evidence of gene loss
+taxon_428466	GCA_032062155.1	Chromosome	hit_detected	True	968	968	102	37788	142	gb|CM063231.1|	149586220	149587234	76.974	783.0	
+taxon_670907	GCA_029574335.1	Chromosome	hit_detected	True	968	968	63	32302	328	gb|CM056058.1|	12951471	12952075	69.085	248.0	
+taxon_160500	GCA_029206835.1	Chromosome	hit_detected	True	968	968	82	92319	203	gb|CM055117.1|	751892423	751892912	72.233	280.0	
+taxon_45438	GCA_028564925.1	Chromosome	hit_detected	True	968	968	88	50650	210	gb|CM053033.1|	224057476	224058087	71.151	297.0	
+taxon_8429	GCA_027917425.1	Chromosome	hit_detected	True	968	968	66	1465	17	gb|CM051241.1|	208003573	208003717	84.667	157.0	
+taxon_8351	GCA_027410445.1	Chromosome	hit_detected	True	968	968	58	22426	140	gb|CM050175.1|	17430367	17431083	68.407	201.0	
+taxon_8354	GCA_024363595.1	Chromosome	hit_detected	True	968	968	57	2734	69	gb|CM044438.1|	72381206	72381893	75.134	522.0	
+taxon_247094	GCA_019447015.1	Chromosome	hit_detected	True	968	968	69	3846	251	gb|CM033471.1|	36743360	36743976	72.879	376.0	
+taxon_445787	GCA_009667805.1	Chromosome	hit_detected	True	968	968	84	50329	205	gb|CM019064.1|	324490760	324491734	77.974	797.0	
+taxon_51245	GCA_977016705.2	Scaffold	hit_detected	True	968	968	50	11910	293	emb|CDRNSF020071452.1|	74295646	74296691	84.102	1141.0	
+taxon_448649	GCA_965278355.2	Scaffold	hit_detected	True	968	968	61	3662	214	emb|CBDIFN020000001.1|	108166798	108167446	68.915	266.0	
+taxon_342570	GCA_963921515.1	Scaffold	hit_detected	True	968	968	64	1017	353	emb|CAWUFW010002600.1|	1873543	1874461	67.076	231.0	
+taxon_375434	GCA_947044405.1	Scaffold	hit_detected	True	968	968	154	33965	618	emb|CAMRHE010000026.1|	5854635	5855658	86.89	1266.0	
+taxon_191472	GCA_905336975.1	Scaffold	technical_failure	False	968	0	0	0	0						FTP genome MD5 mismatch after retries; see /media/disk2/Dissertation/Divya_Kirti_Project/Amphibians/PINK1_amphibians_blastn_full/evidence/GCA_905336975.1/ftp_download.log; not evidence of gene loss
+taxon_8386	GCA_900303285.2	Scaffold	hit_detected	True	968	968	157	7733	658	emb|ONZH02000054.1|	3731964	3733096	83.77	1254.0	
+taxon_83971	GCA_061434875.1	Scaffold	hit_detected	True	968	968	70	1234	906	gb|JBYEHN010617368.1|	1559	2264	68.037	262.0	
+taxon_526152	GCA_060081275.1	Scaffold	technical_failure	False	968	0	0	0	0						CRC check failed 0xe44c7851 != 0x9f3f371d
+taxon_8406	GCA_059629205.1	Scaffold	hit_detected	True	968	968	70	1997	1118	gb|JBISDH010588823.1|	1903	3007	85.053	1274.0	
+taxon_192753	GCA_059392645.1	Scaffold	hit_detected	True	968	968	70	1151	836	gb|JBYIYG010601235.1|	528	1326	87.097	976.0	
+taxon_980578	GCA_059392445.1	Scaffold	hit_detected	True	968	968	61	675	505	gb|JBYIYB010497510.1|	342	1066	82.361	747.0	
+taxon_1424295	GCA_058940085.1	Scaffold	hit_detected	True	968	968	74	5986	853	gb|JBYVEN010255304.1|	342	1066	82.632	756.0	
+taxon_2023957	GCA_058939865.1	Scaffold	hit_detected	True	968	968	85	15360	745	gb|JBYVEG010000001.1|	170066213	170067279	81.55	1065.0	
+taxon_317327	GCA_058939765.1	Scaffold	hit_detected	True	968	968	77	12261	633	gb|JBYVEE010000003.1|	25380974	25382038	81.827	1076.0	
+taxon_2730671	GCA_058939745.1	Scaffold	hit_detected	True	968	968	67	8364	664	gb|JBYVED010005650.1|	55	1109	82.43	1083.0	
+taxon_288550	GCA_058545265.1	Scaffold	hit_detected	True	968	968	68	1448	345	gb|JBZFXK010000014.1|	56289571	56290284	77.807	604.0	
+taxon_451448	GCA_058545025.1	Scaffold	hit_detected	True	968	968	49	1158	225	gb|JBZFXL010000012.1|	63706116	63706764	78.539	548.0	
+taxon_1424351	GCA_058315655.1	Scaffold	hit_detected	True	968	968	172	1497	945	gb|JBYQWI010502527.1|	298	855	73.019	346.0	
+taxon_288522	GCA_058315515.1	Scaffold	hit_detected	True	968	968	43	1032	300	gb|JBYWCJ010000018.1|	61498343	61499040	79.306	618.0	
+taxon_542840	GCA_058315495.1	Scaffold	hit_detected	True	968	968	69	1138	310	gb|JBYWCI010050257.1|	153	832	75.712	541.0	
+taxon_886921	GCA_058315475.1	Scaffold	hit_detected	True	968	968	45	774	244	gb|JBYQWN010032221.1|	906	1515	73.362	456.0	
+taxon_288514	GCA_058315135.1	Scaffold	hit_detected	True	968	968	41	709	231	gb|JBYQWO010085196.1|	139	825	77.686	568.0	
+taxon_3391653	GCA_058152375.1	Scaffold	hit_detected	True	968	968	110	706	489	gb|JBOZNS010452335.1|	190	449	72.727	137.0	
+taxon_3391626	GCA_058152335.1	Scaffold	hit_detected	True	968	968	52	543	366	gb|JBOZNR010178597.1|	80	367	71.918	145.0	
+taxon_2774135	GCA_058130135.1	Scaffold	hit_detected	True	968	968	89	1941	904	gb|JBYAVK010000987.1|	62358	63489	82.476	1192.0	
+taxon_2023956	GCA_057733415.1	Scaffold	hit_detected	True	968	968	85	5409	759	gb|JBYHFD010173264.1|	258	1272	79.026	938.0	
+taxon_2364979	GCA_057733335.1	Scaffold	hit_detected	True	968	968	48	2938	731	gb|JBYHFC010000003.1|	24325572	24326627	80.389	964.0	
+taxon_3458482	GCA_057588275.1	Scaffold	hit_detected	True	968	968	57	2218	947	gb|JBYCQF010043048.1|	2002	2195	84.0	204.0	
+taxon_317381	GCA_057415505.1	Scaffold	hit_detected	True	968	968	38	2615	626	gb|JBXVMS010076210.1|	109	1131	83.671	1120.0	
+taxon_1983353	GCA_056905035.1	Scaffold	hit_detected	True	968	968	45	12426	415	gb|JBWWBB010040951.1|	699	1721	83.671	1120.0	
+taxon_76062	GCA_056905015.1	Scaffold	hit_detected	True	968	968	34	1351	516	gb|JBWWAY010000004.1|	23120327	23121136	82.042	797.0	
+taxon_105427	GCA_056904995.1	Scaffold	hit_detected	True	968	968	46	2089	483	gb|JBWWAW010116362.1|	968	1659	78.601	581.0	
+taxon_1221492	GCA_056904755.1	Scaffold	hit_detected	True	968	968	92	4162	616	gb|JBWWCG010117172.1|	709	1731	83.671	1120.0	
+taxon_47549	GCA_056904655.1	Scaffold	hit_detected	True	968	968	68	2217	613	gb|JBWWCC010173777.1|	172	896	82.632	756.0	
+taxon_88031	GCA_056904455.1	Scaffold	hit_detected	True	968	968	60	4108	342	gb|JBWWBS010022526.1|	741	957	81.567	212.0	
+taxon_448701	GCA_056904375.1	Scaffold	hit_detected	True	968	968	18	1548	769	gb|JBXGEH010147580.1|	180	1259	82.413	1076.0	
+taxon_318409	GCA_056904295.1	Scaffold	hit_detected	True	968	968	54	2649	250	gb|JBWWBM010000005.1|	19324826	19325816	73.303	644.0	
+taxon_2738332	GCA_056903775.1	Scaffold	hit_detected	True	968	968	53	1970	650	gb|JBWWAX010000002.1|	56874272	56875286	80.813	994.0	
+taxon_1033722	GCA_056903755.1	Scaffold	hit_detected	True	968	968	29	4048	320	gb|JBWWAU010000024.1|	9974236	9975336	77.867	930.0	
+taxon_288517	GCA_056903615.1	Scaffold	hit_detected	True	968	968	64	1519	148	gb|JBWWAP010000001.1|	98179402	98180080	80.142	642.0	
+taxon_1342827	GCA_056903515.1	Scaffold	hit_detected	True	968	968	120	1802	752	gb|JBXGTF010158349.1|	28	445	83.732	445.0	
+taxon_928525	GCA_056903495.1	Scaffold	hit_detected	True	968	968	61	9961	491	gb|JBWWAJ010000003.1|	68559586	68560653	82.38	1101.0	
+taxon_167934	GCA_056903415.1	Scaffold	hit_detected	True	968	968	98	1140	523	gb|JBXGFO010361540.1|	402	1126	82.361	747.0	
+taxon_85590	GCA_056903355.1	Scaffold	hit_detected	True	968	968	53	4256	1130	gb|JBXGFS011109412.1|	932	2007	80.53	1025.0	
+taxon_445153	GCA_056903235.1	Scaffold	hit_detected	True	968	968	64	653	362	gb|JBXGFP010002361.1|	77	1156	83.821	1193.0	
+taxon_30335	GCA_056903115.1	Scaffold	hit_detected	True	968	968	117	19402	616	gb|JBXGFQ010000338.1|	132804346	132804904	68.729	235.0	
+taxon_752695	GCA_056902395.1	Scaffold	hit_detected	True	968	968	63	10240	47	gb|JBXGET010000596.1|	10991490	10992343	80.023	792.0	
+taxon_1133670	GCA_056902295.1	Scaffold	hit_detected	True	968	968	82	11901	47	gb|JBWWBA010000464.1|	23155548	23156523	80.603	933.0	
+taxon_191247	GCA_056902275.1	Scaffold	hit_detected	True	968	968	10	863	107	gb|JBXGFA010000072.1|	2142335	2143009	74.752	442.0	
+taxon_288534	GCA_056902255.1	Scaffold	hit_detected	True	968	968	48	568	36	gb|JBWWAT010004346.1|	2350	3046	77.945	577.0	
+taxon_298395	GCA_056747785.1	Scaffold	hit_detected	True	968	968	89	79809	149	gb|JBQRBO010000009.1|	150628301	150629326	83.43	1112.0	
+taxon_2692011	GCA_056523465.1	Scaffold	hit_detected	True	968	968	921	6050	749	gb|JBWLTS010267031.1|	433	1157	82.632	756.0	
+taxon_8389	GCA_054908275.1	Scaffold	hit_detected	True	968	968	146	207688	145	gb|JBQOVG010000001.1|	776595437	776596434	85.248	1144.0	
+taxon_30343	GCA_054907965.1	Scaffold	hit_detected	True	968	968	58	15190	720	gb|JBQOVI010001387.1|	773871	774896	83.333	1107.0	
+taxon_189920	GCA_051912355.2	Scaffold	hit_detected	True	968	968	78	151681	277	gb|JBLQZF020000005.1|	48739170	48739718	72.154	289.0	
+taxon_3398218	GCA_050084865.1	Scaffold	hit_detected	True	968	968	64	24351	120	gb|JBMEMO010000001.1|	487262519	487263577	84.5	1161.0	
+taxon_2039362	GCA_049176715.1	Scaffold	hit_detected	True	968	968	98	1124	472	gb|JBMAHJ010308603.1|	636	955	75.904	245.0	
+taxon_2039359	GCA_048321315.1	Scaffold	hit_detected	True	968	968	72	1780	849	gb|JBLTII011529512.1|	297	1021	82.497	747.0	
+taxon_2039358	GCA_048321295.1	Scaffold	hit_detected	True	968	968	140	1832	689	gb|JBLRED010376060.1|	146	870	82.497	752.0	
+taxon_650640	GCA_047404755.1	Scaffold	hit_detected	True	968	968	82	2264	819	gb|JBKOIU013141322.1|	127	851	82.632	756.0	
+taxon_1133663	GCA_047404635.1	Scaffold	hit_detected	True	968	968	100	1075	762	gb|JBKSNL010749213.1|	128	852	82.632	756.0	
+taxon_43115	GCA_047292645.1	Scaffold	technical_failure	False	968	0	0	0	0						FTP genome MD5 mismatch after retries; see /media/disk2/Dissertation/Divya_Kirti_Project/Amphibians/PINK1_amphibians_blastn_full/evidence/GCA_047292645.1/ftp_download.log; not evidence of gene loss
+taxon_2039361	GCA_047292595.1	Scaffold	hit_detected	True	968	968	136	1681	813	gb|JBKZWA010000001.1|	101953	102648	82.768	731.0	
+taxon_299662	GCA_047292555.1	Scaffold	hit_detected	True	968	968	77	1337	921	gb|JBKIIU011257195.1|	635	1170	70.641	254.0	
+taxon_197464	GCA_047292535.1	Scaffold	hit_detected	True	968	968	64	750	570	gb|JBKKFR010347088.1|	1763	2788	83.526	1116.0	
+taxon_1978145	GCA_047292515.1	Scaffold	hit_detected	True	968	968	530	3032	1178	gb|JBKBFG010058443.1|	53	285	98.712	407.0	
+taxon_143410	GCA_046766395.1	Scaffold	hit_detected	True	968	968	72	1574	769	gb|JBKHVD010430705.1|	31	537	83.044	546.0	
+taxon_279980	GCA_046271125.1	Scaffold	hit_detected	True	968	968	119	2700	957	gb|JBJPHL010971822.1|	2304	3339	81.681	1054.0	
+taxon_1874852	GCA_046271105.1	Scaffold	hit_detected	True	968	968	80	2033	1142	gb|JBJPHI010393426.1|	5738	6816	84.735	1239.0	
+taxon_3102983	GCA_046271085.1	Scaffold	hit_detected	True	968	968	598	2137	1036	gb|JBJPHC011388673.1|	405	1076	76.301	514.0	
+taxon_356208	GCA_046271065.1	Scaffold	hit_detected	True	968	968	77	850	378	gb|JBJNSK011080730.1|	284	1008	82.497	752.0	
+taxon_2517376	GCA_046271045.1	Scaffold	hit_detected	True	968	968	106	1552	887	gb|JBJPHG010635053.1|	552	1325	75.462	555.0	
+taxon_1615752	GCA_046271005.1	Scaffold	hit_detected	True	968	968	109	2400	1276	gb|JBJPHM010153867.1|	199	1224	83.237	1103.0	
+taxon_317400	GCA_046270965.1	Scaffold	hit_detected	True	968	968	129	2075	825	gb|JBJPHJ010061934.1|	303	1370	85.701	1271.0	
+taxon_326593	GCA_046270925.1	Scaffold	hit_detected	True	968	968	77	1779	1269	gb|JBJPHD010080265.1|	1517	2201	80.171	648.0	
+taxon_1562990	GCA_046270905.1	Scaffold	hit_detected	True	968	968	87	1886	770	gb|JBJPHB010070035.1|	1	663	87.519	816.0	
+taxon_330833	GCA_046270825.1	Scaffold	hit_detected	True	968	968	91	1343	890	gb|JBJNSI011101301.1|	1	393	84.304	426.0	
+taxon_424355	GCA_046270805.1	Scaffold	hit_detected	True	968	968	774	3896	1182	gb|JBJNSG010000014.1|	1407034	1408109	79.749	1001.0	
+taxon_192751	GCA_046270745.1	Scaffold	hit_detected	True	968	968	178	2225	832	gb|JBJNSH010404167.1|	2612	3426	85.078	926.0	
+taxon_326588	GCA_046270665.1	Scaffold	hit_detected	True	968	968	75	1741	1236	gb|JBJNSE010306562.1|	436	935	90.4	686.0	
+taxon_127654	GCA_046270645.1	Scaffold	technical_failure	False	968	0	0	0	0						FTP genome MD5 mismatch after retries; see /media/disk2/Dissertation/Divya_Kirti_Project/Amphibians/PINK1_amphibians_blastn_full/evidence/GCA_046270645.1/ftp_download.log; not evidence of gene loss
+taxon_164740	GCA_046270585.1	Scaffold	hit_detected	True	968	968	98	1219	907	gb|JBJUSC010494398.1|	1189	1849	68.398	231.0	
+taxon_150710	GCA_046270425.1	Scaffold	hit_detected	True	968	968	82	1546	853	gb|JBJNRZ010056121.1|	209	1235	78.731	904.0	
+taxon_1342835	GCA_046270285.1	Scaffold	hit_detected	True	968	968	122	1430	656	gb|JBJPGX010183535.1|	358	1087	84.636	829.0	
+taxon_756416	GCA_046270165.1	Scaffold	technical_failure	False	968	0	0	0	0						MD5 valid, but gzip invalid: CRC check failed 0x165d500b != 0x55c9245d
+taxon_479894	GCA_046270125.1	Scaffold	technical_failure	False	968	0	0	0	0						FTP genome MD5 mismatch after retries; see /media/disk2/Dissertation/Divya_Kirti_Project/Amphibians/PINK1_amphibians_blastn_full/evidence/GCA_046270125.1/ftp_download.log; not evidence of gene loss
+taxon_1342840	GCA_046270005.1	Scaffold	hit_detected	True	968	968	87	1163	839	gb|JBJMAL010990155.1|	128	852	82.632	756.0	
+taxon_346448	GCA_046269925.1	Scaffold	technical_failure	False	968	0	0	0	0						FTP genome MD5 mismatch after retries; see /media/disk2/Dissertation/Divya_Kirti_Project/Amphibians/PINK1_amphibians_blastn_full/evidence/GCA_046269925.1/ftp_download.log; not evidence of gene loss
+taxon_356218	GCA_046269765.1	Scaffold	technical_failure	False	968	0	0	0	0						FTP genome MD5 mismatch after retries; see /media/disk2/Dissertation/Divya_Kirti_Project/Amphibians/PINK1_amphibians_blastn_full/evidence/GCA_046269765.1/ftp_download.log; not evidence of gene loss
+taxon_1079898	GCA_046269585.1	Scaffold	hit_detected	True	968	968	73	1303	743	gb|JBJMAR010027860.1|	837	1358	76.993	299.0	
+taxon_35046	GCA_046269545.1	Scaffold	hit_detected	True	968	968	141	1540	707	gb|JBJMAO010000001.1|	321536	322250	82.669	747.0	
+taxon_2039360	GCA_046269525.1	Scaffold	hit_detected	True	968	968	100	1422	687	gb|JBJMAM010289361.1|	342	1066	82.632	756.0	
+taxon_8393	GCA_046245075.1	Scaffold	hit_detected	True	968	968	79	1532	1010	gb|JBJNRK011220607.1|	1080	2126	83.096	1084.0	
+taxon_30360	GCA_046245055.1	Scaffold	hit_detected	True	968	968	69	1266	913	gb|JBJMAI010182195.1|	1	692	79.403	631.0	
+taxon_39591	GCA_046244975.1	Scaffold	hit_detected	True	968	968	78	1538	1057	gb|JBJMAJ011018687.1|	376	957	75.497	418.0	
+taxon_384853	GCA_046118515.1	Scaffold	hit_detected	True	968	968	82	1004	709	gb|JBJNIJ010290808.1|	768	1491	83.962	807.0	
+taxon_8358	GCA_046118455.1	Scaffold	technical_failure	False	968	0	0	0	0						MD5 valid, but gzip invalid: CRC check failed 0x805e6923 != 0xbe042628
+taxon_1380080	GCA_046039635.1	Scaffold	hit_detected	True	968	968	253	2462	953	gb|JBIYYX011040966.1|	99	823	82.632	756.0	
+taxon_317335	GCA_044758895.1	Scaffold	hit_detected	True	968	968	385	2205	1146	gb|JBIMOT011076229.1|	3	411	89.731	549.0	
+taxon_327965	GCA_044758825.1	Scaffold	hit_detected	True	968	968	310	1749	1034	gb|JBIMOX011131002.1|	4	1043	82.514	1089.0	
+taxon_228420	GCA_044758665.1	Scaffold	hit_detected	True	968	968	82	1611	949	gb|JBINKL010052739.1|	55	1193	80.973	1122.0	
+taxon_143418	GCA_044758645.1	Scaffold	technical_failure	False	968	0	0	0	0						FTP genome MD5 mismatch after retries; see /media/disk2/Dissertation/Divya_Kirti_Project/Amphibians/PINK1_amphibians_blastn_full/evidence/GCA_044758645.1/ftp_download.log; not evidence of gene loss
+taxon_1978144	GCA_044758605.1	Scaffold	technical_failure	False	968	0	0	0	0						FTP genome MD5 mismatch after retries; see /media/disk2/Dissertation/Divya_Kirti_Project/Amphibians/PINK1_amphibians_blastn_full/evidence/GCA_044758605.1/ftp_download.log; not evidence of gene loss
+taxon_2668082	GCA_044758545.1	Scaffold	technical_failure	False	968	0	0	0	0						FTP genome MD5 mismatch after retries; see /media/disk2/Dissertation/Divya_Kirti_Project/Amphibians/PINK1_amphibians_blastn_full/evidence/GCA_044758545.1/ftp_download.log; not evidence of gene loss
+taxon_279982	GCA_044758525.1	Scaffold	technical_failure	False	968	0	0	0	0						FTP genome MD5 mismatch after retries; see /media/disk2/Dissertation/Divya_Kirti_Project/Amphibians/PINK1_amphibians_blastn_full/evidence/GCA_044758525.1/ftp_download.log; not evidence of gene loss
+taxon_1133662	GCA_044758485.1	Scaffold	technical_failure	False	968	0	0	0	0						FTP genome MD5 mismatch after retries; see /media/disk2/Dissertation/Divya_Kirti_Project/Amphibians/PINK1_amphibians_blastn_full/evidence/GCA_044758485.1/ftp_download.log; not evidence of gene loss
+taxon_1342833	GCA_044758465.1	Scaffold	technical_failure	False	968	0	0	0	0						FTP genome MD5 mismatch after retries; see /media/disk2/Dissertation/Divya_Kirti_Project/Amphibians/PINK1_amphibians_blastn_full/evidence/GCA_044758465.1/ftp_download.log; not evidence of gene loss
+taxon_1978132	GCA_044758445.1	Scaffold	hit_detected	True	968	968	430	2471	992	gb|JBIMOZ010672130.1|	18652	19099	81.304	446.0	
+taxon_248862	GCA_044758425.1	Scaffold	hit_detected	True	968	968	215	2489	1030	gb|JBINKM010276220.1|	2297	3075	85.149	893.0	
+taxon_2790342	GCA_044758215.1	Scaffold	hit_detected	True	968	968	87	1562	1052	gb|JBINJG010346057.1|	342	1066	82.632	756.0	
+taxon_213803	GCA_044629035.1	Scaffold	hit_detected	True	968	968	679	2629	910	gb|JBINJI010306758.1|	615	1640	83.526	1116.0	
+taxon_323527	GCA_044628515.1	Scaffold	hit_detected	True	968	968	81	1411	853	gb|JBIUDB010050438.1|	536	1561	83.43	1112.0	
+taxon_317403	GCA_044009215.1	Scaffold	hit_detected	True	968	968	85	1265	879	gb|JBINJZ010004272.1|	4	320	86.164	372.0	
+taxon_8388	GCA_044008735.1	Scaffold	hit_detected	True	968	968	187	1977	1058	gb|JBINKA010979747.1|	342	1066	82.632	756.0	
+taxon_318396	GCA_044008435.1	Scaffold	technical_failure	False	968	0	0	0	0						FTP genome MD5 mismatch after retries; see /media/disk2/Dissertation/Divya_Kirti_Project/Amphibians/PINK1_amphibians_blastn_full/evidence/GCA_044008435.1/ftp_download.log; not evidence of gene loss
+taxon_467733	GCA_044008015.1	Scaffold	hit_detected	True	968	968	111	1890	897	gb|JBINJM010260166.1|	342	1066	82.632	756.0	
+taxon_349990	GCA_044007875.1	Scaffold	hit_detected	True	968	968	412	2112	1171	gb|JBIMIZ010354905.1|	60	1136	81.301	1050.0	
+taxon_127645	GCA_044007775.1	Scaffold	hit_detected	True	968	968	91	1383	814	gb|JBINJP010447458.1|	40	300	85.824	305.0	
+taxon_47562	GCA_043774495.1	Scaffold	hit_detected	True	968	968	86	135884	197	gb|JBHGNR010000005.1|	294253469	294254032	72.297	311.0	
+taxon_30325	GCA_041430415.1	Scaffold	hit_detected	True	968	968	122	78862	165	gb|JBEFLS010000002.1|	397499931	397500934	84.547	1120.0	
+taxon_134758	GCA_038406705.1	Scaffold	hit_detected	True	968	968	139	940	456	gb|JBCATW010110487.1|	888	1021	85.075	145.0	
+taxon_145282	GCA_037952925.2	Scaffold	hit_detected	True	968	968	81	86970	396	gb|JBBGZY020000381.1|	511693	512718	83.333	1107.0	
+taxon_190274	GCA_037952835.2	Scaffold	technical_failure	False	968	0	0	0	0						FTP genome MD5 mismatch after retries; see /media/disk2/Dissertation/Divya_Kirti_Project/Amphibians/PINK1_amphibians_blastn_full/evidence/GCA_037952835.2/ftp_download.log; not evidence of gene loss
+taxon_3058680	GCA_036250195.1	Scaffold	hit_detected	True	968	968	75	79448	142	gb|JAVHZZ010000002.1|	358339758	358340435	73.894	441.0	
+taxon_2081930	GCA_035593885.1	Scaffold	technical_failure	False	968	0	0	0	0						FTP genome MD5 mismatch after retries; see /media/disk2/Dissertation/Divya_Kirti_Project/Amphibians/PINK1_amphibians_blastn_full/evidence/GCA_035593885.1/ftp_download.log; not evidence of gene loss
+taxon_324349	GCA_035593325.1	Scaffold	hit_detected	True	968	968	37	305	290	gb|JAXIUS010760654.1|	521	581	95.082	97.8	
+taxon_291263	GCA_035591995.1	Scaffold	hit_detected	True	968	968	77	190	132	gb|JAVXUN010733275.1|	279	381	82.692	102.0	
+taxon_134762	GCA_035583255.1	Scaffold	hit_detected	True	968	968	43	147	127	gb|JAWWEI010187279.1|	336	462	81.89	123.0	
+taxon_332576	GCA_035583075.1	Scaffold	hit_detected	True	968	968	25	64	56	gb|JAXCLM010751213.1|	964	1090	82.677	127.0	
+taxon_332575	GCA_035583035.1	Scaffold	hit_detected	True	968	968	41	90	68	gb|JAWWEH010698135.1|	113	270	79.874	116.0	
+taxon_315413	GCA_035583015.1	Scaffold	hit_detected	True	968	968	24	42	41	gb|JAWWEK010208520.1|	706	806	80.18	102.0	
+taxon_324346	GCA_035582915.1	Scaffold	hit_detected	True	968	968	19	82	15	gb|JAWWEL010203399.1|	9	557	67.204	130.0	
+taxon_154577	GCA_035582705.1	Scaffold	hit_detected	True	968	968	16	50	13	gb|JAWWEJ010542248.1|	888	1022	72.662	69.8	
+taxon_8312	GCA_035582685.1	Scaffold	hit_detected	True	968	968	15	26	22	gb|JAWWEG010265382.1|	424	550	80.315	113.0	
+taxon_2495638	GCA_035582665.1	Scaffold	hit_detected	True	968	968	23	45	33	gb|JAWWEF010055547.1|	583	652	97.143	118.0	
+taxon_3064035	GCA_035049765.1	Scaffold	hit_detected	True	968	968	30	125	105	gb|JAWWMH013773290.1|	111	237	80.315	113.0	
+taxon_2978768	GCA_035048675.1	Scaffold	hit_detected	True	968	968	28	345	234	gb|JAWWMF011715116.1|	51	177	85.039	141.0	
+taxon_43042	GCA_035048385.1	Scaffold	hit_detected	True	968	968	42	121	75	gb|JAWWMG010128468.1|	870	1006	86.331	159.0	
+taxon_147899	GCA_035047425.1	Scaffold	hit_detected	True	968	968	140	272	106	gb|JAWWME010308543.1|	173	299	83.465	132.0	
+taxon_307978	GCA_035044885.1	Scaffold	hit_detected	True	968	968	58	488	320	gb|JAWWMD011352821.1|	106	232	86.614	150.0	
+taxon_3064034	GCA_034783935.1	Scaffold	hit_detected	True	968	968	37	90	66	gb|JAVHNH011532168.1|	180	426	69.076	93.3	
+taxon_3064032	GCA_034783875.1	Scaffold	hit_detected	True	968	968	82	317	143	gb|JAVKLH010577764.1|	74	412	66.949	101.0	
+taxon_3064036	GCA_034782015.1	Scaffold	hit_detected	True	968	968	47	162	122	gb|JAWLIA010033848.1|	533	810	70.463	116.0	
+taxon_152496	GCA_033576555.1	Scaffold	hit_detected	True	968	968	76	73025	603	gb|JARQOD010000098.1|	12816	13841	83.622	1116.0	
+taxon_92733	GCA_033576535.1	Scaffold	technical_failure	False	968	0	0	0	0						MD5 valid, but gzip invalid: CRC check failed 0x6c4979e0 != 0x119de368
+taxon_3064031	GCA_033119125.1	Scaffold	hit_detected	True	968	968	34	83	69	gb|JAVSBX010678203.1|	1483	1609	85.039	141.0	
+taxon_3064033	GCA_033118305.1	Scaffold	hit_detected	True	968	968	41	78	60	gb|JAVSBW010238979.1|	907	1033	84.252	136.0	
+taxon_3018286	GCA_032360725.1	Scaffold	hit_detected	True	968	968	47	850	513	gb|JAUCMQ010311295.1|	363	747	82.116	403.0	
+taxon_3018295	GCA_032357565.1	Scaffold	hit_detected	True	968	968	35	285	142	gb|JAUBNW010170888.1|	404	651	79.537	227.0	
+taxon_3018293	GCA_032354855.1	Scaffold	hit_detected	True	968	968	43	117	63	gb|JAUBNV010087470.1|	403	782	80.102	361.0	
+taxon_407057	GCA_032353935.1	Scaffold	hit_detected	True	968	968	51	432	229	gb|JAUCNN010468165.1|	78	802	82.904	765.0	
+taxon_3018292	GCA_032353855.1	Scaffold	hit_detected	True	968	968	55	335	181	gb|JAUBNU010037524.1|	259	598	78.754	324.0	
+taxon_3018289	GCA_032353815.1	Scaffold	hit_detected	True	968	968	26	280	147	gb|JAUBNS010351321.1|	151	549	73.986	235.0	
+taxon_3018290	GCA_032353775.1	Scaffold	hit_detected	True	968	968	33	89	73	gb|JAUBNT010000061.1|	1012	1364	73.107	248.0	
+taxon_3018288	GCA_032353675.1	Scaffold	hit_detected	True	968	968	46	496	240	gb|JAUBNR010113675.1|	4	728	82.904	765.0	
+taxon_3018291	GCA_032275315.1	Scaffold	hit_detected	True	968	968	41	388	205	gb|JAUEJH010139357.1|	1036	1326	79.863	253.0	
+taxon_3018294	GCA_032275285.1	Scaffold	hit_detected	True	968	968	19	44	38	gb|JAUEJI010474441.1|	17	97	90.361	112.0	
+taxon_3018285	GCA_032275005.1	Scaffold	hit_detected	True	968	968	50	593	298	gb|JAUEJF010817052.1|	165	764	79.967	553.0	
+taxon_3018287	GCA_032274985.1	Scaffold	hit_detected	True	968	968	45	563	258	gb|JAUEJG010664530.1|	141	865	82.497	752.0	
+taxon_52102	GCA_031753695.1	Scaffold	hit_detected	True	968	968	31	93	83	gb|JASANK011143772.1|	1329	1509	72.376	96.0	
+taxon_52103	GCA_031753675.1	Scaffold	hit_detected	True	968	968	42	75	61	gb|JASANL010573310.1|	232	646	65.747	93.3	
+taxon_52106	GCA_031753655.1	Scaffold	hit_detected	True	968	968	27	41	28	gb|JASANM010604516.1|	575	757	69.892	80.6	
+taxon_179529	GCA_031753635.1	Scaffold	hit_detected	True	968	968	21	32	26	gb|JASAFM010483688.1|	57	375	65.476	77.0	
+taxon_52108	GCA_030265035.1	Scaffold	hit_detected	True	968	968	44	86	67	gb|JASBQO010516536.1|	891	1001	81.739	108.0	
+taxon_279537	GCA_030265015.1	Scaffold	hit_detected	True	968	968	26	46	37	gb|JASBQN010652015.1|	4	281	68.929	104.0	
+taxon_179530	GCA_030264995.1	Scaffold	hit_detected	True	968	968	26	66	49	gb|JASBQK011063621.1|	103	314	69.585	90.6	
+taxon_2981334	GCA_030264975.1	Scaffold	hit_detected	True	968	968	944	1972	162	gb|JASBQL010619974.1|	1	509	100.0	919.0	
+taxon_43046	GCA_030264955.1	Scaffold	hit_detected	True	968	968	33	70	57	gb|JASBQJ010334015.1|	1121	1168	95.833	78.8	
+taxon_52104	GCA_030264935.1	Scaffold	hit_detected	True	968	968	26	52	37	gb|JASBQH010407234.1|	97	349	68.359	90.6	
+taxon_179531	GCA_030264915.1	Scaffold	hit_detected	True	968	968	24	37	27	gb|JASBQG010285861.1|	572	742	71.345	88.7	
+taxon_52097	GCA_030264895.1	Scaffold	hit_detected	True	968	968	22	37	28	gb|JASBQM010436288.1|	38	190	71.895	83.3	
+taxon_2005549	GCA_030264875.1	Scaffold	hit_detected	True	968	968	451	998	105	gb|JASBQI010375599.1|	1	228	100.0	412.0	
+taxon_52096	GCA_030264635.1	Scaffold	hit_detected	True	968	968	31	109	58	gb|JASCRE010821117.1|	519	934	66.047	113.0	
+taxon_52107	GCA_030264495.1	Scaffold	hit_detected	True	968	968	19	41	39	gb|JASCRD010282276.1|	516	697	71.277	86.0	
+taxon_52099	GCA_030264475.1	Scaffold	hit_detected	True	968	968	29	69	60	gb|JASCRB010068086.1|	214	366	79.221	105.0	
+taxon_503920	GCA_030264455.1	Scaffold	hit_detected	True	968	968	949	2050	137	gb|JASCRC010002825.1|	149	1261	99.91	2003.0	
+taxon_52101	GCA_030264435.1	Scaffold	hit_detected	True	968	968	19	33	28	gb|JASCRA010593469.1|	430	523	82.353	93.3	
+taxon_1346618	GCA_030180145.1	Scaffold	hit_detected	True	968	968	40	729	147	gb|JASDQV010701011.1|	258	385	87.5	159.0	
+taxon_228670	GCA_029215755.1	Scaffold	hit_detected	True	968	968	54	16786	73	gb|JARDYJ010000003.1|	126182020	126182831	81.166	870.0	
+taxon_428384	GCA_023970735.1	Scaffold	hit_detected	True	968	968	20	23	11	gb|JALGNS010033743.1|	319	465	85.714	171.0	
+taxon_247091	GCA_019650415.1	Scaffold	hit_detected	True	968	968	122	2211	1300	gb|WMED01183149.1|	955	2042	80.429	1040.0	
+taxon_8410	GCA_018402905.1	Scaffold	hit_detected	True	968	968	82	4314	1182	dbj|BLSH010206247.1|	85472	86019	73.097	328.0	
+taxon_2741728	GCA_016617825.1	Scaffold	hit_detected	True	968	968	55	790	567	gb|JABWIB010000382.1|	124801	125776	72.612	581.0	
+taxon_104065	GCA_011038615.1	Scaffold	hit_detected	True	968	968	63	2391	830	gb|WWET01000008.1|	1172223	1173258	85.175	1178.0	
+taxon_51950	GCA_009801035.1	Scaffold	hit_detected	True	968	968	54	2279	1072	gb|VIAB01037698.1|	895	1965	83.008	1105.0	
+taxon_8435	GCA_009364455.1	Scaffold	hit_detected	True	968	968	34	552	445	gb|VKOB011506471.1|	674	1710	81.197	999.0	
+taxon_3102981	GCA_057588115.1	Contig	hit_detected	True	968	968	15	252	164	gb|JBYCQG010075840.1|	1087	1163	88.312	99.6	
+taxon_2776728	GCA_041080635.1	Contig	hit_detected	True	968	968	121	28729	236	gb|JBGDNC010000013.1|	22410070	22410557	73.973	310.0	
+taxon_860369	GCA_025379985.1	Contig	hit_detected	True	968	968	108	2529	1156	gb|JAODAL010000622.1|	192627	193699	83.874	1152.0	
+taxon_2798809	GCA_022657655.1	Contig	hit_detected	True	968	968	41	1060	731	gb|JAEOBE010006750.1|	2300	2822	69.892	235.0	
+taxon_191480	GCA_021901965.1	Contig	hit_detected	True	968	968	100	1560	1106	gb|JAKJJM010184499.1|	942	1984	82.386	1078.0	

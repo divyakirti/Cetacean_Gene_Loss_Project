@@ -1,0 +1,3 @@
+candidate_id	gene	species	human_cne_length_bp	target_aligned_length_bp_including_gaps	comparable_unambiguous_columns	human_cne_comparable_coverage_pct	mismatches_at_comparable_columns	p_distance_pct	interpretation_status	note
+CNE00050	ANKZF1	Orcinus_orca	703	717	698	99.289	24	3.438	PASS	Only aligned A/C/G/T versus A/C/G/T columns counted; gaps and ambiguous bases excluded.
+CNE00050	ANKZF1	Eschrichtius_robustus	703	717	697	99.147	22	3.156	PASS	Only aligned A/C/G/T versus A/C/G/T columns counted; gaps and ambiguous bases excluded.

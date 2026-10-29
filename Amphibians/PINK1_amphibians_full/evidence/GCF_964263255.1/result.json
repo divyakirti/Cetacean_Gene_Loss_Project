@@ -1,0 +1,11 @@
+{
+  "accession": "GCF_964263255.1",
+  "species": "taxon_8324",
+  "taxid": 8324,
+  "level": "Chromosome",
+  "name": "aLisVul1.2",
+  "evidence_folder": "evidence/GCF_964263255.1",
+  "tool_status": {},
+  "classification": "Unprocessed / technical failure",
+  "error": "command failed (1): datasets download genome accession GCF_964263255.1 --include genome --filename /media/disk2/Dissertation/Divya_Kirti_Project/Amphibians/PINK1_amphibians_full/scratch/gls_130ufw2i/assembly.zip\n 2/5\n\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2KCollecting 1 genome record [================================================] 100% 1/1\nDownloading: /media/disk2/Dissertation/Divya_Kirti_Project/Amphibians/PINK1_amphibians_full/scratch/gls_130ufw2i/assembly.zip    7.25GB invalid zip archive\nValidating package files [==================>-----------------------------]  40% 2/5\n\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2KCollecting 1 genome record [================================================] 100% 1/1\nDownloading: /media/disk2/Dissertation/Divya_Kirti_Project/Amphibians/PINK1_amphibians_full/scratch/gls_130ufw2i/assembly.zip    7.25GB invalid zip archive\nValidating package files [==================>-----------------------------]  40% 2/5\n\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2KCollecting 1 genome record [================================================] 100% 1/1\nDownloading: /media/disk2/Dissertation/Divya_Kirti_Project/Amphibians/PINK1_amphibians_full/scratch/gls_130ufw2i/assembly.zip    7.25GB invalid zip archive\nValidating package files [==================>-----------------------------]  40% 2/5\n\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2KCollecting 1 genome record [================================================] 100% 1/1\nDownloading: /media/disk2/Dissertation/Divya_Kirti_Project/Amphibians/PINK1_amphibians_full/scratch/gls_130ufw2i/assembly.zip    7.25GB invalid zip archive\nValidating package files [==================>-----------------------------]  40% 2/5\nError: Internal error (invalid zip archive). Please try again\n\nUse datasets download genome accession <command> --help for detailed help about a command.\n\n"
+}

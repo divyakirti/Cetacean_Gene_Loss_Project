@@ -1,0 +1,25 @@
+Assembly Accession	Organism Name	Species Key	Panel Role	Panel Suborder	Panel Clade	Panel Analysis Tier	Panel QC Tier	Assembly Level	Contig N50	Scaffold N50
+GCA_949987535.1	Balaenoptera acutorostrata	Balaenoptera acutorostrata	cetacean	Mysticeti	Balaenopteridae	PRIMARY	A	Chromosome	3015723	116513105
+GCA_028023285.1	Balaenoptera ricei	Balaenoptera ricei	cetacean	Mysticeti	Balaenopteridae	PRIMARY	A	Chromosome	36541936	122071569
+GCA_028021215.1	Eschrichtius robustus	Eschrichtius robustus	cetacean	Mysticeti	Eschrichtiidae	PRIMARY	A	Chromosome	39209000	126538682
+GCF_028564815.1	Eubalaena glacialis	Eubalaena glacialis	cetacean	Mysticeti	Balaenidae	PRIMARY	A	Chromosome	37467374	129620717
+GCA_036417435.1	Inia geoffrensis	Inia geoffrensis	cetacean	Odontoceti	Iniidae	PRIMARY	A	Chromosome	40892022	117431308
+GCA_026419985.1	Kogia breviceps	Kogia breviceps	cetacean	Odontoceti	Kogiidae	PRIMARY	A	Chromosome	40421539	120411150
+GCF_000442215.2	Lipotes vexillifer	Lipotes vexillifer	cetacean	Odontoceti	Lipotidae	VALIDATION	C	Scaffold	32029	2434970
+GCA_025265405.1	Mesoplodon densirostris	Mesoplodon densirostris	cetacean	Odontoceti	Ziphiidae	PRIMARY	A	Chromosome	48253041	125805690
+GCA_005190385.4	Monodon monoceros	Monodon monoceros	cetacean	Odontoceti	Monodontidae	PRIMARY	A	Chromosome	22031227	108465051
+GCA_026225855.1	Neophocaena sunameri	Neophocaena sunameri	cetacean	Odontoceti	Phocoenidae	PRIMARY	A	Chromosome	84691504	122398165
+GCA_937001465.1	Orcinus orca	Orcinus orca	cetacean	Odontoceti	Delphinidae	PRIMARY	A	Chromosome	45583382	114219206
+GCA_008692025.1	Phocoena sinus	Phocoena sinus	cetacean	Odontoceti	Phocoenidae	PRIMARY	A	Chromosome	20218762	115469292
+GCA_978012005.1	Physeter macrocephalus	Physeter macrocephalus	cetacean	Odontoceti	Physeteridae	PRIMARY	A	Chromosome	43408382	120321103
+GCA_054084255.1	Platanista gangetica	Platanista gangetica	cetacean	Odontoceti	Platanistidae	VALIDATION	C	Scaffold	91134	116082929
+GCA_987193245.1	Pontoporia blainvillei	Pontoporia blainvillei	cetacean	Odontoceti	Pontoporiidae	VALIDATION	A	Chromosome	20985247	116384365
+GCA_951394435.1	Stenella coeruleoalba	Stenella coeruleoalba	cetacean	Odontoceti	Delphinidae	PRIMARY	A	Chromosome	3590204	105253534
+GCF_011762595.2	Tursiops truncatus	Tursiops truncatus	cetacean	Odontoceti	Delphinidae	PRIMARY	A	Chromosome	9729386	108430135
+GCA_023065765.1	Hexaprotodon liberiensis	Hexaprotodon liberiensis	hippo		Hippopotamidae	PRIMARY	A	Chromosome	20244513	142594368
+GCF_030028045.1	Hippopotamus amphibius kiboko	Hippopotamus amphibius	hippo		Hippopotamidae	PRIMARY	A	Chromosome	50348260	149218186
+GCF_002263795.3	Bos taurus	Bos taurus	land		Ruminantia	PRIMARY	A	Chromosome	26402946	103308737
+GCA_036785785.1	Camelus bactrianus	Camelus bactrianus	land		Tylopoda	PRIMARY	A	Chromosome	74147329	78002329
+GCF_910594005.1	Cervus elaphus	Cervus elaphus	land		Ruminantia	PRIMARY	A	Chromosome	68741660	83473711
+GCF_016772045.2	Ovis aries	Ovis aries	land		Ruminantia	PRIMARY	A	Chromosome	43178051	101274418
+GCA_000003025.7	Sus scrofa	Sus scrofa	land		Suina	PRIMARY	A	Complete Genome	143529065	143529065

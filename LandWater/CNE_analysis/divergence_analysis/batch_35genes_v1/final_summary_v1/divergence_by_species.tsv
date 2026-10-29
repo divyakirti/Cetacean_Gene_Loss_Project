@@ -1,0 +1,5 @@
+species	divergence_records	unique_cnes	mean_p_distance_pct	median_p_distance_pct	sd_p_distance_pct	min_p_distance_pct	max_p_distance_pct	mean_comparable_coverage_pct	median_comparable_coverage_pct	min_comparable_coverage_pct	HIGH_CONFIDENCE	PROVISIONAL	UNRESOLVED
+Bos_taurus	10	10	5.5073	5.136	2.3309	2.736	8.968	97.3419	98.698	86.608	10	57	1123
+Eschrichtius_robustus	23	23	4.6633	4.601	2.5293	1.678	11.327	97.4426	98.894	86.315	23	54	1113
+Hippopotamus_amphibius	20	20	4.9542	4.263	2.6982	1.576	11.156	97.0815	97.826	87.097	20	62	1108
+Orcinus_orca	21	21	4.4795	4.059	2.4368	1.887	11.29	97.3687	98.795	86.706	21	53	1116

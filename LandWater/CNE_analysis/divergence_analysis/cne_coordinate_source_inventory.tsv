@@ -1,0 +1,82 @@
+file	gene_symbols_found	number_of_priority_genes_found	size_bytes
+results_35gene_phastCons/all_raw_phastCons100way_elements.tsv	ACSM3,ANKZF1,ASIC5,C16orf90,CCDC129,DEFB134,DSG4,ELOVL3,F12,FABP12,FAM149A,FAM71F2,FFAR3,FMO1,GPR128,HSD17B11,KLK11,KLKB1,LYPD5,MAP3K19,MGST2,MS4A5,NQO1,PAPL,PGLYRP1,PPP3R2,PSORS1C2,SEC14L3,SERPINB7,SLC6A18,SPINK7,TGM5,TGM6,TMPRSS11F,TRIM14	35	3490743
+inputs/CNE_priority_candidates.tsv	ACSM3,ANKZF1,ASIC5,C16orf90,CCDC129,DEFB134,DSG4,ELOVL3,F12,FABP12,FAM149A,FAM71F2,FFAR3,FMO1,GPR128,HSD17B11,KLK11,KLKB1,LYPD5,MAP3K19,MGST2,MS4A5,NQO1,PAPL,PGLYRP1,PPP3R2,PSORS1C2,SEC14L3,SERPINB7,SLC6A18,SPINK7,TGM5,TGM6,TMPRSS11F,TRIM14	35	14771
+results_35gene_phastCons/json_element_audit.tsv	ACSM3,ANKZF1,ASIC5,C16orf90,CCDC129,DEFB134,DSG4,ELOVL3,F12,FABP12,FAM149A,FAM71F2,FFAR3,FMO1,GPR128,HSD17B11,KLK11,KLKB1,LYPD5,MAP3K19,MGST2,MS4A5,NQO1,PAPL,PGLYRP1,PPP3R2,PSORS1C2,SEC14L3,SERPINB7,SLC6A18,SPINK7,TGM5,TGM6,TMPRSS11F,TRIM14	35	4066
+inputs/CNE_priority_gene_coordinates.tsv	ACSM3,ANKZF1,ASIC5,C16orf90,CCDC129,DEFB134,DSG4,ELOVL3,F12,FABP12,FAM149A,FAM71F2,FFAR3,FMO1,GPR128,HSD17B11,KLK11,KLKB1,LYPD5,MAP3K19,MGST2,MS4A5,NQO1,PAPL,PGLYRP1,PPP3R2,PSORS1C2,SEC14L3,SERPINB7,SLC6A18,SPINK7,TGM5,TGM6,TMPRSS11F,TRIM14	35	2026
+results_85gene_v319_v2/priority_gene_integration/priority_event_species_evidence.tsv	ACSM3,ANKZF1,ELOVL3,F12,FABP12,FAM149A,FMO1,KLK11,MAP3K19,SEC14L3,SLC6A18,TGM5,TGM6	13	569962
+results_85gene_v319_v2/high_priority_recurrent_events.tsv	ACSM3,ANKZF1,ELOVL3,F12,FABP12,FAM149A,FMO1,KLK11,MAP3K19,SEC14L3,SLC6A18,TGM5,TGM6	13	34262
+results_85gene_v319_v2/priority_gene_integration/priority_event_conflict_audit.tsv	ACSM3,ANKZF1,ELOVL3,F12,FABP12,FAM149A,FMO1,KLK11,MAP3K19,SEC14L3,SLC6A18,TGM5,TGM6	13	15588
+results_85gene_v319_v2/priority_gene_integration/priority_event_review_table.tsv	ACSM3,ANKZF1,ELOVL3,F12,FABP12,FAM149A,FMO1,KLK11,MAP3K19,SEC14L3,SLC6A18,TGM5,TGM6	13	14789
+results_85gene_v319_v2/priority_gene_integration/priority_gene_review_notes.tsv	ACSM3,ANKZF1,ELOVL3,F12,FABP12,FAM149A,FMO1,KLK11,MAP3K19,SEC14L3,SLC6A18,TGM5,TGM6	13	14630
+results_85gene_v319_v2/priority_gene_integration/priority_gene_evidence_integration.tsv	ACSM3,ANKZF1,ELOVL3,F12,FABP12,FAM149A,FMO1,KLK11,MAP3K19,SEC14L3,SLC6A18,TGM5,TGM6	13	10122
+results_85gene_v319_v2/high_priority_gene_coverage.tsv	ACSM3,ANKZF1,ELOVL3,F12,FABP12,FAM149A,FMO1,KLK11,MAP3K19,SEC14L3,SLC6A18,TGM5,TGM6	13	5039
+results_85gene_v319/all_cne_candidates.tsv	F12	1	3525627
+reference/F12_CNE_association_v2.tsv	F12	1	56616
+reference/F12_CNE_association.tsv	F12	1	56483
+reference/F12_CNE_nearest_gene.tsv	F12	1	50974
+reference/F12_candidates_shared_with_other_gene.tsv	F12	1	2217
+results_85gene_v319/cne_gene_candidate_inventory.tsv	F12	1	853
+reference/F12_clean_intronic_candidates.tsv	F12	1	240
+BDH1_all_phastCons_annotated_GRCh38_corrected.tsv		0	103253
+reference/F12_phastConsElements100way.bed		0	96100
+BDH1_phastCons_transcript_aware_annotation.tsv		0	84224
+reference/F12_phastConsElements100way.tsv		0	66592
+results_85gene_v319/high_priority_cne_candidates.tsv		0	58126
+results_supported_stem_losses/AGBL3_phastCons_raw.tsv		0	49179
+BDH1_all_phastCons_annotated.tsv		0	48240
+results_supported_stem_losses/DNAJC22_phastCons_raw.tsv		0	41303
+results_supported_stem_losses/NR1I2_phastCons_raw.tsv		0	36290
+results_supported_stem_losses/PTGR1_phastCons_raw.tsv		0	33673
+reference/F12_CNE_candidates_nonexonic_phastCons.tsv		0	31813
+BDH1_mapping_pilot/orcinus_annotation/BDH1_CNE_cores_vs_orca_whole_genome.blast.tsv		0	30556
+results_supported_stem_losses/AGBL3_phastCons_merged.tsv		0	29870
+results_supported_stem_losses/CTBS_phastCons_raw.tsv		0	27623
+results_supported_stem_losses/NR1I2_phastCons_merged.tsv		0	27005
+results_supported_stem_losses/DNAJC22_phastCons_merged.tsv		0	25143
+results_BDH1_phastCons_raw.tsv		0	24550
+results_supported_stem_losses/PTGR1_phastCons_merged.tsv		0	23475
+results_supported_stem_losses/CTBS_phastCons_merged.tsv		0	21673
+results_supported_stem_losses/THRSP_phastCons_raw.tsv		0	21417
+results_supported_stem_losses/HMGCS2_phastCons_raw.tsv		0	21133
+BDH1_CNE_clusters_gap50.tsv		0	20435
+reference/F12_phastConsElements100way_merged_d10.bed		0	16700
+reference/F12_CNE_candidates_nonexonic.bed		0	15575
+results_supported_stem_losses/THRSP_phastCons_merged.tsv		0	15115
+results_supported_stem_losses/AADACL3_phastCons_raw.tsv		0	13979
+BDH1_mapping_pilot/orcinus_annotation/BDH1_candidate_region_alignment.txt		0	13422
+results_supported_stem_losses/QRFPR_phastCons_raw.tsv		0	13222
+results_supported_stem_losses/HMGCS2_phastCons_merged.tsv		0	10604
+results_supported_stem_losses/QRFPR_phastCons_merged.tsv		0	8697
+results_supported_stem_losses/AADACL3_phastCons_merged.tsv		0	7390
+BDH1_mapping_pilot/BDH1_top5_CNE_specific_coverage.tsv		0	6632
+BDH1_CNE_priority_shortlist.tsv		0	6003
+BDH1_mapping_pilot/BDH1_top5_true_CNE_alignment_summary.tsv		0	5465
+panel_comparison/CNE_panel_species_inventory.tsv		0	3080
+results_supported_stem_losses/AGBL3_strong_candidates.tsv		0	2460
+BDH1_intronic_merged_conserved_regions.tsv		0	2346
+results_supported_stem_losses/CTBS_strong_candidates.tsv		0	1892
+results_supported_stem_losses/DNAJC22_strong_candidates.tsv		0	1773
+results_supported_stem_losses/NR1I2_strong_candidates.tsv		0	1766
+BDH1_conserved_element_annotation.tsv		0	1679
+results_supported_stem_losses/PTGR1_strong_candidates.tsv		0	1129
+reference/F12_CNE_candidates_exonic.bed		0	1125
+results_supported_stem_losses/THRSP_strong_candidates.tsv		0	1106
+BDH1_mapping_pilot/BDH1_top5_hg38_CNEs_flank500.tsv		0	1069
+provenance/BDH1_phastCons_provenance.txt		0	1034
+results_supported_stem_losses/HMGCS2_strong_candidates.tsv		0	807
+results_supported_stem_losses/supported_stem_loss_phastCons_summary.tsv		0	753
+results_supported_stem_losses/QRFPR_strong_candidates.tsv		0	615
+BDH1_mapping_pilot/orcinus_annotation/BDH1_top5_CNEs_vs_orca_sensitive.blast.tsv		0	595
+BDH1_mapping_pilot/orcinus_annotation/BDH1_CNE_cores_vs_orca.blast.tsv		0	541
+results_supported_stem_losses/AADACL3_strong_candidates.tsv		0	495
+reference/F12_top_proximal_clean_candidates.tsv		0	320
+reference/F12_proximal_clean_candidates.tsv		0	320
+reference/F12_intronic_candidates.tsv		0	149
+reference/F12_top_intronic_candidates.tsv		0	149
+BDH1_intronic_conserved_elements.tsv		0	107
+BDH1_mapping_pilot/orcinus_annotation/CNE_cluster_gene_context.tsv		0	62
+results_35gene_phastCons/all_raw_phastCons100way_elements.backup_20261016_152757.tsv		0	1
+reference/F12_proximal_nonoverlapping_candidates.tsv		0	0
+reference/F12_top_proximal_candidates.tsv		0	0
+BDH1_mapping_pilot/orcinus_annotation/BDH1_top5_CNEs_vs_orca_candidate.blast.tsv		0	0
+BDH1_mapping_pilot/orcinus_annotation/BDH1_top5_vs_candidate_BDH1_region.tsv		0	0

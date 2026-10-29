@@ -1,0 +1,11 @@
+{
+  "accession": "GCA_988324905.1",
+  "species": "taxon_323754",
+  "level": "Chromosome",
+  "status": "technical_failure",
+  "complete": false,
+  "queries_total": 968,
+  "queries_completed": 0,
+  "query_fingerprint": "55178712f4b0c0b3ee049e924871f0138b236ffeb1e08c7058aa56256517f065",
+  "error": "FTP genome MD5 mismatch after retries; see /media/disk2/Dissertation/Divya_Kirti_Project/Amphibians/PINK1_amphibians_blastn_full/evidence/GCA_988324905.1/ftp_download.log; not evidence of gene loss"
+}

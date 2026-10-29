@@ -1,0 +1,6 @@
+seqid	start	end	strand	attributes
+NC_090842.1	17605221	17750328	-	ID=gene-WWP2;Dbxref=GeneID:137753960;Name=WWP2;description=WW domain containing E3 ubiquitin protein ligase 2;gbkey=Gene;gene=WWP2;gene_biotype=protein_coding
+NC_090842.1	17755480	17768151	+	ID=gene-NOB1;Dbxref=GeneID:137753610;Name=NOB1;description=NIN1 (RPN12) binding protein 1 homolog;gbkey=Gene;gene=NOB1;gene_biotype=protein_coding
+NC_090842.1	17774946	17798775	+	ID=gene-NQO1;Dbxref=GeneID:137752366;Name=NQO1;description=NAD(P)H quinone dehydrogenase 1;gbkey=Gene;gene=NQO1;gene_biotype=protein_coding
+NC_090842.1	17804811	17938858	-	ID=gene-NFAT5;Dbxref=GeneID:137753932;Name=NFAT5;description=nuclear factor of activated T cells 5;gbkey=Gene;gene=NFAT5;gene_biotype=protein_coding
+NC_090842.1	17830916	17831554	+	ID=gene-MSANTD5;Dbxref=GeneID:137753519;Name=MSANTD5;description=Myb/SANT DNA binding domain containing 5;gbkey=Gene;gene=MSANTD5;gene_biotype=protein_coding

@@ -1,0 +1,3 @@
+chrom	start	end	length	raw_segments	raw_conserved_bp	max_LOD	max_score	mean_score	F12_relation	overlapping_genes	competing_genes	nearest_gene	nearest_gene_distance
+chr5	177398908	177398912	4	1	4	14.0	255.0	255.0	lower_than_F12	.	.	SLC34A1	61
+chr5	177400676	177400680	4	1	4	22.0	300.0	300.0	lower_than_F12	.	.	PFN3	16

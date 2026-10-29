@@ -1,3 +1,0 @@
-f7f70410260cc7a0b83f0989d12bbd61  ncbi_dataset/data/assembly_data_report.jsonl
-eac25b53cfef5309d944c4bd767602bf  ncbi_dataset/data/GCA_964019245.2/GCA_964019245.2_seqoccin.Bt.SAMEA114112003.scaffold_genomic.fna
-2a71a28bc640f17c231e109bc70ee68b  ncbi_dataset/data/dataset_catalog.json

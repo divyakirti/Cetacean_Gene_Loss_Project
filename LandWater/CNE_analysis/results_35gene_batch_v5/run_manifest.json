@@ -1,0 +1,22 @@
+{
+  "script": "batch_cne_analysis.py",
+  "generated_utc": "2026-10-20T06:18:27.917968+00:00",
+  "coordinates": "/media/disk2/Dissertation/Divya_Kirti_Project/LandWater/CNE_analysis/inputs/CNE_priority_gene_coordinates.tsv",
+  "coordinates_sha256_input_note": "Input files are not modified.",
+  "elements": "/media/disk2/Dissertation/Divya_Kirti_Project/LandWater/CNE_analysis/results_35gene_phastCons/all_raw_phastCons100way_elements.tsv",
+  "outdir": "/media/disk2/Dissertation/Divya_Kirti_Project/LandWater/CNE_analysis/results_35gene_batch_v5",
+  "genes_in_coordinates": 35,
+  "raw_element_rows": 37362,
+  "annotated_element_assignments": 37362,
+  "merged_regions": 16157,
+  "strong_candidate_regions": 1179,
+  "settings": {
+    "merge_gap_bp": 10,
+    "gene_distance_window_bp": 100000,
+    "strong_score_threshold": 500.0,
+    "strong_length_threshold_bp": 20,
+    "coordinates_bed": false,
+    "elements_bed": false
+  },
+  "warning": "No prior results were deleted or overwritten. Validate the report before removing old outputs."
+}

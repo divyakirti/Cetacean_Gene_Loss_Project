@@ -1,0 +1,124 @@
+====================================================================================================
+v3.19 EXECUTIVE INTERPRETATIONS
+====================================================================================================
+Reports found: 29
+
+===== AADACL3 =====
+A single cetacean-stem loss is supported by irreversible reconstruction of the PRIMARY consensus states. 
+Reconstructed cetacean loss branches: GL001 Whippomorpha → Cetacea. Valid canonical Meredith (CodonFreq=3) estimates: GL001: 39.72-45.66 Ma (median 42.42 Ma). VALIDATION genomes are excluded from inference and PAML: 1 LOST, 0 INTACT, 2 UNKNOWN.
+
+===== AANAT =====
+A single cetacean-stem loss is supported by irreversible reconstruction of the PRIMARY consensus states. 
+Reconstructed cetacean loss branches: GL001 Whippomorpha → Cetacea. No valid canonical Meredith age is currently available for one or more reconstructed branches; the timing table states whether the cause is a missing absolute node age, unavailable PAML omega, or an invalid mixed-omega solution. VALIDATION genomes are excluded from inference and PAML: 2 LOST, 0 INTACT, 1 UNKNOWN.
+
+===== ADH4 =====
+A single cetacean-stem loss is not supported; 5 independent/later irreversible cetacean loss origin(s) are reconstructed. 
+Reconstructed cetacean loss branches: GL001 Inioidea → Inia geoffrensis; GL002 Monodontoidea → Neophocaena sunameri; GL003 Monodontoidea → Phocoena sinus; GL004 Delphinidae → Orcinus orca; GL005 Delphinidae → Tursiops truncatus. Valid canonical Meredith (CodonFreq=3) estimates: GL004: 10.65-11.20 Ma (median 10.92 Ma). VALIDATION genomes are excluded from inference and PAML: 2 LOST, 0 INTACT, 1 UNKNOWN.
+
+===== AGBL3 =====
+A single cetacean-stem loss is supported by irreversible reconstruction of the PRIMARY consensus states. 
+Reconstructed cetacean loss branches: GL001 Whippomorpha → Cetacea. No valid canonical Meredith age is currently available for one or more reconstructed branches; the timing table states whether the cause is a missing absolute node age, unavailable PAML omega, or an invalid mixed-omega solution. VALIDATION genomes are excluded from inference and PAML: 3 LOST, 0 INTACT, 0 UNKNOWN.
+
+===== ANXA9 =====
+No confident cetacean loss origin is reconstructed from PRIMARY consensus states. 
+VALIDATION genomes are excluded from inference and PAML: 0 LOST, 0 INTACT, 3 UNKNOWN.
+
+===== BDH1 =====
+A single cetacean-stem loss is supported by irreversible reconstruction of the PRIMARY consensus states. 
+Reconstructed cetacean loss branches: GL001 Whippomorpha → Cetacea. No valid canonical Meredith age is currently available for one or more reconstructed branches; the timing table states whether the cause is a missing absolute node age, unavailable PAML omega, or an invalid mixed-omega solution. VALIDATION genomes are excluded from inference and PAML: 3 LOST, 0 INTACT, 0 UNKNOWN.
+
+===== CTBS =====
+A single cetacean-stem loss is supported by irreversible reconstruction of the PRIMARY consensus states. 
+Reconstructed cetacean loss branches: GL001 Whippomorpha → Cetacea. No valid canonical Meredith age is currently available for one or more reconstructed branches; the timing table states whether the cause is a missing absolute node age, unavailable PAML omega, or an invalid mixed-omega solution. VALIDATION genomes are excluded from inference and PAML: 2 LOST, 0 INTACT, 1 UNKNOWN.
+
+===== CYP4X1 =====
+No confident cetacean loss origin is reconstructed from PRIMARY consensus states. 
+VALIDATION genomes are excluded from inference and PAML: 0 LOST, 0 INTACT, 3 UNKNOWN.
+
+===== DEFB134 =====
+No confident cetacean loss origin is reconstructed from PRIMARY consensus states. 
+VALIDATION genomes are excluded from inference and PAML: 0 LOST, 0 INTACT, 3 UNKNOWN.
+
+===== DNAJC22 =====
+A single cetacean-stem loss is supported by irreversible reconstruction of the PRIMARY consensus states. 
+Reconstructed cetacean loss branches: GL001 Whippomorpha → Cetacea. No valid canonical Meredith age is currently available for one or more reconstructed branches; the timing table states whether the cause is a missing absolute node age, unavailable PAML omega, or an invalid mixed-omega solution. VALIDATION genomes are excluded from inference and PAML: 3 LOST, 0 INTACT, 0 UNKNOWN.
+
+===== FCGR1A =====
+A single cetacean-stem loss is not supported; 4 independent/later irreversible cetacean loss origin(s) are reconstructed. 
+Reconstructed cetacean loss branches: GL001 Mysticeti → Eubalaena glacialis; GL002 Balaenopteroidea → Eschrichtius robustus; GL003 Balaenopteridae → Balaenoptera ricei; GL004 Physeteroidea → Physeter macrocephalus. No valid canonical Meredith age is currently available for one or more reconstructed branches; the timing table states whether the cause is a missing absolute node age, unavailable PAML omega, or an invalid mixed-omega solution. VALIDATION genomes are excluded from inference and PAML: 1 LOST, 0 INTACT, 2 UNKNOWN.
+
+===== GLYATL3 =====
+No confident cetacean loss origin is reconstructed from PRIMARY consensus states. 
+VALIDATION genomes are excluded from inference and PAML: 0 LOST, 0 INTACT, 3 UNKNOWN.
+
+===== HMGCS2 =====
+A single cetacean-stem loss is supported by irreversible reconstruction of the PRIMARY consensus states. 
+Reconstructed cetacean loss branches: GL001 Whippomorpha → Cetacea. No valid canonical Meredith age is currently available for one or more reconstructed branches; the timing table states whether the cause is a missing absolute node age, unavailable PAML omega, or an invalid mixed-omega solution. VALIDATION genomes are excluded from inference and PAML: 2 LOST, 0 INTACT, 1 UNKNOWN.
+
+===== IL1F10 =====
+A single cetacean-stem loss is not supported; 1 independent/later irreversible cetacean loss origin(s) are reconstructed. 
+Reconstructed cetacean loss branches: GL001 Delphinidae → Orcinus orca. No valid canonical Meredith age is currently available for one or more reconstructed branches; the timing table states whether the cause is a missing absolute node age, unavailable PAML omega, or an invalid mixed-omega solution. VALIDATION genomes are excluded from inference and PAML: 0 LOST, 0 INTACT, 3 UNKNOWN.
+
+===== LYPD2 =====
+No confident cetacean loss origin is reconstructed from PRIMARY consensus states. 
+VALIDATION genomes are excluded from inference and PAML: 0 LOST, 0 INTACT, 3 UNKNOWN.
+
+===== MS4A5 =====
+No confident cetacean loss origin is reconstructed from PRIMARY consensus states. 
+VALIDATION genomes are excluded from inference and PAML: 0 LOST, 0 INTACT, 3 UNKNOWN.
+
+===== NQO1 =====
+No confident cetacean loss origin is reconstructed from PRIMARY consensus states. 
+VALIDATION genomes are excluded from inference and PAML: 0 LOST, 0 INTACT, 3 UNKNOWN.
+
+===== NR1I2 =====
+A single cetacean-stem loss is supported by irreversible reconstruction of the PRIMARY consensus states. 
+Reconstructed cetacean loss branches: GL001 Whippomorpha → Cetacea. No valid canonical Meredith age is currently available for one or more reconstructed branches; the timing table states whether the cause is a missing absolute node age, unavailable PAML omega, or an invalid mixed-omega solution. VALIDATION genomes are excluded from inference and PAML: 3 LOST, 0 INTACT, 0 UNKNOWN.
+
+===== PGLYRP4 =====
+A single cetacean-stem loss is not supported; 2 independent/later irreversible cetacean loss origin(s) are reconstructed. 
+Reconstructed cetacean loss branches: GL001 Physeteroidea → Kogia breviceps; GL002 Monodontoidea → Neophocaena sunameri. No valid canonical Meredith age is currently available for one or more reconstructed branches; the timing table states whether the cause is a missing absolute node age, unavailable PAML omega, or an invalid mixed-omega solution. VALIDATION genomes are excluded from inference and PAML: 0 LOST, 0 INTACT, 3 UNKNOWN.
+
+===== PLA2G2A =====
+No confident cetacean loss origin is reconstructed from PRIMARY consensus states. 
+VALIDATION genomes are excluded from inference and PAML: 0 LOST, 0 INTACT, 3 UNKNOWN.
+
+===== PPP3R2 =====
+No confident cetacean loss origin is reconstructed from PRIMARY consensus states. 
+VALIDATION genomes are excluded from inference and PAML: 0 LOST, 0 INTACT, 3 UNKNOWN.
+
+===== PTGR1 =====
+A single cetacean-stem loss is supported by irreversible reconstruction of the PRIMARY consensus states. 
+Reconstructed cetacean loss branches: GL001 Whippomorpha → Cetacea. No valid canonical Meredith age is currently available for one or more reconstructed branches; the timing table states whether the cause is a missing absolute node age, unavailable PAML omega, or an invalid mixed-omega solution. VALIDATION genomes are excluded from inference and PAML: 1 LOST, 0 INTACT, 2 UNKNOWN.
+
+===== QRFPR =====
+A single cetacean-stem loss is supported by irreversible reconstruction of the PRIMARY consensus states. 
+Reconstructed cetacean loss branches: GL001 Whippomorpha → Cetacea. No valid canonical Meredith age is currently available for one or more reconstructed branches; the timing table states whether the cause is a missing absolute node age, unavailable PAML omega, or an invalid mixed-omega solution. VALIDATION genomes are excluded from inference and PAML: 2 LOST, 0 INTACT, 1 UNKNOWN.
+
+===== SERPINB12 =====
+A single cetacean-stem loss is not supported; 1 independent/later irreversible cetacean loss origin(s) are reconstructed. 
+Reconstructed cetacean loss branches: GL001 Cetacea → Mysticeti. No valid canonical Meredith age is currently available for one or more reconstructed branches; the timing table states whether the cause is a missing absolute node age, unavailable PAML omega, or an invalid mixed-omega solution. VALIDATION genomes are excluded from inference and PAML: 1 LOST, 0 INTACT, 2 UNKNOWN.
+
+===== SERPINB7 =====
+No confident cetacean loss origin is reconstructed from PRIMARY consensus states. 
+VALIDATION genomes are excluded from inference and PAML: 0 LOST, 0 INTACT, 3 UNKNOWN.
+
+===== SPINK7 =====
+A single cetacean-stem loss is not supported; 11 independent/later irreversible cetacean loss origin(s) are reconstructed. 
+Reconstructed cetacean loss branches: GL001 Mysticeti → Eubalaena glacialis; GL002 Balaenopteroidea → Eschrichtius robustus; GL003 Balaenopteridae → Balaenoptera ricei; GL004 Balaenopteridae → Balaenoptera acutorostrata; GL005 Physeteroidea → Physeter macrocephalus; GL006 Inioidea → Inia geoffrensis; GL007 Monodontoidea → Monodon monoceros; GL008 Monodontoidea → Neophocaena sunameri; GL009 Monodontoidea → Phocoena sinus; GL010 Delphinidae → Orcinus orca; GL011 Delphinidae → Tursiops truncatus. No valid canonical Meredith age is currently available for one or more reconstructed branches; the timing table states whether the cause is a missing absolute node age, unavailable PAML omega, or an invalid mixed-omega solution. VALIDATION genomes are excluded from inference and PAML: 3 LOST, 0 INTACT, 0 UNKNOWN.
+
+===== THRSP =====
+A single cetacean-stem loss is supported by irreversible reconstruction of the PRIMARY consensus states. 
+Reconstructed cetacean loss branches: GL001 Whippomorpha → Cetacea. No valid canonical Meredith age is currently available for one or more reconstructed branches; the timing table states whether the cause is a missing absolute node age, unavailable PAML omega, or an invalid mixed-omega solution. VALIDATION genomes are excluded from inference and PAML: 1 LOST, 0 INTACT, 2 UNKNOWN.
+
+===== TMPRSS11F =====
+A single cetacean-stem loss is not supported; 1 independent/later irreversible cetacean loss origin(s) are reconstructed. 
+Reconstructed cetacean loss branches: GL001 Cetacea → Mysticeti. Valid canonical Meredith (CodonFreq=3) estimates: GL001: 33.13-33.93 Ma (median 33.53 Ma). VALIDATION genomes are excluded from inference and PAML: 0 LOST, 0 INTACT, 3 UNKNOWN.
+
+===== TREM1 =====
+No confident cetacean loss origin is reconstructed from PRIMARY consensus states. 
+VALIDATION genomes are excluded from inference and PAML: 2 LOST, 0 INTACT, 1 UNKNOWN.
+
+====================================================================================================
+END
+====================================================================================================

@@ -1,0 +1,3441 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Ortholog MSA event consensus</title><style>body{font-family:system-ui;margin:24px;color:#18202a}table{border-collapse:collapse;width:100%;font-size:12px}th,td{border:1px solid #ddd;padding:6px;vertical-align:top}th{background:#f2f4f7;position:sticky;top:0}.note{background:#eef6ff;padding:12px;border-left:4px solid #175cd3}</style></head><body><h1>v3.12 multi-species ortholog MSA event consensus</h1><div class="note">This layer uses the primary reference plus usable ortholog CDS sequences. It can veto MSA-discordant lesions and can promote E2→E3 only when independent genomic evidence already exists. It never turns an in-frame variant into loss evidence.</div><p><b>High-confidence intact outgroups:</b> Bos taurus;Camelus bactrianus;Cervus elaphus;Sus scrofa &nbsp; <b>n=</b>4</p><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>species_key</th>
+      <th>event_key</th>
+      <th>event_type</th>
+      <th>pre_msa_level</th>
+      <th>post_msa_level</th>
+      <th>loss_support_event</th>
+      <th>msa_explicit_conflict</th>
+      <th>multiref_agreement</th>
+      <th>ancestral_reference_support</th>
+      <th>flank_identity</th>
+      <th>clade_purity</th>
+      <th>mrca</th>
+      <th>reason</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Monodon monoceros</td>
+      <td>candidate_frameshift_deletion|ex1|pos17|len1</td>
+      <td>candidate_frameshift_deletion</td>
+      <td>E4_REPLICATED</td>
+      <td>E4_REPLICATED</td>
+      <td>False</td>
+      <td>False</td>
+      <td>1.00</td>
+      <td>0.500000</td>
+      <td>0.850000</td>
+      <td>1.000000</td>
+      <td>Cetacea</td>
+      <td>multi-reference MSA is ambiguous/insufficient; genomic event tier preserved</td>
+    </tr>
+    <tr>
+      <td>Monodon monoceros</td>
+      <td>candidate_inframe_insertion|ex3|pos20|len3|seq32d8b233e3c5</td>
+      <td>candidate_inframe_insertion</td>
+      <td>E1_CANDIDATE</td>
+      <td>E1_CANDIDATE</td>
+      <td>False</td>
+      <td>False</td>
+      <td>1.00</td>
+      <td>1.000000</td>
+      <td>0.851064</td>
+      <td>0.857143</td>
+      <td>Cetacea</td>
+      <td>4/4 informative intact anchors recover the same target-relative insertion; ancestral context and flanks are compatible</td>
+    </tr>
+    <tr>
+      <td>Monodon monoceros</td>
+      <td>candidate_frameshift_insertion|ex3|pos58|len1|seqb9ece18c950a</td>
+      <td>candidate_frameshift_insertion</td>
+      <td>E1_CANDIDATE</td>
+      <td>E1_CANDIDATE</td>
+      <td>False</td>
+      <td>False</td>
+      <td>0.75</td>
+      <td>1.000000</td>
+      <td>0.859155</td>
+      <td>0.809524</td>
+      <td>Cetartiodactyla</td>
+      <td>3/4 informative intact anchors recover the same target-relative insertion; ancestral context and flanks are compatible</td>
+    </tr>
+    <tr>
+      <td>Monodon monoceros</td>
+      <td>candidate_frameshift_insertion|ex3|pos72|len20|seq5b3a56e0df9b</td>
+      <td>candidate_frameshift_insertion</td>
+      <td>E4_REPLICATED</td>
+      <td>E4_REPLICATED</td>
+      <td>True</td>
+      <td>False</td>
+      <td>1.00</td>
+      <td>1.000000</td>
+      <td>0.890323</td>
+      <td>0.666667</td>
+      <td>Monodontoidea</td>
+      <td>4/4 informative intact anchors recover the same target-relative insertion; ancestral context and flanks are compatible</td>
+    </tr>
+    <tr>
+      <td>Monodon monoceros</td>
+      <td>candidate_frameshift_deletion|ex5|pos173|len1</td>
+      <td>candidate_frameshift_deletion</td>
+      <td>E4_REPLICATED</td>
+      <td>E4_REPLICATED</td>
+      <td>True</td>
+      <td>False</td>
+      <td>1.00</td>
+      <td>1.000000</td>
+      <td>0.907801</td>
+      <td>1.000000</td>
+      <td>Cetacea</td>
+      <td>4/4 informative intact anchors recover the same target-relative deletion; ancestral context and flanks are compatible</td>
+    </tr>
+    <tr>
+      <td>Monodon monoceros</td>
+      <td>candidate_inframe_deletion|ex8|pos24|len3</td>
+      <td>candidate_inframe_deletion</td>
+      <td>E3_VALIDATED</td>
+      <td>E3_VALIDATED</td>
+      <td>False</td>
+      <td>False</td>
+      <td>1.00</td>
+      <td>0.916667</td>
+      <td>0.739130</td>
+      <td>0.928571</td>
+      <td>Cetacea</td>
+      <td>multi-reference MSA is ambiguous/insufficient; genomic event tier preserved</td>
+    </tr>
+    <tr>
+      <td>Monodon monoceros</td>
+      <td>potential_splice_acceptor_disruption|ex8|GG</td>
+      <td>potential_splice_acceptor_disruption</td>
+      <td>E1_CANDIDATE</td>
+      <td>E1_CANDIDATE</td>
+      <td>False</td>
+      <td>False</td>
+      <td>NaN</td>
+      <td>1.000000</td>
+      <td>0.824818</td>
+      <td>1.000000</td>
+      <td>Cetacea</td>
+      <td>coding-sequence MSA cannot independently validate an intronic splice motif; event tier preserved</td>
+    </tr>
+    <tr>
+      <td>Monodon monoceros</td>
+      <td>premature_stop|cds880|TAT&gt;TAG</td>
+      <td>premature_stop</td>
+      <td>E4_REPLICATED</td>
+      <td>E4_REPLICATED</td>
+      <td>True</td>
+      <td>False</td>
+      <td>NaN</td>
+      <td>0.916667</td>
+      <td>0.727941</td>
+      <td>1.000000</td>
+      <td>Cetacea</td>
+      <td>codon MSA is uninformative; genomic event tier preserved</td>
+    </tr>
+    <tr>
+      <td>Monodon monoceros</td>
+      <td>frameshift_induced_stop|ex1|codon7</td>
+      <td>frameshift_induced_stop</td>
+      <td>E0_NOISE</td>
+      <td>E0_NOISE</td>
+      <td>False</td>
+      <td>False</td>
+      <td>NaN</td>
+      <td>1.000000</td>
+      <td>0.853659</td>
+      <td>NaN</td>
+      <td></td>
+      <td>MSA retained for phylogenetic context; event type is not eligible for MSA-driven tier changes</td>
+    </tr>
+    <tr>
+      <td>Monodon monoceros</td>
+      <td>frameshift_induced_stop|ex3|codon73</td>
+      <td>frameshift_induced_stop</td>
+      <td>E0_NOISE</td>
+      <td>E0_NOISE</td>
+      <td>False</td>
+      <td>False</td>
+      <td>NaN</td>
+      <td>0.250000</td>
+      <td>0.865248</td>
+      <td>NaN</td>
+      <td></td>
+      <td>MSA retained for phylogenetic context; event type is not eligible for MSA-driven tier changes</td>
+    </tr>
+    <tr>
+      <td>Monodon monoceros</td>
+      <td>frameshift_induced_stop|ex5|codon204</td>
+      <td>frameshift_induced_stop</td>
+      <td>E0_NOISE</td>
+      <td>E0_NOISE</td>
+      <td>False</td>
+      <td>False</td>
+      <td>NaN</td>
+      <td>1.000000</td>
+      <td>0.921429</td>
+      <td>NaN</td>
+      <td></td>
+      <td>MSA retained for phylogenetic context; event type is not eligible for MSA-driven tier changes</td>
+    </tr>
+    <tr>
+      <td>Phocoena sinus</td>
+      <td>candidate_frameshift_deletion|ex1|pos17|len1</td>
+      <td>candidate_frameshift_deletion</td>
+      <td>E3_VALIDATED</td>
+      <td>E3_VALIDATED</td>
+      <td>False</td>
+      <td>False</td>
+      <td>1.00</td>
+      <td>0.500000</td>
+      <td>0.862500</td>
+      <td>1.000000</td>
+      <td>Cetacea</td>
+      <td>multi-reference MSA is ambiguous/insufficient; genomic event tier preserved</td>
+    </tr>
+    <tr>
+      <td>Phocoena sinus</td>
+      <td>candidate_frameshift_insertion|ex3|pos72|len20|seq5b3a56e0df9b</td>
+      <td>candidate_frameshift_insertion</td>
+      <td>E3_VALIDATED</td>
+      <td>E3_VALIDATED</td>
+      <td>True</td>
+      <td>False</td>
+      <td>1.00</td>
+      <td>1.000000</td>
+      <td>0.867089</td>
+      <td>0.666667</td>
+      <td>Monodontoidea</td>
+      <td>4/4 informative intact anchors recover the same target-relative insertion; ancestral context and flanks are compatible</td>
+    </tr>
+    <tr>
+      <td>Phocoena sinus</td>
+      <td>candidate_inframe_insertion|ex3|pos20|len3|seq32d8b233e3c5</td>
+      <td>candidate_inframe_insertion</td>
+      <td>E1_CANDIDATE</td>
+      <td>E1_CANDIDATE</td>
+      <td>False</td>
+      <td>False</td>
+      <td>1.00</td>
+      <td>1.000000</td>
+      <td>0.840278</td>
+      <td>0.857143</td>
+      <td>Cetacea</td>
+      <td>4/4 informative intact anchors recover the same target-relative insertion; ancestral context and flanks are compatible</td>
+    </tr>
+    <tr>
+      <td>Phocoena sinus</td>
+      <td>candidate_frameshift_insertion|ex3|pos58|len1|seqb9ece18c950a</td>
+      <td>candidate_frameshift_insertion</td>
+      <td>E1_CANDIDATE</td>
+      <td>E1_CANDIDATE</td>
+      <td>False</td>
+      <td>False</td>
+      <td>0.75</td>
+      <td>1.000000</td>
+      <td>0.841379</td>
+      <td>0.809524</td>
+      <td>Cetartiodactyla</td>
+      <td>3/4 informative intact anchors recover the same target-relative insertion; ancestral context and flanks are compatible</td>
+    </tr>
+    <tr>
+      <td>Phocoena sinus</td>
+      <td>candidate_frameshift_deletion|ex5|pos173|len1</td>
+      <td>candidate_frameshift_deletion</td>
+      <td>E3_VALIDATED</td>
+      <td>E3_VALIDATED</td>
+      <td>True</td>
+      <td>False</td>
+      <td>1.00</td>
+      <td>1.000000</td>
+      <td>0.893617</td>
+      <td>1.000000</td>
+      <td>Cetacea</td>
+      <td>4/4 informative intact anchors recover the same target-relative deletion; ancestral context and flanks are compatible</td>
+    </tr>
+    <tr>
+      <td>Phocoena sinus</td>
+      <td>candidate_frameshift_insertion|ex5|pos67|len1|seq0d61f8370cad</td>
+      <td>candidate_frameshift_insertion</td>
+      <td>E3_VALIDATED</td>
+      <td>E3_VALIDATED</td>
+      <td>True</td>
+      <td>False</td>
+      <td>1.00</td>
+      <td>0.250000</td>
+      <td>0.871429</td>
+      <td>0.666667</td>
+      <td>Monodontoidea</td>
+      <td>multi-reference MSA is ambiguous/insufficient; genomic event tier preserved</td>
+    </tr>
+    <tr>
+      <td>Phocoena sinus</td>
+      <td>candidate_inframe_deletion|ex8|pos24|len3</td>
+      <td>candidate_inframe_deletion</td>
+      <td>E3_VALIDATED</td>
+      <td>E3_VALIDATED</td>
+      <td>False</td>
+      <td>False</td>
+      <td>1.00</td>
+      <td>0.916667</td>
+      <td>0.697842</td>
+      <td>0.928571</td>
+      <td>Cetacea</td>
+      <td>multi-reference MSA is ambiguous/insufficient; genomic event tier preserved</td>
+    </tr>
+    <tr>
+      <td>Phocoena sinus</td>
+      <td>candidate_frameshift_insertion|ex8|pos46|len1|seqdfcf28d07345</td>
+      <td>candidate_frameshift_insertion</td>
+      <td>E2_SUPPORTED</td>
+      <td>E2_SUPPORTED</td>
+      <td>False</td>
+      <td>False</td>
+      <td>1.00</td>
+      <td>1.000000</td>
+      <td>0.690647</td>
+      <td>1.000000</td>
+      <td>Phocoena sinus</td>
+      <td>multi-reference MSA is ambiguous/insufficient; genomic event tier preserved</td>
+    </tr>
+    <tr>
+      <td>Phocoena sinus</td>
+      <td>candidate_inframe_insertion|ex8|pos108|len6|seqe6bad08d8f7f</td>
+      <td>candidate_inframe_insertion</td>
+      <td>E3_VALIDATED</td>
+      <td>E3_VALIDATED</td>
+      <td>False</td>
+      <td>False</td>
+      <td>0.50</td>
+      <td>1.000000</td>
+      <td>0.616071</td>
+      <td>1.000000</td>
+      <td>Phocoena sinus</td>
+      <td>multi-reference MSA is ambiguous/insufficient; genomic event tier preserved</td>
+    </tr>
+    <tr>
+      <td>Phocoena sinus</td>
+      <td>potential_splice_acceptor_disruption|ex8|GG</td>
+      <td>potential_splice_acceptor_disruption</td>
+      <td>E1_CANDIDATE</td>
+      <td>E1_CANDIDATE</td>
+      <td>False</td>
+      <td>False</td>
+      <td>NaN</td>
+      <td>1.000000</td>
+      <td>0.797101</td>
+      <td>1.000000</td>
+      <td>Cetacea</td>
+      <td>coding-sequence MSA cannot independently validate an intronic splice motif; event tier preserved</td>
+    </tr>
+    <tr>
+      <td>Phocoena sinus</td>
+      <td>premature_stop|cds880|TAT&gt;TAG</td>
+      <td>premature_stop</td>
+      <td>E1_CANDIDATE</td>
+      <td>E1_CANDIDATE</td>
+      <td>False</td>
+      <td>True</td>
+      <td>NaN</td>
+      <td>0.916667</td>
+      <td>0.720588</td>
+      <td>1.000000</td>
+      <td>Cetacea</td>
+      <td>MSA target codon explicitly disagrees with the projected disruptive codon; genomic tier preserved but conflict flagged</td>
+    </tr>
+    <tr>
+      <td>Phocoena sinus</td>
+      <td>frameshift_induced_stop|ex1|codon7</td>
+      <td>frameshift_induced_stop</td>
+      <td>E0_NOISE</td>
+      <td>E0_NOISE</td>
+      <td>False</td>
+      <td>False</td>
+      <td>NaN</td>
+      <td>1.000000</td>
+      <td>0.865854</td>
+      <td>NaN</td>
+      <td></td>
+      <td>MSA retained for phylogenetic context; event type is not eligible for MSA-driven tier changes</td>
+    </tr>
+    <tr>
+      <td>Phocoena sinus</td>
+      <td>frameshift_induced_stop|ex3|codon73</td>
+      <td>frameshift_induced_stop</td>
+      <td>E0_NOISE</td>
+      <td>E0_NOISE</td>
+      <td>False</td>
+      <td>False</td>
+      <td>NaN</td>
+      <td>0.250000</td>
+      <td>0.843972</td>
+      <td>NaN</td>
+      <td></td>
+      <td>MSA retained for phylogenetic context; event type is not eligible for MSA-driven tier changes</td>
+    </tr>
+    <tr>
+      <td>Phocoena sinus</td>
+      <td>frameshift_induced_stop|ex6|codon229</td>
+      <td>frameshift_induced_stop</td>
+      <td>E0_NOISE</td>
+      <td>E0_NOISE</td>
+      <td>False</td>
+      <td>False</td>
+      <td>NaN</td>
+      <td>1.000000</td>
+      <td>0.907143</td>
+      <td>NaN</td>
+      <td></td>
+      <td>MSA retained for phylogenetic context; event type is not eligible for MSA-driven tier changes</td>
+    </tr>
+    <tr>
+      <td>Hexaprotodon liberiensis</td>
+      <td>candidate_frameshift_insertion|ex5|pos106|len1|seq0d61f8370cad</td>
+      <td>candidate_frameshift_insertion</td>
+      <td>E1_CANDIDATE</td>
+      <td>E1_CANDIDATE</td>
+      <td>False</td>
+      <td>False</td>
+      <td>1.00</td>
+      <td>0.750000</td>
+      <td>0.895833</td>
+      <td>1.000000</td>
+      <td>Hippopotamidae</td>
+      <td>4/4 informative intact anchors recover the same target-relative insertion; ancestral context and flanks are compatible</td>
+    </tr>
+    <tr>
+      <td>Hexaprotodon liberiensis</td>
+      <td>frameshift_induced_stop|ex5|codon185</td>
+      <td>frameshift_induced_stop</td>
+      <td>E0_NOISE</td>
+      <td>E0_NOISE</td>
+      <td>False</td>
+      <td>False</td>
+      <td>NaN</td>
+      <td>1.000000</td>
+      <td>0.900709</td>
+      <td>NaN</td>
+      <td></td>
+      <td>MSA retained for phylogenetic context; event type is not eligible for MSA-driven tier changes</td>
+    </tr>
+    <tr>
+      <td>Mesoplodon densirostris</td>
+      <td>candidate_frameshift_deletion|ex1|pos17|len1</td>
+      <td>candidate_frameshift_deletion</td>
+      <td>E3_VALIDATED</td>
+      <td>E3_VALIDATED</td>
+      <td>False</td>
+      <td>False</td>
+      <td>1.00</td>
+      <td>0.500000</td>
+      <td>0.851852</td>
+      <td>1.000000</td>
+      <td>Cetacea</td>
+      <td>multi-reference MSA is ambiguous/insufficient; genomic event tier preserved</td>
+    </tr>
+    <tr>
+      <td>Mesoplodon densirostris</td>
+      <td>candidate_inframe_insertion|ex3|pos20|len3|seq32d8b233e3c5</td>
+      <td>candidate_inframe_insertion</td>
+      <td>E1_CANDIDATE</td>
+      <td>E1_CANDIDATE</td>
+      <td>False</td>
+      <td>False</td>
+      <td>1.00</td>
+      <td>1.000000</td>
+      <td>0.865248</td>
+      <td>0.857143</td>
+      <td>Cetacea</td>
+      <td>4/4 informative intact anchors recover the same target-relative insertion; ancestral context and flanks are compatible</td>
+    </tr>
+    <tr>
+      <td>Mesoplodon densirostris</td>
+      <td>candidate_frameshift_insertion|ex3|pos58|len1|seqb9ece18c950a</td>
+      <td>candidate_frameshift_insertion</td>
+      <td>E1_CANDIDATE</td>
+      <td>E1_CANDIDATE</td>
+      <td>False</td>
+      <td>False</td>
+      <td>0.75</td>
+      <td>1.000000</td>
+      <td>0.852113</td>
+      <td>0.809524</td>
+      <td>Cetartiodactyla</td>
+      <td>3/4 informative intact anchors recover the same target-relative insertion; ancestral context and flanks are compatible</td>
+    </tr>
+    <tr>
+      <td>Mesoplodon densirostris</td>
+      <td>candidate_frameshift_insertion|ex3|pos72|len20|seqea875dbe8dc8</td>
+      <td>candidate_frameshift_insertion</td>
+      <td>E3_VALIDATED</td>
+      <td>E3_VALIDATED</td>
+      <td>True</td>
+      <td>False</td>
+      <td>1.00</td>
+      <td>1.000000</td>
+      <td>0.896774</td>
+      <td>0.571429</td>
+      <td>Cetacea</td>
+      <td>4/4 informative intact anchors recover the same target-relative insertion; ancestral context and flanks are compatible</td>
+    </tr>
+    <tr>
+      <td>Mesoplodon densirostris</td>
+      <td>candidate_inframe_deletion|ex4|pos70|len3</td>
+      <td>candidate_inframe_deletion</td>
+      <td>E3_VALIDATED</td>
+      <td>E3_VALIDATED</td>
+      <td>False</td>
+      <td>False</td>
+      <td>1.00</td>
+      <td>1.000000</td>
+      <td>0.926471</td>
+      <td>0.142857</td>
+      <td>Cetacea</td>
+      <td>4/4 informative intact anchors recover the same target-relative deletion; ancestral context and flanks are compatible</td>
+    </tr>
+    <tr>
+      <td>Mesoplodon densirostris</td>
+      <td>candidate_frameshift_deletion|ex5|pos173|len1</td>
+      <td>candidate_frameshift_deletion</td>
+      <td>E3_VALIDATED</td>
+      <td>E3_VALIDATED</td>
+      <td>True</td>
+      <td>False</td>
+      <td>1.00</td>
+      <td>1.000000</td>
+      <td>0.900709</td>
+      <td>1.000000</td>
+      <td>Cetacea</td>
+      <td>4/4 informative intact anchors recover the same target-relative deletion; ancestral context and flanks are compatible</td>
+    </tr>
+    <tr>
+      <td>Mesoplodon densirostris</td>
+      <td>candidate_inframe_deletion|ex8|pos24|len3</td>
+      <td>candidate_inframe_deletion</td>
+      <td>E3_VALIDATED</td>
+      <td>E3_VALIDATED</td>
+      <td>False</td>
+      <td>False</td>
+      <td>1.00</td>
+      <td>0.916667</td>
+      <td>0.731884</td>
+      <td>0.928571</td>
+      <td>Cetacea</td>
+      <td>multi-reference MSA is ambiguous/insufficient; genomic event tier preserved</td>
+    </tr>
+    <tr>
+      <td>Mesoplodon densirostris</td>
+      <td>potential_splice_acceptor_disruption|ex8|GG</td>
+      <td>potential_splice_acceptor_disruption</td>
+      <td>E1_CANDIDATE</td>
+      <td>E1_CANDIDATE</td>
+      <td>False</td>
+      <td>False</td>
+      <td>NaN</td>
+      <td>1.000000</td>
+      <td>0.824818</td>
+      <td>1.000000</td>
+      <td>Cetacea</td>
+      <td>coding-sequence MSA cannot independently validate an intronic splice motif; event tier preserved</td>
+    </tr>
+    <tr>
+      <td>Mesoplodon densirostris</td>
+      <td>premature_stop|cds760|TGG&gt;TGA</td>
+      <td>premature_stop</td>
+      <td>E3_VALIDATED</td>
+      <td>E3_VALIDATED</td>
+      <td>True</td>
+      <td>False</td>
+      <td>NaN</td>
+      <td>1.000000</td>
+      <td>0.907143</td>
+      <td>1.000000</td>
+      <td>Mesoplodon densirostris</td>
+      <td>exact disruptive codon is corroborated by the ortholog MSA while intact anchors retain the ancestral/reference codon</td>
+    </tr>
+    <tr>
+      <td>Mesoplodon densirostris</td>
+      <td>premature_stop|cds880|TAT&gt;TAG</td>
+      <td>premature_stop</td>
+      <td>E3_VALIDATED</td>
+      <td>E3_VALIDATED</td>
+      <td>True</td>
+      <td>False</td>
+      <td>NaN</td>
+      <td>0.916667</td>
+      <td>0.735294</td>
+      <td>1.000000</td>
+      <td>Cetacea</td>
+      <td>codon MSA is uninformative; genomic event tier preserved</td>
+    </tr>
+    <tr>
+      <td>Mesoplodon densirostris</td>
+      <td>frameshift_induced_stop|ex1|codon7</td>
+      <td>frameshift_induced_stop</td>
+      <td>E0_NOISE</td>
+      <td>E0_NOISE</td>
+      <td>False</td>
+      <td>False</td>
+      <td>NaN</td>
+      <td>1.000000</td>
+      <td>0.855422</td>
+      <td>NaN</td>
+      <td></td>
+      <td>MSA retained for phylogenetic context; event type is not eligible for MSA-driven tier changes</td>
+    </tr>
+    <tr>
+      <td>Mesoplodon densirostris</td>
+      <td>frameshift_induced_stop|ex3|codon73</td>
+      <td>frameshift_induced_stop</td>
+      <td>E0_NOISE</td>
+      <td>E0_NOISE</td>
+      <td>False</td>
+      <td>False</td>
+      <td>NaN</td>
+      <td>0.250000</td>
+      <td>0.865248</td>
+      <td>NaN</td>
+      <td></td>
+      <td>MSA retained for phylogenetic context; event type is not eligible for MSA-driven tier changes</td>
+    </tr>
+    <tr>
+      <td>Mesoplodon densirostris</td>
+      <td>frameshift_induced_stop|ex5|codon204</td>
+      <td>frameshift_induced_stop</td>
+      <td>E0_NOISE</td>
+      <td>E0_NOISE</td>
+      <td>False</td>
+      <td>False</td>
+      <td>NaN</td>
+      <td>1.000000</td>
+      <td>0.921429</td>
+      <td>NaN</td>
+      <td></td>
+      <td>MSA retained for phylogenetic context; event type is not eligible for MSA-driven tier changes</td>
+    </tr>
+    <tr>
+      <td>Neophocaena sunameri</td>
+      <td>candidate_frameshift_deletion|ex1|pos17|len1</td>
+      <td>candidate_frameshift_deletion</td>
+      <td>E3_VALIDATED</td>
+      <td>E3_VALIDATED</td>
+      <td>False</td>
+      <td>False</td>
+      <td>1.00</td>
+      <td>0.500000</td>
+      <td>0.862500</td>
+      <td>1.000000</td>
+      <td>Cetacea</td>
+      <td>multi-reference MSA is ambiguous/insufficient; genomic event tier preserved</td>
+    </tr>
+    <tr>
+      <td>Neophocaena sunameri</td>
+      <td>candidate_inframe_insertion|ex3|pos20|len3|seq32d8b233e3c5</td>
+      <td>candidate_inframe_insertion</td>
+      <td>E1_CANDIDATE</td>
+      <td>E1_CANDIDATE</td>
+      <td>False</td>
+      <td>False</td>
+      <td>1.00</td>
+      <td>1.000000</td>
+      <td>0.843972</td>
+      <td>0.857143</td>
+      <td>Cetacea</td>
+      <td>4/4 informative intact anchors recover the same target-relative insertion; ancestral context and flanks are compatible</td>
+    </tr>
+    <tr>
+      <td>Neophocaena sunameri</td>
+      <td>candidate_frameshift_insertion|ex3|pos58|len1|seqb9ece18c950a</td>
+      <td>candidate_frameshift_insertion</td>
+      <td>E1_CANDIDATE</td>
+      <td>E1_CANDIDATE</td>
+      <td>False</td>
+      <td>False</td>
+      <td>0.75</td>
+      <td>1.000000</td>
+      <td>0.845070</td>
+      <td>0.809524</td>
+      <td>Cetartiodactyla</td>
+      <td>3/4 informative intact anchors recover the same target-relative insertion; ancestral context and flanks are compatible</td>
+    </tr>
+    <tr>
+      <td>Neophocaena sunameri</td>
+      <td>candidate_frameshift_insertion|ex3|pos71|len20|seq5b3a56e0df9b</td>
+      <td>candidate_frameshift_insertion</td>
+      <td>E1_CANDIDATE</td>
+      <td>E1_CANDIDATE</td>
+      <td>False</td>
+      <td>True</td>
+      <td>0.00</td>
+      <td>1.000000</td>
+      <td>0.870968</td>
+      <td>1.000000</td>
+      <td>Neophocaena sunameri</td>
+      <td>most informative intact-anchor comparisons support no target indel; conflict flagged without erasing the genomic evidence tier</td>
+    </tr>
+    <tr>
+      <td>Neophocaena sunameri</td>
+      <td>candidate_frameshift_deletion|ex5|pos173|len1</td>
+      <td>candidate_frameshift_deletion</td>
+      <td>E3_VALIDATED</td>
+      <td>E3_VALIDATED</td>
+      <td>True</td>
+      <td>False</td>
+      <td>1.00</td>
+      <td>1.000000</td>
+      <td>0.879433</td>
+      <td>1.000000</td>
+      <td>Cetacea</td>
+      <td>4/4 informative intact anchors recover the same target-relative deletion; ancestral context and flanks are compatible</td>
+    </tr>
+    <tr>
+      <td>Neophocaena sunameri</td>
+      <td>candidate_frameshift_insertion|ex5|pos67|len1|seq0d61f8370cad</td>
+      <td>candidate_frameshift_insertion</td>
+      <td>E3_VALIDATED</td>
+      <td>E3_VALIDATED</td>
+      <td>True</td>
+      <td>False</td>
+      <td>1.00</td>
+      <td>0.250000</td>
+      <td>0.864286</td>
+      <td>0.666667</td>
+      <td>Monodontoidea</td>
+      <td>multi-reference MSA is ambiguous/insufficient; genomic event tier preserved</td>
+    </tr>
+    <tr>
+      <td>Neophocaena sunameri</td>
+      <td>candidate_inframe_deletion|ex8|pos24|len3</td>
+      <td>candidate_inframe_deletion</td>
+      <td>E3_VALIDATED</td>
+      <td>E3_VALIDATED</td>
+      <td>False</td>
+      <td>False</td>
+      <td>1.00</td>
+      <td>0.916667</td>
+      <td>0.724638</td>
+      <td>0.928571</td>
+      <td>Cetacea</td>
+      <td>multi-reference MSA is ambiguous/insufficient; genomic event tier preserved</td>
+    </tr>
+    <tr>
+      <td>Neophocaena sunameri</td>
+      <td>potential_splice_acceptor_disruption|ex8|GG</td>
+      <td>potential_splice_acceptor_disruption</td>
+      <td>E1_CANDIDATE</td>
+      <td>E1_CANDIDATE</td>
+      <td>False</td>
+      <td>False</td>
+      <td>NaN</td>
+      <td>1.000000</td>
+      <td>0.824818</td>
+      <td>1.000000</td>
+      <td>Cetacea</td>
+      <td>coding-sequence MSA cannot independently validate an intronic splice motif; event tier preserved</td>
+    </tr>
+    <tr>
+      <td>Neophocaena sunameri</td>
+      <td>premature_stop|cds880|TAT&gt;TAG</td>
+      <td>premature_stop</td>
+      <td>E3_VALIDATED</td>
+      <td>E3_VALIDATED</td>
+      <td>True</td>
+      <td>False</td>
+      <td>NaN</td>
+      <td>0.916667</td>
+      <td>0.720588</td>
+      <td>1.000000</td>
+      <td>Cetacea</td>
+      <td>codon MSA is uninformative; genomic event tier preserved</td>
+    </tr>
+    <tr>
+      <td>Neophocaena sunameri</td>
+      <td>frameshift_induced_stop|ex1|codon7</td>
+      <td>frameshift_induced_stop</td>
+      <td>E0_NOISE</td>
+      <td>E0_NOISE</td>
+      <td>False</td>
+      <td>False</td>
+      <td>NaN</td>
+      <td>1.000000</td>
+      <td>0.865854</td>
+      <td>NaN</td>
+      <td></td>
+      <td>MSA retained for phylogenetic context; event type is not eligible for MSA-driven tier changes</td>
+    </tr>
+    <tr>
+      <td>Neophocaena sunameri</td>
+      <td>frameshift_induced_stop|ex3|codon73</td>
+      <td>frameshift_induced_stop</td>
+      <td>E0_NOISE</td>
+      <td>E0_NOISE</td>
+      <td>False</td>
+      <td>False</td>
+      <td>NaN</td>
+      <td>0.250000</td>
+      <td>0.843972</td>
+      <td>NaN</td>
+      <td></td>
+      <td>MSA retained for phylogenetic context; event type is not eligible for MSA-driven tier changes</td>
+    </tr>
+    <tr>
+      <td>Neophocaena sunameri</td>
+      <td>frameshift_induced_stop|ex6|codon229</td>
+      <td>frameshift_induced_stop</td>
+      <td>E0_NOISE</td>
+      <td>E0_NOISE</td>
+      <td>False</td>
+      <td>False</td>
+      <td>NaN</td>
+      <td>1.000000</td>
+      <td>0.900000</td>
+      <td>NaN</td>
+      <td></td>
+      <td>MSA retained for phylogenetic context; event type is not eligible for MSA-driven tier changes</td>
+    </tr>
+    <tr>
+      <td>Kogia breviceps</td>
+      <td>candidate_frameshift_deletion|ex1|pos17|len1</td>
+      <td>candidate_frameshift_deletion</td>
+      <td>E3_VALIDATED</td>
+      <td>E3_VALIDATED</td>
+      <td>False</td>
+      <td>False</td>
+      <td>1.00</td>
+      <td>0.500000</td>
+      <td>0.827160</td>
+      <td>1.000000</td>
+      <td>Cetacea</td>
+      <td>multi-reference MSA is ambiguous/insufficient; genomic event tier preserved</td>
+    </tr>
+    <tr>
+      <td>Kogia breviceps</td>
+      <td>candidate_inframe_deletion|ex3|pos107|len3</td>
+      <td>candidate_inframe_deletion</td>
+      <td>E1_CANDIDATE</td>
+      <td>E1_CANDIDATE</td>
+      <td>False</td>
+      <td>False</td>
+      <td>NaN</td>
+      <td>0.833333</td>
+      <td>0.744000</td>
+      <td>1.000000</td>
+      <td>Physeteroidea</td>
+      <td>multi-reference MSA is ambiguous/insufficient; genomic event tier preserved</td>
+    </tr>
+    <tr>
+      <td>Kogia breviceps</td>
+      <td>candidate_frameshift_deletion|ex5|pos173|len1</td>
+      <td>candidate_frameshift_deletion</td>
+      <td>E3_VALIDATED</td>
+      <td>E3_VALIDATED</td>
+      <td>True</td>
+      <td>False</td>
+      <td>1.00</td>
+      <td>1.000000</td>
+      <td>0.865248</td>
+      <td>1.000000</td>
+      <td>Cetacea</td>
+      <td>4/4 informative intact anchors recover the same target-relative deletion; ancestral context and flanks are compatible</td>
+    </tr>
+    <tr>
+      <td>Kogia breviceps</td>
+      <td>candidate_frameshift_insertion|ex5|pos67|len2|seq3e8d115eb4b3</td>
+      <td>candidate_frameshift_insertion</td>
+      <td>E1_CANDIDATE</td>
+      <td>E1_CANDIDATE</td>
+      <td>False</td>
+      <td>False</td>
+      <td>0.75</td>
+      <td>1.000000</td>
+      <td>0.878571</td>
+      <td>1.000000</td>
+      <td>Physeteroidea</td>
+      <td>3/4 informative intact anchors recover the same target-relative insertion; ancestral context and flanks are compatible</td>
+    </tr>
+    <tr>
+      <td>Kogia breviceps</td>
+      <td>candidate_inframe_deletion|ex8|pos24|len3</td>
+      <td>candidate_inframe_deletion</td>
+      <td>E3_VALIDATED</td>
+      <td>E3_VALIDATED</td>
+      <td>False</td>
+      <td>False</td>
+      <td>1.00</td>
+      <td>0.916667</td>
+      <td>0.681159</td>
+      <td>0.928571</td>
+      <td>Cetacea</td>
+      <td>multi-reference MSA is ambiguous/insufficient; genomic event tier preserved</td>
+    </tr>
+    <tr>
+      <td>Kogia breviceps</td>
+      <td>candidate_inframe_insertion|ex8|pos41|len3|seqb7f132971fbc</td>
+      <td>candidate_inframe_insertion</td>
+      <td>E1_CANDIDATE</td>
+      <td>E1_CANDIDATE</td>
+      <td>False</td>
+      <td>False</td>
+      <td>1.00</td>
+      <td>1.000000</td>
+      <td>0.678832</td>
+      <td>1.000000</td>
+      <td>Kogia breviceps</td>
+      <td>multi-reference MSA is ambiguous/insufficient; genomic event tier preserved</td>
+    </tr>
+    <tr>
+      <td>Kogia breviceps</td>
+      <td>potential_splice_acceptor_disruption|ex8|GG</td>
+      <td>potential_splice_acceptor_disruption</td>
+      <td>E1_CANDIDATE</td>
+      <td>E1_CANDIDATE</td>
+      <td>False</td>
+      <td>False</td>
+      <td>NaN</td>
+      <td>1.000000</td>
+      <td>0.788321</td>
+      <td>1.000000</td>
+      <td>Cetacea</td>
+      <td>coding-sequence MSA cannot independently validate an intronic splice motif; event tier preserved</td>
+    </tr>
+    <tr>
+      <td>Kogia breviceps</td>
+      <td>premature_stop|cds85|GAG&gt;TAG</td>
+      <td>premature_stop</td>
+      <td>E3_VALIDATED</td>
+      <td>E3_VALIDATED</td>
+      <td>False</td>
+      <td>False</td>
+      <td>NaN</td>
+      <td>1.000000</td>
+      <td>0.882883</td>
+      <td>1.000000</td>
+      <td>Kogia breviceps</td>
+      <td>exact disruptive codon is corroborated by the ortholog MSA while intact anchors retain the ancestral/reference codon</td>
+    </tr>
+    <tr>
+      <td>Kogia breviceps</td>
+      <td>premature_stop|cds538|TAC&gt;TAA</td>
+      <td>premature_stop</td>
+      <td>E3_VALIDATED</td>
+      <td>E3_VALIDATED</td>
+      <td>True</td>
+      <td>False</td>
+      <td>NaN</td>
+      <td>1.000000</td>
+      <td>0.864286</td>
+      <td>1.000000</td>
+      <td>Kogia breviceps</td>
+      <td>exact disruptive codon is corroborated by the ortholog MSA while intact anchors retain the ancestral/reference codon</td>
+    </tr>
+    <tr>
+      <td>Kogia breviceps</td>
+      <td>premature_stop|cds880|TAT&gt;TAG</td>
+      <td>premature_stop</td>
+      <td>E3_VALIDATED</td>
+      <td>E3_VALIDATED</td>
+      <td>True</td>
+      <td>False</td>
+      <td>NaN</td>
+      <td>0.916667</td>
+      <td>0.691176</td>
+      <td>1.000000</td>
+      <td>Cetacea</td>
+      <td>codon MSA is uninformative; genomic event tier preserved</td>
+    </tr>
+    <tr>
+      <td>Kogia breviceps</td>
+      <td>frameshift_induced_stop|ex1|codon7</td>
+      <td>frameshift_induced_stop</td>
+      <td>E0_NOISE</td>
+      <td>E0_NOISE</td>
+      <td>False</td>
+      <td>False</td>
+      <td>NaN</td>
+      <td>1.000000</td>
+      <td>0.831325</td>
+      <td>NaN</td>
+      <td></td>
+      <td>MSA retained for phylogenetic context; event type is not eligible for MSA-driven tier changes</td>
+    </tr>
+    <tr>
+      <td>Kogia breviceps</td>
+      <td>frameshift_induced_stop|ex5|codon185</td>
+      <td>frameshift_induced_stop</td>
+      <td>E0_NOISE</td>
+      <td>E0_NOISE</td>
+      <td>False</td>
+      <td>False</td>
+      <td>NaN</td>
+      <td>1.000000</td>
+      <td>0.864286</td>
+      <td>NaN</td>
+      <td></td>
+      <td>MSA retained for phylogenetic context; event type is not eligible for MSA-driven tier changes</td>
+    </tr>
+    <tr>
+      <td>Eschrichtius robustus</td>
+      <td>candidate_frameshift_deletion|ex1|pos17|len1</td>
+      <td>candidate_frameshift_deletion</td>
+      <td>E4_REPLICATED</td>
+      <td>E4_REPLICATED</td>
+      <td>False</td>
+      <td>False</td>
+      <td>1.00</td>
+      <td>0.500000</td>
+      <td>0.864198</td>
+      <td>1.000000</td>
+      <td>Cetacea</td>
+      <td>multi-reference MSA is ambiguous/insufficient; genomic event tier preserved</td>
+    </tr>
+    <tr>
+      <td>Eschrichtius robustus</td>
+      <td>candidate_inframe_insertion|ex3|pos20|len3|seq32d8b233e3c5</td>
+      <td>candidate_inframe_insertion</td>
+      <td>E1_CANDIDATE</td>
+      <td>E1_CANDIDATE</td>
+      <td>False</td>
+      <td>False</td>
+      <td>1.00</td>
+      <td>1.000000</td>
+      <td>0.865248</td>
+      <td>0.857143</td>
+      <td>Cetacea</td>
+      <td>4/4 informative intact anchors recover the same target-relative insertion; ancestral context and flanks are compatible</td>
+    </tr>
+    <tr>
+      <td>Eschrichtius robustus</td>
+      <td>candidate_frameshift_insertion|ex3|pos58|len1|seqb9ece18c950a</td>
+      <td>candidate_frameshift_insertion</td>
+      <td>E1_CANDIDATE</td>
+      <td>E1_CANDIDATE</td>
+      <td>False</td>
+      <td>False</td>
+      <td>0.75</td>
+      <td>1.000000</td>
+      <td>0.845070</td>
+      <td>0.809524</td>
+      <td>Cetartiodactyla</td>
+      <td>3/4 informative intact anchors recover the same target-relative insertion; ancestral context and flanks are compatible</td>
+    </tr>
+    <tr>
+      <td>Eschrichtius robustus</td>
+      <td>candidate_frameshift_insertion|ex3|pos72|len20|seqea875dbe8dc8</td>
+      <td>candidate_frameshift_insertion</td>
+      <td>E4_REPLICATED</td>
+      <td>E4_REPLICATED</td>
+      <td>True</td>
+      <td>False</td>
+      <td>1.00</td>
+      <td>1.000000</td>
+      <td>0.883871</td>
+      <td>0.571429</td>
+      <td>Cetacea</td>
+      <td>4/4 informative intact anchors recover the same target-relative insertion; ancestral context and flanks are compatible</td>
+    </tr>
+    <tr>
+      <td>Eschrichtius robustus</td>
+      <td>candidate_frameshift_insertion|ex4|pos90|len2|seq86d8d92aba9e</td>
+      <td>candidate_frameshift_insertion</td>
+      <td>E1_CANDIDATE</td>
+      <td>E1_CANDIDATE</td>
+      <td>False</td>
+      <td>False</td>
+      <td>1.00</td>
+      <td>1.000000</td>
+      <td>0.950355</td>
+      <td>0.666667</td>
+      <td>Balaenopteroidea</td>
+      <td>4/4 informative intact anchors recover the same target-relative insertion; ancestral context and flanks are compatible</td>
+    </tr>
+    <tr>
+      <td>Eschrichtius robustus</td>
+      <td>candidate_frameshift_deletion|ex5|pos173|len1</td>
+      <td>candidate_frameshift_deletion</td>
+      <td>E4_REPLICATED</td>
+      <td>E4_REPLICATED</td>
+      <td>True</td>
+      <td>False</td>
+      <td>1.00</td>
+      <td>1.000000</td>
+      <td>0.921986</td>
+      <td>1.000000</td>
+      <td>Cetacea</td>
+      <td>4/4 informative intact anchors recover the same target-relative deletion; ancestral context and flanks are compatible</td>
+    </tr>
+    <tr>
+      <td>Eschrichtius robustus</td>
+      <td>candidate_inframe_deletion|ex8|pos24|len3</td>
+      <td>candidate_inframe_deletion</td>
+      <td>E3_VALIDATED</td>
+      <td>E3_VALIDATED</td>
+      <td>False</td>
+      <td>False</td>
+      <td>1.00</td>
+      <td>0.916667</td>
+      <td>0.739130</td>
+      <td>0.928571</td>
+      <td>Cetacea</td>
+      <td>multi-reference MSA is ambiguous/insufficient; genomic event tier preserved</td>
+    </tr>
+    <tr>
+      <td>Eschrichtius robustus</td>
+      <td>potential_splice_acceptor_disruption|ex8|GG</td>
+      <td>potential_splice_acceptor_disruption</td>
+      <td>E1_CANDIDATE</td>
+      <td>E1_CANDIDATE</td>
+      <td>False</td>
+      <td>False</td>
+      <td>NaN</td>
+      <td>1.000000</td>
+      <td>0.832117</td>
+      <td>1.000000</td>
+      <td>Cetacea</td>
+      <td>coding-sequence MSA cannot independently validate an intronic splice motif; event tier preserved</td>
+    </tr>
+    <tr>
+      <td>Eschrichtius robustus</td>
+      <td>premature_stop|cds880|TAT&gt;TAG</td>
+      <td>premature_stop</td>
+      <td>E4_REPLICATED</td>
+      <td>E4_REPLICATED</td>
+      <td>True</td>
+      <td>False</td>
+      <td>NaN</td>
+      <td>0.916667</td>
+      <td>0.735294</td>
+      <td>1.000000</td>
+      <td>Cetacea</td>
+      <td>codon MSA is uninformative; genomic event tier preserved</td>
+    </tr>
+    <tr>
+      <td>Eschrichtius robustus</td>
+      <td>frameshift_induced_stop|ex1|codon7</td>
+      <td>frameshift_induced_stop</td>
+      <td>E0_NOISE</td>
+      <td>E0_NOISE</td>
+      <td>False</td>
+      <td>False</td>
+      <td>NaN</td>
+      <td>1.000000</td>
+      <td>0.867470</td>
+      <td>NaN</td>
+      <td></td>
+      <td>MSA retained for phylogenetic context; event type is not eligible for MSA-driven tier changes</td>
+    </tr>
+    <tr>
+      <td>Eschrichtius robustus</td>
+      <td>frameshift_induced_stop|ex3|codon73</td>
+      <td>frameshift_induced_stop</td>
+      <td>E0_NOISE</td>
+      <td>E0_NOISE</td>
+      <td>False</td>
+      <td>False</td>
+      <td>NaN</td>
+      <td>0.250000</td>
+      <td>0.858156</td>
+      <td>NaN</td>
+      <td></td>
+      <td>MSA retained for phylogenetic context; event type is not eligible for MSA-driven tier changes</td>
+    </tr>
+    <tr>
+      <td>Eschrichtius robustus</td>
+      <td>frameshift_induced_stop|ex4|codon139</td>
+      <td>frameshift_induced_stop</td>
+      <td>E0_NOISE</td>
+      <td>E0_NOISE</td>
+      <td>False</td>
+      <td>False</td>
+      <td>NaN</td>
+      <td>1.000000</td>
+      <td>0.929078</td>
+      <td>NaN</td>
+      <td></td>
+      <td>MSA retained for phylogenetic context; event type is not eligible for MSA-driven tier changes</td>
+    </tr>
+    <tr>
+      <td>Balaenoptera ricei</td>
+      <td>candidate_frameshift_deletion|ex1|pos17|len1</td>
+      <td>candidate_frameshift_deletion</td>
+      <td>E1_CANDIDATE</td>
+      <td>E1_CANDIDATE</td>
+      <td>False</td>
+      <td>False</td>
+      <td>1.00</td>
+      <td>0.500000</td>
+      <td>0.864198</td>
+      <td>1.000000</td>
+      <td>Cetacea</td>
+      <td>multi-reference MSA is ambiguous/insufficient; genomic event tier preserved</td>
+    </tr>
+    <tr>
+      <td>Balaenoptera ricei</td>
+      <td>candidate_frameshift_insertion|ex3|pos72|len20|seqea875dbe8dc8</td>
+      <td>candidate_frameshift_insertion</td>
+      <td>E3_VALIDATED</td>
+      <td>E3_VALIDATED</td>
+      <td>True</td>
+      <td>False</td>
+      <td>1.00</td>
+      <td>1.000000</td>
+      <td>0.890323</td>
+      <td>0.571429</td>
+      <td>Cetacea</td>
+      <td>4/4 informative intact anchors recover the same target-relative insertion; ancestral context and flanks are compatible</td>
+    </tr>
+    <tr>
+      <td>Balaenoptera ricei</td>
+      <td>candidate_inframe_insertion|ex3|pos20|len3|seq32d8b233e3c5</td>
+      <td>candidate_inframe_insertion</td>
+      <td>E1_CANDIDATE</td>
+      <td>E1_CANDIDATE</td>
+      <td>False</td>
+      <td>False</td>
+      <td>1.00</td>
+      <td>1.000000</td>
+      <td>0.865248</td>
+      <td>0.857143</td>
+      <td>Cetacea</td>
+      <td>4/4 informative intact anchors recover the same target-relative insertion; ancestral context and flanks are compatible</td>
+    </tr>
+    <tr>
+      <td>Balaenoptera ricei</td>
+      <td>candidate_frameshift_insertion|ex3|pos58|len1|seqb9ece18c950a</td>
+      <td>candidate_frameshift_insertion</td>
+      <td>E1_CANDIDATE</td>
+      <td>E1_CANDIDATE</td>
+      <td>False</td>
+      <td>False</td>
+      <td>0.75</td>
+      <td>1.000000</td>
+      <td>0.852113</td>
+      <td>0.809524</td>
+      <td>Cetartiodactyla</td>
+      <td>3/4 informative intact anchors recover the same target-relative insertion; ancestral context and flanks are compatible</td>
+    </tr>
+    <tr>
+      <td>Balaenoptera ricei</td>
+      <td>candidate_frameshift_deletion|ex5|pos173|len1</td>
+      <td>candidate_frameshift_deletion</td>
+      <td>E3_VALIDATED</td>
+      <td>E3_VALIDATED</td>
+      <td>True</td>
+      <td>False</td>
+      <td>1.00</td>
+      <td>1.000000</td>
+      <td>0.921986</td>
+      <td>1.000000</td>
+      <td>Cetacea</td>
+      <td>4/4 informative intact anchors recover the same target-relative deletion; ancestral context and flanks are compatible</td>
+    </tr>
+    <tr>
+      <td>Balaenoptera ricei</td>
+      <td>candidate_inframe_deletion|ex8|pos24|len3</td>
+      <td>candidate_inframe_deletion</td>
+      <td>E3_VALIDATED</td>
+      <td>E3_VALIDATED</td>
+      <td>False</td>
+      <td>False</td>
+      <td>1.00</td>
+      <td>0.916667</td>
+      <td>0.739130</td>
+      <td>0.928571</td>
+      <td>Cetacea</td>
+      <td>multi-reference MSA is ambiguous/insufficient; genomic event tier preserved</td>
+    </tr>
+    <tr>
+      <td>Balaenoptera ricei</td>
+      <td>potential_splice_acceptor_disruption|ex8|GG</td>
+      <td>potential_splice_acceptor_disruption</td>
+      <td>E1_CANDIDATE</td>
+      <td>E1_CANDIDATE</td>
+      <td>False</td>
+      <td>False</td>
+      <td>NaN</td>
+      <td>1.000000</td>
+      <td>0.832117</td>
+      <td>1.000000</td>
+      <td>Cetacea</td>
+      <td>coding-sequence MSA cannot independently validate an intronic splice motif; event tier preserved</td>
+    </tr>
+    <tr>
+      <td>Balaenoptera ricei</td>
+      <td>premature_stop|cds880|TAT&gt;TAG</td>
+      <td>premature_stop</td>
+      <td>E3_VALIDATED</td>
+      <td>E3_VALIDATED</td>
+      <td>True</td>
+      <td>False</td>
+      <td>NaN</td>
+      <td>0.916667</td>
+      <td>0.735294</td>
+      <td>1.000000</td>
+      <td>Cetacea</td>
+      <td>codon MSA is uninformative; genomic event tier preserved</td>
+    </tr>
+    <tr>
+      <td>Balaenoptera ricei</td>
+      <td>frameshift_induced_stop|ex1|codon7</td>
+      <td>frameshift_induced_stop</td>
+      <td>E0_NOISE</td>
+      <td>E0_NOISE</td>
+      <td>False</td>
+      <td>False</td>
+      <td>NaN</td>
+      <td>1.000000</td>
+      <td>0.867470</td>
+      <td>NaN</td>
+      <td></td>
+      <td>MSA retained for phylogenetic context; event type is not eligible for MSA-driven tier changes</td>
+    </tr>
+    <tr>
+      <td>Balaenoptera ricei</td>
+      <td>frameshift_induced_stop|ex3|codon73</td>
+      <td>frameshift_induced_stop</td>
+      <td>E0_NOISE</td>
+      <td>E0_NOISE</td>
+      <td>False</td>
+      <td>False</td>
+      <td>NaN</td>
+      <td>0.250000</td>
+      <td>0.865248</td>
+      <td>NaN</td>
+      <td></td>
+      <td>MSA retained for phylogenetic context; event type is not eligible for MSA-driven tier changes</td>
+    </tr>
+    <tr>
+      <td>Balaenoptera ricei</td>
+      <td>frameshift_induced_stop|ex5|codon204</td>
+      <td>frameshift_induced_stop</td>
+      <td>E0_NOISE</td>
+      <td>E0_NOISE</td>
+      <td>False</td>
+      <td>False</td>
+      <td>NaN</td>
+      <td>1.000000</td>
+      <td>0.935714</td>
+      <td>NaN</td>
+      <td></td>
+      <td>MSA retained for phylogenetic context; event type is not eligible for MSA-driven tier changes</td>
+    </tr>
+    <tr>
+      <td>Inia geoffrensis</td>
+      <td>candidate_frameshift_deletion|ex1|pos17|len1</td>
+      <td>candidate_frameshift_deletion</td>
+      <td>E3_VALIDATED</td>
+      <td>E3_VALIDATED</td>
+      <td>False</td>
+      <td>False</td>
+      <td>1.00</td>
+      <td>0.500000</td>
+      <td>0.875000</td>
+      <td>1.000000</td>
+      <td>Cetacea</td>
+      <td>multi-reference MSA is ambiguous/insufficient; genomic event tier preserved</td>
+    </tr>
+    <tr>
+      <td>Inia geoffrensis</td>
+      <td>candidate_frameshift_insertion|ex3|pos72|len20|seqea875dbe8dc8</td>
+      <td>candidate_frameshift_insertion</td>
+      <td>E3_VALIDATED</td>
+      <td>E3_VALIDATED</td>
+      <td>True</td>
+      <td>False</td>
+      <td>1.00</td>
+      <td>1.000000</td>
+      <td>0.896774</td>
+      <td>0.571429</td>
+      <td>Cetacea</td>
+      <td>4/4 informative intact anchors recover the same target-relative insertion; ancestral context and flanks are compatible</td>
+    </tr>
+    <tr>
+      <td>Inia geoffrensis</td>
+      <td>candidate_frameshift_insertion|ex3|pos58|len1|seqb9ece18c950a</td>
+      <td>candidate_frameshift_insertion</td>
+      <td>E1_CANDIDATE</td>
+      <td>E1_CANDIDATE</td>
+      <td>False</td>
+      <td>False</td>
+      <td>0.75</td>
+      <td>1.000000</td>
+      <td>0.873239</td>
+      <td>0.809524</td>
+      <td>Cetartiodactyla</td>
+      <td>3/4 informative intact anchors recover the same target-relative insertion; ancestral context and flanks are compatible</td>
+    </tr>
+    <tr>
+      <td>Inia geoffrensis</td>
+      <td>candidate_frameshift_deletion|ex5|pos173|len1</td>
+      <td>candidate_frameshift_deletion</td>
+      <td>E3_VALIDATED</td>
+      <td>E3_VALIDATED</td>
+      <td>True</td>
+      <td>False</td>
+      <td>1.00</td>
+      <td>1.000000</td>
+      <td>0.914894</td>
+      <td>1.000000</td>
+      <td>Cetacea</td>
+      <td>4/4 informative intact anchors recover the same target-relative deletion; ancestral context and flanks are compatible</td>
+    </tr>
+    <tr>
+      <td>Inia geoffrensis</td>
+      <td>candidate_inframe_deletion|ex8|pos25|len3</td>
+      <td>candidate_inframe_deletion</td>
+      <td>E2_SUPPORTED</td>
+      <td>E2_SUPPORTED</td>
+      <td>False</td>
+      <td>False</td>
+      <td>0.75</td>
+      <td>0.916667</td>
+      <td>0.731884</td>
+      <td>1.000000</td>
+      <td>Inia geoffrensis</td>
+      <td>multi-reference MSA is ambiguous/insufficient; genomic event tier preserved</td>
+    </tr>
+    <tr>
+      <td>Inia geoffrensis</td>
+      <td>potential_splice_acceptor_disruption|ex8|GG</td>
+      <td>potential_splice_acceptor_disruption</td>
+      <td>E1_CANDIDATE</td>
+      <td>E1_CANDIDATE</td>
+      <td>False</td>
+      <td>False</td>
+      <td>NaN</td>
+      <td>1.000000</td>
+      <td>0.817518</td>
+      <td>1.000000</td>
+      <td>Cetacea</td>
+      <td>coding-sequence MSA cannot independently validate an intronic splice motif; event tier preserved</td>
+    </tr>
+    <tr>
+      <td>Inia geoffrensis</td>
+      <td>premature_stop|cds880|TAT&gt;TAG</td>
+      <td>premature_stop</td>
+      <td>E3_VALIDATED</td>
+      <td>E3_VALIDATED</td>
+      <td>True</td>
+      <td>False</td>
+      <td>NaN</td>
+      <td>0.916667</td>
+      <td>0.720588</td>
+      <td>1.000000</td>
+      <td>Cetacea</td>
+      <td>codon MSA is uninformative; genomic event tier preserved</td>
+    </tr>
+    <tr>
+      <td>Inia geoffrensis</td>
+      <td>frameshift_induced_stop|ex1|codon7</td>
+      <td>frameshift_induced_stop</td>
+      <td>E0_NOISE</td>
+      <td>E0_NOISE</td>
+      <td>False</td>
+      <td>False</td>
+      <td>NaN</td>
+      <td>1.000000</td>
+      <td>0.865854</td>
+      <td>NaN</td>
+      <td></td>
+      <td>MSA retained for phylogenetic context; event type is not eligible for MSA-driven tier changes</td>
+    </tr>
+    <tr>
+      <td>Inia geoffrensis</td>
+      <td>frameshift_induced_stop|ex3|codon73</td>
+      <td>frameshift_induced_stop</td>
+      <td>E0_NOISE</td>
+      <td>E0_NOISE</td>
+      <td>False</td>
+      <td>False</td>
+      <td>NaN</td>
+      <td>0.250000</td>
+      <td>0.858156</td>
+      <td>NaN</td>
+      <td></td>
+      <td>MSA retained for phylogenetic context; event type is not eligible for MSA-driven tier changes</td>
+    </tr>
+    <tr>
+      <td>Inia geoffrensis</td>
+      <td>frameshift_induced_stop|ex5|codon204</td>
+      <td>frameshift_induced_stop</td>
+      <td>E0_NOISE</td>
+      <td>E0_NOISE</td>
+      <td>False</td>
+      <td>False</td>
+      <td>NaN</td>
+      <td>1.000000</td>
+      <td>0.921429</td>
+      <td>NaN</td>
+      <td></td>
+      <td>MSA retained for phylogenetic context; event type is not eligible for MSA-driven tier changes</td>
+    </tr>
+    <tr>
+      <td>Camelus bactrianus</td>
+      <td>candidate_frameshift_insertion|ex3|pos58|len1|seqb9ece18c950a</td>
+      <td>candidate_frameshift_insertion</td>
+      <td>E1_CANDIDATE</td>
+      <td>E1_CANDIDATE</td>
+      <td>False</td>
+      <td>True</td>
+      <td>0.00</td>
+      <td>1.000000</td>
+      <td>0.855172</td>
+      <td>0.809524</td>
+      <td>Cetartiodactyla</td>
+      <td>most informative intact-anchor comparisons support no target indel; conflict flagged without erasing the genomic evidence tier</td>
+    </tr>
+    <tr>
+      <td>Camelus bactrianus</td>
+      <td>candidate_frameshift_insertion|ex4|pos20|len1|seqb9ece18c950a</td>
+      <td>candidate_frameshift_insertion</td>
+      <td>E1_CANDIDATE</td>
+      <td>E1_CANDIDATE</td>
+      <td>False</td>
+      <td>True</td>
+      <td>0.00</td>
+      <td>0.250000</td>
+      <td>0.957447</td>
+      <td>1.000000</td>
+      <td>Camelus bactrianus</td>
+      <td>most informative intact-anchor comparisons support no target indel; conflict flagged without erasing the genomic evidence tier</td>
+    </tr>
+    <tr>
+      <td>Camelus bactrianus</td>
+      <td>frameshift_induced_stop|ex3|codon79</td>
+      <td>frameshift_induced_stop</td>
+      <td>E0_NOISE</td>
+      <td>E0_NOISE</td>
+      <td>False</td>
+      <td>False</td>
+      <td>NaN</td>
+      <td>1.000000</td>
+      <td>0.907801</td>
+      <td>NaN</td>
+      <td></td>
+      <td>MSA retained for phylogenetic context; event type is not eligible for MSA-driven tier changes</td>
+    </tr>
+    <tr>
+      <td>Camelus bactrianus</td>
+      <td>frameshift_induced_stop|ex4|codon105</td>
+      <td>frameshift_induced_stop</td>
+      <td>E0_NOISE</td>
+      <td>E0_NOISE</td>
+      <td>False</td>
+      <td>False</td>
+      <td>NaN</td>
+      <td>0.750000</td>
+      <td>0.964539</td>
+      <td>NaN</td>
+      <td></td>
+      <td>MSA retained for phylogenetic context; event type is not eligible for MSA-driven tier changes</td>
+    </tr>
+    <tr>
+      <td>Platanista gangetica</td>
+      <td>candidate_frameshift_deletion|ex1|pos17|len1</td>
+      <td>candidate_frameshift_deletion</td>
+      <td>E3_VALIDATED</td>
+      <td>E3_VALIDATED</td>
+      <td>False</td>
+      <td>False</td>
+      <td>1.00</td>
+      <td>0.500000</td>
+      <td>0.864198</td>
+      <td>1.000000</td>
+      <td>Cetacea</td>
+      <td>multi-reference MSA is ambiguous/insufficient; genomic event tier preserved</td>
+    </tr>
+    <tr>
+      <td>Platanista gangetica</td>
+      <td>candidate_frameshift_insertion|ex3|pos72|len20|seqea875dbe8dc8</td>
+      <td>candidate_frameshift_insertion</td>
+      <td>E3_VALIDATED</td>
+      <td>E3_VALIDATED</td>
+      <td>True</td>
+      <td>False</td>
+      <td>1.00</td>
+      <td>1.000000</td>
+      <td>0.848101</td>
+      <td>0.571429</td>
+      <td>Cetacea</td>
+      <td>4/4 informative intact anchors recover the same target-relative insertion; ancestral context and flanks are compatible</td>
+    </tr>
+    <tr>
+      <td>Platanista gangetica</td>
+      <td>candidate_inframe_insertion|ex3|pos20|len3|seq32d8b233e3c5</td>
+      <td>candidate_inframe_insertion</td>
+      <td>E1_CANDIDATE</td>
+      <td>E1_CANDIDATE</td>
+      <td>False</td>
+      <td>False</td>
+      <td>1.00</td>
+      <td>1.000000</td>
+      <td>0.826389</td>
+      <td>0.857143</td>
+      <td>Cetacea</td>
+      <td>4/4 informative intact anchors recover the same target-relative insertion; ancestral context and flanks are compatible</td>
+    </tr>
+    <tr>
+      <td>Platanista gangetica</td>
+      <td>candidate_frameshift_insertion|ex3|pos58|len1|seqb9ece18c950a</td>
+      <td>candidate_frameshift_insertion</td>
+      <td>E1_CANDIDATE</td>
+      <td>E1_CANDIDATE</td>
+      <td>False</td>
+      <td>False</td>
+      <td>0.75</td>
+      <td>1.000000</td>
+      <td>0.806897</td>
+      <td>0.809524</td>
+      <td>Cetartiodactyla</td>
+      <td>3/4 informative intact anchors recover the same target-relative insertion; ancestral context and flanks are compatible</td>
+    </tr>
+    <tr>
+      <td>Platanista gangetica</td>
+      <td>candidate_frameshift_deletion|ex5|pos173|len1</td>
+      <td>candidate_frameshift_deletion</td>
+      <td>E3_VALIDATED</td>
+      <td>E3_VALIDATED</td>
+      <td>True</td>
+      <td>False</td>
+      <td>1.00</td>
+      <td>1.000000</td>
+      <td>0.900709</td>
+      <td>1.000000</td>
+      <td>Cetacea</td>
+      <td>4/4 informative intact anchors recover the same target-relative deletion; ancestral context and flanks are compatible</td>
+    </tr>
+    <tr>
+      <td>Platanista gangetica</td>
+      <td>candidate_inframe_deletion|ex8|pos24|len3</td>
+      <td>candidate_inframe_deletion</td>
+      <td>E3_VALIDATED</td>
+      <td>E3_VALIDATED</td>
+      <td>False</td>
+      <td>False</td>
+      <td>1.00</td>
+      <td>0.916667</td>
+      <td>0.731884</td>
+      <td>0.928571</td>
+      <td>Cetacea</td>
+      <td>multi-reference MSA is ambiguous/insufficient; genomic event tier preserved</td>
+    </tr>
+    <tr>
+      <td>Platanista gangetica</td>
+      <td>potential_splice_acceptor_disruption|ex8|GG</td>
+      <td>potential_splice_acceptor_disruption</td>
+      <td>E1_CANDIDATE</td>
+      <td>E1_CANDIDATE</td>
+      <td>False</td>
+      <td>False</td>
+      <td>NaN</td>
+      <td>1.000000</td>
+      <td>0.824818</td>
+      <td>1.000000</td>
+      <td>Cetacea</td>
+      <td>coding-sequence MSA cannot independently validate an intronic splice motif; event tier preserved</td>
+    </tr>
+    <tr>
+      <td>Platanista gangetica</td>
+      <td>premature_stop|cds559|CAA&gt;TGA</td>
+      <td>premature_stop</td>
+      <td>E3_VALIDATED</td>
+      <td>E3_VALIDATED</td>
+      <td>True</td>
+      <td>False</td>
+      <td>NaN</td>
+      <td>0.750000</td>
+      <td>0.878571</td>
+      <td>NaN</td>
+      <td></td>
+      <td>codon MSA is uninformative; genomic event tier preserved</td>
+    </tr>
+    <tr>
+      <td>Platanista gangetica</td>
+      <td>premature_stop|cds880|TAT&gt;TAG</td>
+      <td>premature_stop</td>
+      <td>E3_VALIDATED</td>
+      <td>E3_VALIDATED</td>
+      <td>True</td>
+      <td>False</td>
+      <td>NaN</td>
+      <td>0.916667</td>
+      <td>0.727941</td>
+      <td>1.000000</td>
+      <td>Cetacea</td>
+      <td>codon MSA is uninformative; genomic event tier preserved</td>
+    </tr>
+    <tr>
+      <td>Platanista gangetica</td>
+      <td>frameshift_induced_stop|ex1|codon7</td>
+      <td>frameshift_induced_stop</td>
+      <td>E0_NOISE</td>
+      <td>E0_NOISE</td>
+      <td>False</td>
+      <td>False</td>
+      <td>NaN</td>
+      <td>1.000000</td>
+      <td>0.867470</td>
+      <td>NaN</td>
+      <td></td>
+      <td>MSA retained for phylogenetic context; event type is not eligible for MSA-driven tier changes</td>
+    </tr>
+    <tr>
+      <td>Platanista gangetica</td>
+      <td>frameshift_induced_stop|ex3|codon73</td>
+      <td>frameshift_induced_stop</td>
+      <td>E0_NOISE</td>
+      <td>E0_NOISE</td>
+      <td>False</td>
+      <td>False</td>
+      <td>NaN</td>
+      <td>0.250000</td>
+      <td>0.822695</td>
+      <td>NaN</td>
+      <td></td>
+      <td>MSA retained for phylogenetic context; event type is not eligible for MSA-driven tier changes</td>
+    </tr>
+    <tr>
+      <td>Platanista gangetica</td>
+      <td>frameshift_induced_stop|ex5|codon204</td>
+      <td>frameshift_induced_stop</td>
+      <td>E0_NOISE</td>
+      <td>E0_NOISE</td>
+      <td>False</td>
+      <td>False</td>
+      <td>NaN</td>
+      <td>1.000000</td>
+      <td>0.935714</td>
+      <td>NaN</td>
+      <td></td>
+      <td>MSA retained for phylogenetic context; event type is not eligible for MSA-driven tier changes</td>
+    </tr>
+    <tr>
+      <td>Orcinus orca</td>
+      <td>candidate_frameshift_deletion|ex1|pos17|len1</td>
+      <td>candidate_frameshift_deletion</td>
+      <td>E4_REPLICATED</td>
+      <td>E4_REPLICATED</td>
+      <td>False</td>
+      <td>False</td>
+      <td>1.00</td>
+      <td>0.500000</td>
+      <td>0.850000</td>
+      <td>1.000000</td>
+      <td>Cetacea</td>
+      <td>multi-reference MSA is ambiguous/insufficient; genomic event tier preserved</td>
+    </tr>
+    <tr>
+      <td>Orcinus orca</td>
+      <td>candidate_frameshift_insertion|ex3|pos72|len20|seqea875dbe8dc8</td>
+      <td>candidate_frameshift_insertion</td>
+      <td>E4_REPLICATED</td>
+      <td>E4_REPLICATED</td>
+      <td>True</td>
+      <td>False</td>
+      <td>1.00</td>
+      <td>1.000000</td>
+      <td>0.877419</td>
+      <td>0.571429</td>
+      <td>Cetacea</td>
+      <td>4/4 informative intact anchors recover the same target-relative insertion; ancestral context and flanks are compatible</td>
+    </tr>
+    <tr>
+      <td>Orcinus orca</td>
+      <td>candidate_inframe_insertion|ex3|pos20|len3|seq32d8b233e3c5</td>
+      <td>candidate_inframe_insertion</td>
+      <td>E1_CANDIDATE</td>
+      <td>E1_CANDIDATE</td>
+      <td>False</td>
+      <td>False</td>
+      <td>1.00</td>
+      <td>1.000000</td>
+      <td>0.851064</td>
+      <td>0.857143</td>
+      <td>Cetacea</td>
+      <td>4/4 informative intact anchors recover the same target-relative insertion; ancestral context and flanks are compatible</td>
+    </tr>
+    <tr>
+      <td>Orcinus orca</td>
+      <td>candidate_frameshift_insertion|ex3|pos58|len1|seqb9ece18c950a</td>
+      <td>candidate_frameshift_insertion</td>
+      <td>E1_CANDIDATE</td>
+      <td>E1_CANDIDATE</td>
+      <td>False</td>
+      <td>False</td>
+      <td>0.75</td>
+      <td>1.000000</td>
+      <td>0.845070</td>
+      <td>0.809524</td>
+      <td>Cetartiodactyla</td>
+      <td>3/4 informative intact anchors recover the same target-relative insertion; ancestral context and flanks are compatible</td>
+    </tr>
+    <tr>
+      <td>Orcinus orca</td>
+      <td>candidate_frameshift_deletion|ex5|pos173|len1</td>
+      <td>candidate_frameshift_deletion</td>
+      <td>E4_REPLICATED</td>
+      <td>E4_REPLICATED</td>
+      <td>True</td>
+      <td>False</td>
+      <td>1.00</td>
+      <td>1.000000</td>
+      <td>0.900709</td>
+      <td>1.000000</td>
+      <td>Cetacea</td>
+      <td>4/4 informative intact anchors recover the same target-relative deletion; ancestral context and flanks are compatible</td>
+    </tr>
+    <tr>
+      <td>Orcinus orca</td>
+      <td>candidate_inframe_deletion|ex8|pos24|len3</td>
+      <td>candidate_inframe_deletion</td>
+      <td>E3_VALIDATED</td>
+      <td>E3_VALIDATED</td>
+      <td>False</td>
+      <td>False</td>
+      <td>1.00</td>
+      <td>0.916667</td>
+      <td>0.724638</td>
+      <td>0.928571</td>
+      <td>Cetacea</td>
+      <td>multi-reference MSA is ambiguous/insufficient; genomic event tier preserved</td>
+    </tr>
+    <tr>
+      <td>Orcinus orca</td>
+      <td>potential_splice_acceptor_disruption|ex8|GG</td>
+      <td>potential_splice_acceptor_disruption</td>
+      <td>E1_CANDIDATE</td>
+      <td>E1_CANDIDATE</td>
+      <td>False</td>
+      <td>False</td>
+      <td>NaN</td>
+      <td>1.000000</td>
+      <td>0.824818</td>
+      <td>1.000000</td>
+      <td>Cetacea</td>
+      <td>coding-sequence MSA cannot independently validate an intronic splice motif; event tier preserved</td>
+    </tr>
+    <tr>
+      <td>Orcinus orca</td>
+      <td>premature_stop|cds880|TAT&gt;TAG</td>
+      <td>premature_stop</td>
+      <td>E4_REPLICATED</td>
+      <td>E4_REPLICATED</td>
+      <td>True</td>
+      <td>False</td>
+      <td>NaN</td>
+      <td>0.916667</td>
+      <td>0.727941</td>
+      <td>1.000000</td>
+      <td>Cetacea</td>
+      <td>codon MSA is uninformative; genomic event tier preserved</td>
+    </tr>
+    <tr>
+      <td>Orcinus orca</td>
+      <td>frameshift_induced_stop|ex1|codon7</td>
+      <td>frameshift_induced_stop</td>
+      <td>E0_NOISE</td>
+      <td>E0_NOISE</td>
+      <td>False</td>
+      <td>False</td>
+      <td>NaN</td>
+      <td>1.000000</td>
+      <td>0.853659</td>
+      <td>NaN</td>
+      <td></td>
+      <td>MSA retained for phylogenetic context; event type is not eligible for MSA-driven tier changes</td>
+    </tr>
+    <tr>
+      <td>Orcinus orca</td>
+      <td>frameshift_induced_stop|ex3|codon73</td>
+      <td>frameshift_induced_stop</td>
+      <td>E0_NOISE</td>
+      <td>E0_NOISE</td>
+      <td>False</td>
+      <td>False</td>
+      <td>NaN</td>
+      <td>0.250000</td>
+      <td>0.851064</td>
+      <td>NaN</td>
+      <td></td>
+      <td>MSA retained for phylogenetic context; event type is not eligible for MSA-driven tier changes</td>
+    </tr>
+    <tr>
+      <td>Orcinus orca</td>
+      <td>frameshift_induced_stop|ex5|codon204</td>
+      <td>frameshift_induced_stop</td>
+      <td>E0_NOISE</td>
+      <td>E0_NOISE</td>
+      <td>False</td>
+      <td>False</td>
+      <td>NaN</td>
+      <td>1.000000</td>
+      <td>0.914286</td>
+      <td>NaN</td>
+      <td></td>
+      <td>MSA retained for phylogenetic context; event type is not eligible for MSA-driven tier changes</td>
+    </tr>
+    <tr>
+      <td>Balaenoptera acutorostrata</td>
+      <td>candidate_frameshift_deletion|ex1|pos17|len1</td>
+      <td>candidate_frameshift_deletion</td>
+      <td>E1_CANDIDATE</td>
+      <td>E1_CANDIDATE</td>
+      <td>False</td>
+      <td>False</td>
+      <td>1.00</td>
+      <td>0.500000</td>
+      <td>0.837500</td>
+      <td>1.000000</td>
+      <td>Cetacea</td>
+      <td>multi-reference MSA is ambiguous/insufficient; genomic event tier preserved</td>
+    </tr>
+    <tr>
+      <td>Balaenoptera acutorostrata</td>
+      <td>candidate_frameshift_insertion|ex3|pos72|len20|seqea875dbe8dc8</td>
+      <td>candidate_frameshift_insertion</td>
+      <td>E3_VALIDATED</td>
+      <td>E3_VALIDATED</td>
+      <td>True</td>
+      <td>False</td>
+      <td>1.00</td>
+      <td>1.000000</td>
+      <td>0.890323</td>
+      <td>0.571429</td>
+      <td>Cetacea</td>
+      <td>4/4 informative intact anchors recover the same target-relative insertion; ancestral context and flanks are compatible</td>
+    </tr>
+    <tr>
+      <td>Balaenoptera acutorostrata</td>
+      <td>candidate_inframe_insertion|ex3|pos20|len3|seq32d8b233e3c5</td>
+      <td>candidate_inframe_insertion</td>
+      <td>E1_CANDIDATE</td>
+      <td>E1_CANDIDATE</td>
+      <td>False</td>
+      <td>False</td>
+      <td>1.00</td>
+      <td>1.000000</td>
+      <td>0.858156</td>
+      <td>0.857143</td>
+      <td>Cetacea</td>
+      <td>4/4 informative intact anchors recover the same target-relative insertion; ancestral context and flanks are compatible</td>
+    </tr>
+    <tr>
+      <td>Balaenoptera acutorostrata</td>
+      <td>candidate_frameshift_insertion|ex3|pos58|len1|seqb9ece18c950a</td>
+      <td>candidate_frameshift_insertion</td>
+      <td>E1_CANDIDATE</td>
+      <td>E1_CANDIDATE</td>
+      <td>False</td>
+      <td>False</td>
+      <td>0.75</td>
+      <td>1.000000</td>
+      <td>0.852113</td>
+      <td>0.809524</td>
+      <td>Cetartiodactyla</td>
+      <td>3/4 informative intact anchors recover the same target-relative insertion; ancestral context and flanks are compatible</td>
+    </tr>
+    <tr>
+      <td>Balaenoptera acutorostrata</td>
+      <td>candidate_frameshift_insertion|ex4|pos90|len2|seq86d8d92aba9e</td>
+      <td>candidate_frameshift_insertion</td>
+      <td>E1_CANDIDATE</td>
+      <td>E1_CANDIDATE</td>
+      <td>False</td>
+      <td>False</td>
+      <td>1.00</td>
+      <td>1.000000</td>
+      <td>0.950355</td>
+      <td>0.666667</td>
+      <td>Balaenopteroidea</td>
+      <td>4/4 informative intact anchors recover the same target-relative insertion; ancestral context and flanks are compatible</td>
+    </tr>
+    <tr>
+      <td>Balaenoptera acutorostrata</td>
+      <td>candidate_frameshift_deletion|ex5|pos173|len1</td>
+      <td>candidate_frameshift_deletion</td>
+      <td>E3_VALIDATED</td>
+      <td>E3_VALIDATED</td>
+      <td>True</td>
+      <td>False</td>
+      <td>1.00</td>
+      <td>1.000000</td>
+      <td>0.900709</td>
+      <td>1.000000</td>
+      <td>Cetacea</td>
+      <td>4/4 informative intact anchors recover the same target-relative deletion; ancestral context and flanks are compatible</td>
+    </tr>
+    <tr>
+      <td>Balaenoptera acutorostrata</td>
+      <td>candidate_inframe_deletion|ex8|pos24|len3</td>
+      <td>candidate_inframe_deletion</td>
+      <td>E3_VALIDATED</td>
+      <td>E3_VALIDATED</td>
+      <td>False</td>
+      <td>False</td>
+      <td>1.00</td>
+      <td>0.916667</td>
+      <td>0.724638</td>
+      <td>0.928571</td>
+      <td>Cetacea</td>
+      <td>multi-reference MSA is ambiguous/insufficient; genomic event tier preserved</td>
+    </tr>
+    <tr>
+      <td>Balaenoptera acutorostrata</td>
+      <td>potential_splice_acceptor_disruption|ex8|GG</td>
+      <td>potential_splice_acceptor_disruption</td>
+      <td>E1_CANDIDATE</td>
+      <td>E1_CANDIDATE</td>
+      <td>False</td>
+      <td>False</td>
+      <td>NaN</td>
+      <td>1.000000</td>
+      <td>0.810219</td>
+      <td>1.000000</td>
+      <td>Cetacea</td>
+      <td>coding-sequence MSA cannot independently validate an intronic splice motif; event tier preserved</td>
+    </tr>
+    <tr>
+      <td>Balaenoptera acutorostrata</td>
+      <td>premature_stop|cds880|TAT&gt;TAG</td>
+      <td>premature_stop</td>
+      <td>E3_VALIDATED</td>
+      <td>E3_VALIDATED</td>
+      <td>True</td>
+      <td>False</td>
+      <td>NaN</td>
+      <td>0.916667</td>
+      <td>0.735294</td>
+      <td>1.000000</td>
+      <td>Cetacea</td>
+      <td>codon MSA is uninformative; genomic event tier preserved</td>
+    </tr>
+    <tr>
+      <td>Balaenoptera acutorostrata</td>
+      <td>frameshift_induced_stop|ex1|codon7</td>
+      <td>frameshift_induced_stop</td>
+      <td>E0_NOISE</td>
+      <td>E0_NOISE</td>
+      <td>False</td>
+      <td>False</td>
+      <td>NaN</td>
+      <td>1.000000</td>
+      <td>0.841463</td>
+      <td>NaN</td>
+      <td></td>
+      <td>MSA retained for phylogenetic context; event type is not eligible for MSA-driven tier changes</td>
+    </tr>
+    <tr>
+      <td>Balaenoptera acutorostrata</td>
+      <td>frameshift_induced_stop|ex3|codon73</td>
+      <td>frameshift_induced_stop</td>
+      <td>E0_NOISE</td>
+      <td>E0_NOISE</td>
+      <td>False</td>
+      <td>False</td>
+      <td>NaN</td>
+      <td>0.250000</td>
+      <td>0.865248</td>
+      <td>NaN</td>
+      <td></td>
+      <td>MSA retained for phylogenetic context; event type is not eligible for MSA-driven tier changes</td>
+    </tr>
+    <tr>
+      <td>Balaenoptera acutorostrata</td>
+      <td>frameshift_induced_stop|ex4|codon139</td>
+      <td>frameshift_induced_stop</td>
+      <td>E0_NOISE</td>
+      <td>E0_NOISE</td>
+      <td>False</td>
+      <td>False</td>
+      <td>NaN</td>
+      <td>1.000000</td>
+      <td>0.929078</td>
+      <td>NaN</td>
+      <td></td>
+      <td>MSA retained for phylogenetic context; event type is not eligible for MSA-driven tier changes</td>
+    </tr>
+    <tr>
+      <td>Stenella coeruleoalba</td>
+      <td>candidate_frameshift_deletion|ex1|pos17|len1</td>
+      <td>candidate_frameshift_deletion</td>
+      <td>E3_VALIDATED</td>
+      <td>E3_VALIDATED</td>
+      <td>False</td>
+      <td>False</td>
+      <td>1.00</td>
+      <td>0.500000</td>
+      <td>0.850000</td>
+      <td>1.000000</td>
+      <td>Cetacea</td>
+      <td>multi-reference MSA is ambiguous/insufficient; genomic event tier preserved</td>
+    </tr>
+    <tr>
+      <td>Stenella coeruleoalba</td>
+      <td>candidate_inframe_insertion|ex3|pos20|len3|seq32d8b233e3c5</td>
+      <td>candidate_inframe_insertion</td>
+      <td>E1_CANDIDATE</td>
+      <td>E1_CANDIDATE</td>
+      <td>False</td>
+      <td>False</td>
+      <td>1.00</td>
+      <td>1.000000</td>
+      <td>0.858156</td>
+      <td>0.857143</td>
+      <td>Cetacea</td>
+      <td>4/4 informative intact anchors recover the same target-relative insertion; ancestral context and flanks are compatible</td>
+    </tr>
+    <tr>
+      <td>Stenella coeruleoalba</td>
+      <td>candidate_frameshift_insertion|ex3|pos58|len1|seqb9ece18c950a</td>
+      <td>candidate_frameshift_insertion</td>
+      <td>E1_CANDIDATE</td>
+      <td>E1_CANDIDATE</td>
+      <td>False</td>
+      <td>False</td>
+      <td>0.75</td>
+      <td>1.000000</td>
+      <td>0.852113</td>
+      <td>0.809524</td>
+      <td>Cetartiodactyla</td>
+      <td>3/4 informative intact anchors recover the same target-relative insertion; ancestral context and flanks are compatible</td>
+    </tr>
+    <tr>
+      <td>Stenella coeruleoalba</td>
+      <td>candidate_frameshift_insertion|ex3|pos72|len20|seqea875dbe8dc8</td>
+      <td>candidate_frameshift_insertion</td>
+      <td>E3_VALIDATED</td>
+      <td>E3_VALIDATED</td>
+      <td>True</td>
+      <td>False</td>
+      <td>1.00</td>
+      <td>1.000000</td>
+      <td>0.883871</td>
+      <td>0.571429</td>
+      <td>Cetacea</td>
+      <td>4/4 informative intact anchors recover the same target-relative insertion; ancestral context and flanks are compatible</td>
+    </tr>
+    <tr>
+      <td>Stenella coeruleoalba</td>
+      <td>candidate_frameshift_deletion|ex5|pos173|len1</td>
+      <td>candidate_frameshift_deletion</td>
+      <td>E3_VALIDATED</td>
+      <td>E3_VALIDATED</td>
+      <td>True</td>
+      <td>False</td>
+      <td>1.00</td>
+      <td>1.000000</td>
+      <td>0.893617</td>
+      <td>1.000000</td>
+      <td>Cetacea</td>
+      <td>4/4 informative intact anchors recover the same target-relative deletion; ancestral context and flanks are compatible</td>
+    </tr>
+    <tr>
+      <td>Stenella coeruleoalba</td>
+      <td>candidate_inframe_deletion|ex8|pos24|len3</td>
+      <td>candidate_inframe_deletion</td>
+      <td>E3_VALIDATED</td>
+      <td>E3_VALIDATED</td>
+      <td>False</td>
+      <td>False</td>
+      <td>1.00</td>
+      <td>0.916667</td>
+      <td>0.724638</td>
+      <td>0.928571</td>
+      <td>Cetacea</td>
+      <td>multi-reference MSA is ambiguous/insufficient; genomic event tier preserved</td>
+    </tr>
+    <tr>
+      <td>Stenella coeruleoalba</td>
+      <td>potential_splice_acceptor_disruption|ex8|GG</td>
+      <td>potential_splice_acceptor_disruption</td>
+      <td>E1_CANDIDATE</td>
+      <td>E1_CANDIDATE</td>
+      <td>False</td>
+      <td>False</td>
+      <td>NaN</td>
+      <td>1.000000</td>
+      <td>0.817518</td>
+      <td>1.000000</td>
+      <td>Cetacea</td>
+      <td>coding-sequence MSA cannot independently validate an intronic splice motif; event tier preserved</td>
+    </tr>
+    <tr>
+      <td>Stenella coeruleoalba</td>
+      <td>premature_stop|cds880|TAT&gt;TAG</td>
+      <td>premature_stop</td>
+      <td>E3_VALIDATED</td>
+      <td>E3_VALIDATED</td>
+      <td>True</td>
+      <td>False</td>
+      <td>NaN</td>
+      <td>0.916667</td>
+      <td>0.727941</td>
+      <td>1.000000</td>
+      <td>Cetacea</td>
+      <td>codon MSA is uninformative; genomic event tier preserved</td>
+    </tr>
+    <tr>
+      <td>Stenella coeruleoalba</td>
+      <td>frameshift_induced_stop|ex1|codon7</td>
+      <td>frameshift_induced_stop</td>
+      <td>E0_NOISE</td>
+      <td>E0_NOISE</td>
+      <td>False</td>
+      <td>False</td>
+      <td>NaN</td>
+      <td>1.000000</td>
+      <td>0.853659</td>
+      <td>NaN</td>
+      <td></td>
+      <td>MSA retained for phylogenetic context; event type is not eligible for MSA-driven tier changes</td>
+    </tr>
+    <tr>
+      <td>Stenella coeruleoalba</td>
+      <td>frameshift_induced_stop|ex3|codon73</td>
+      <td>frameshift_induced_stop</td>
+      <td>E0_NOISE</td>
+      <td>E0_NOISE</td>
+      <td>False</td>
+      <td>False</td>
+      <td>NaN</td>
+      <td>0.250000</td>
+      <td>0.858156</td>
+      <td>NaN</td>
+      <td></td>
+      <td>MSA retained for phylogenetic context; event type is not eligible for MSA-driven tier changes</td>
+    </tr>
+    <tr>
+      <td>Stenella coeruleoalba</td>
+      <td>frameshift_induced_stop|ex5|codon204</td>
+      <td>frameshift_induced_stop</td>
+      <td>E0_NOISE</td>
+      <td>E0_NOISE</td>
+      <td>False</td>
+      <td>False</td>
+      <td>NaN</td>
+      <td>1.000000</td>
+      <td>0.907143</td>
+      <td>NaN</td>
+      <td></td>
+      <td>MSA retained for phylogenetic context; event type is not eligible for MSA-driven tier changes</td>
+    </tr>
+    <tr>
+      <td>Physeter macrocephalus</td>
+      <td>candidate_frameshift_deletion|ex1|pos17|len1</td>
+      <td>candidate_frameshift_deletion</td>
+      <td>E4_REPLICATED</td>
+      <td>E4_REPLICATED</td>
+      <td>False</td>
+      <td>False</td>
+      <td>1.00</td>
+      <td>0.500000</td>
+      <td>0.839506</td>
+      <td>1.000000</td>
+      <td>Cetacea</td>
+      <td>multi-reference MSA is ambiguous/insufficient; genomic event tier preserved</td>
+    </tr>
+    <tr>
+      <td>Physeter macrocephalus</td>
+      <td>candidate_inframe_deletion|ex3|pos24|len3</td>
+      <td>candidate_inframe_deletion</td>
+      <td>E1_CANDIDATE</td>
+      <td>E1_CANDIDATE</td>
+      <td>False</td>
+      <td>False</td>
+      <td>1.00</td>
+      <td>0.333333</td>
+      <td>0.773050</td>
+      <td>1.000000</td>
+      <td>Physeter macrocephalus</td>
+      <td>multi-reference MSA is ambiguous/insufficient; genomic event tier preserved</td>
+    </tr>
+    <tr>
+      <td>Physeter macrocephalus</td>
+      <td>candidate_inframe_deletion|ex3|pos107|len3</td>
+      <td>candidate_inframe_deletion</td>
+      <td>E1_CANDIDATE</td>
+      <td>E1_CANDIDATE</td>
+      <td>False</td>
+      <td>False</td>
+      <td>NaN</td>
+      <td>0.833333</td>
+      <td>0.735294</td>
+      <td>1.000000</td>
+      <td>Physeteroidea</td>
+      <td>multi-reference MSA is ambiguous/insufficient; genomic event tier preserved</td>
+    </tr>
+    <tr>
+      <td>Physeter macrocephalus</td>
+      <td>candidate_inframe_insertion|ex3|pos20|len3|seq32d8b233e3c5</td>
+      <td>candidate_inframe_insertion</td>
+      <td>E1_CANDIDATE</td>
+      <td>E1_CANDIDATE</td>
+      <td>False</td>
+      <td>False</td>
+      <td>1.00</td>
+      <td>1.000000</td>
+      <td>0.808511</td>
+      <td>0.857143</td>
+      <td>Cetacea</td>
+      <td>1/1 informative intact anchors recover the same target-relative insertion; ancestral context and flanks are compatible</td>
+    </tr>
+    <tr>
+      <td>Physeter macrocephalus</td>
+      <td>candidate_frameshift_insertion|ex3|pos58|len1|seqb9ece18c950a</td>
+      <td>candidate_frameshift_insertion</td>
+      <td>E1_CANDIDATE</td>
+      <td>E1_CANDIDATE</td>
+      <td>False</td>
+      <td>False</td>
+      <td>0.00</td>
+      <td>1.000000</td>
+      <td>0.712230</td>
+      <td>0.809524</td>
+      <td>Cetartiodactyla</td>
+      <td>multi-reference MSA is ambiguous/insufficient; genomic event tier preserved</td>
+    </tr>
+    <tr>
+      <td>Physeter macrocephalus</td>
+      <td>candidate_frameshift_deletion|ex5|pos173|len1</td>
+      <td>candidate_frameshift_deletion</td>
+      <td>E4_REPLICATED</td>
+      <td>E4_REPLICATED</td>
+      <td>True</td>
+      <td>False</td>
+      <td>1.00</td>
+      <td>1.000000</td>
+      <td>0.907801</td>
+      <td>1.000000</td>
+      <td>Cetacea</td>
+      <td>4/4 informative intact anchors recover the same target-relative deletion; ancestral context and flanks are compatible</td>
+    </tr>
+    <tr>
+      <td>Physeter macrocephalus</td>
+      <td>candidate_frameshift_insertion|ex5|pos67|len2|seq3e8d115eb4b3</td>
+      <td>candidate_frameshift_insertion</td>
+      <td>E1_CANDIDATE</td>
+      <td>E1_CANDIDATE</td>
+      <td>False</td>
+      <td>False</td>
+      <td>0.75</td>
+      <td>1.000000</td>
+      <td>0.885714</td>
+      <td>1.000000</td>
+      <td>Physeteroidea</td>
+      <td>3/4 informative intact anchors recover the same target-relative insertion; ancestral context and flanks are compatible</td>
+    </tr>
+    <tr>
+      <td>Physeter macrocephalus</td>
+      <td>candidate_inframe_deletion|ex8|pos24|len3</td>
+      <td>candidate_inframe_deletion</td>
+      <td>E3_VALIDATED</td>
+      <td>E3_VALIDATED</td>
+      <td>False</td>
+      <td>False</td>
+      <td>1.00</td>
+      <td>0.916667</td>
+      <td>0.843284</td>
+      <td>0.928571</td>
+      <td>Cetacea</td>
+      <td>4/4 informative intact anchors recover the same target-relative deletion; ancestral context and flanks are compatible</td>
+    </tr>
+    <tr>
+      <td>Physeter macrocephalus</td>
+      <td>candidate_frameshift_deletion|ex8|pos76|len4</td>
+      <td>candidate_frameshift_deletion</td>
+      <td>E1_CANDIDATE</td>
+      <td>E1_CANDIDATE</td>
+      <td>False</td>
+      <td>False</td>
+      <td>0.50</td>
+      <td>0.812500</td>
+      <td>0.846715</td>
+      <td>1.000000</td>
+      <td>Physeter macrocephalus</td>
+      <td>multi-reference MSA is ambiguous/insufficient; genomic event tier preserved</td>
+    </tr>
+    <tr>
+      <td>Physeter macrocephalus</td>
+      <td>potential_splice_acceptor_disruption|ex8|GG</td>
+      <td>potential_splice_acceptor_disruption</td>
+      <td>E1_CANDIDATE</td>
+      <td>E1_CANDIDATE</td>
+      <td>False</td>
+      <td>False</td>
+      <td>NaN</td>
+      <td>1.000000</td>
+      <td>0.839695</td>
+      <td>1.000000</td>
+      <td>Cetacea</td>
+      <td>coding-sequence MSA cannot independently validate an intronic splice motif; event tier preserved</td>
+    </tr>
+    <tr>
+      <td>Physeter macrocephalus</td>
+      <td>premature_stop|cds880|TAT&gt;TAG</td>
+      <td>premature_stop</td>
+      <td>E4_REPLICATED</td>
+      <td>E4_REPLICATED</td>
+      <td>True</td>
+      <td>False</td>
+      <td>NaN</td>
+      <td>0.916667</td>
+      <td>0.848485</td>
+      <td>1.000000</td>
+      <td>Cetacea</td>
+      <td>codon MSA is uninformative; genomic event tier preserved</td>
+    </tr>
+    <tr>
+      <td>Physeter macrocephalus</td>
+      <td>frameshift_induced_stop|ex1|codon7</td>
+      <td>frameshift_induced_stop</td>
+      <td>E0_NOISE</td>
+      <td>E0_NOISE</td>
+      <td>False</td>
+      <td>False</td>
+      <td>NaN</td>
+      <td>1.000000</td>
+      <td>0.843373</td>
+      <td>NaN</td>
+      <td></td>
+      <td>MSA retained for phylogenetic context; event type is not eligible for MSA-driven tier changes</td>
+    </tr>
+    <tr>
+      <td>Physeter macrocephalus</td>
+      <td>frameshift_induced_stop|ex5|codon164</td>
+      <td>frameshift_induced_stop</td>
+      <td>E0_NOISE</td>
+      <td>E0_NOISE</td>
+      <td>False</td>
+      <td>False</td>
+      <td>NaN</td>
+      <td>1.000000</td>
+      <td>0.883212</td>
+      <td>NaN</td>
+      <td></td>
+      <td>MSA retained for phylogenetic context; event type is not eligible for MSA-driven tier changes</td>
+    </tr>
+    <tr>
+      <td>Physeter macrocephalus</td>
+      <td>frameshift_induced_stop|ex5|codon204</td>
+      <td>frameshift_induced_stop</td>
+      <td>E0_NOISE</td>
+      <td>E0_NOISE</td>
+      <td>False</td>
+      <td>False</td>
+      <td>NaN</td>
+      <td>1.000000</td>
+      <td>0.928571</td>
+      <td>NaN</td>
+      <td></td>
+      <td>MSA retained for phylogenetic context; event type is not eligible for MSA-driven tier changes</td>
+    </tr>
+    <tr>
+      <td>Pontoporia blainvillei</td>
+      <td>candidate_frameshift_deletion|ex1|pos17|len1</td>
+      <td>candidate_frameshift_deletion</td>
+      <td>E3_VALIDATED</td>
+      <td>E3_VALIDATED</td>
+      <td>False</td>
+      <td>False</td>
+      <td>1.00</td>
+      <td>0.500000</td>
+      <td>0.864198</td>
+      <td>1.000000</td>
+      <td>Cetacea</td>
+      <td>multi-reference MSA is ambiguous/insufficient; genomic event tier preserved</td>
+    </tr>
+    <tr>
+      <td>Pontoporia blainvillei</td>
+      <td>candidate_frameshift_insertion|ex3|pos72|len20|seqea875dbe8dc8</td>
+      <td>candidate_frameshift_insertion</td>
+      <td>E3_VALIDATED</td>
+      <td>E3_VALIDATED</td>
+      <td>True</td>
+      <td>False</td>
+      <td>1.00</td>
+      <td>1.000000</td>
+      <td>0.890323</td>
+      <td>0.571429</td>
+      <td>Cetacea</td>
+      <td>4/4 informative intact anchors recover the same target-relative insertion; ancestral context and flanks are compatible</td>
+    </tr>
+    <tr>
+      <td>Pontoporia blainvillei</td>
+      <td>candidate_frameshift_deletion|ex5|pos173|len1</td>
+      <td>candidate_frameshift_deletion</td>
+      <td>E3_VALIDATED</td>
+      <td>E3_VALIDATED</td>
+      <td>True</td>
+      <td>False</td>
+      <td>1.00</td>
+      <td>1.000000</td>
+      <td>0.892086</td>
+      <td>1.000000</td>
+      <td>Cetacea</td>
+      <td>4/4 informative intact anchors recover the same target-relative deletion; ancestral context and flanks are compatible</td>
+    </tr>
+    <tr>
+      <td>Pontoporia blainvillei</td>
+      <td>candidate_inframe_deletion|ex8|pos24|len3</td>
+      <td>candidate_inframe_deletion</td>
+      <td>E3_VALIDATED</td>
+      <td>E3_VALIDATED</td>
+      <td>False</td>
+      <td>False</td>
+      <td>1.00</td>
+      <td>0.916667</td>
+      <td>0.705036</td>
+      <td>0.928571</td>
+      <td>Cetacea</td>
+      <td>multi-reference MSA is ambiguous/insufficient; genomic event tier preserved</td>
+    </tr>
+    <tr>
+      <td>Pontoporia blainvillei</td>
+      <td>candidate_frameshift_insertion|ex8|pos54|len1|seq0d61f8370cad</td>
+      <td>candidate_frameshift_insertion</td>
+      <td>E2_SUPPORTED</td>
+      <td>E2_SUPPORTED</td>
+      <td>False</td>
+      <td>False</td>
+      <td>1.00</td>
+      <td>0.750000</td>
+      <td>0.720588</td>
+      <td>NaN</td>
+      <td></td>
+      <td>multi-reference MSA is ambiguous/insufficient; genomic event tier preserved</td>
+    </tr>
+    <tr>
+      <td>Pontoporia blainvillei</td>
+      <td>potential_splice_acceptor_disruption|ex2|GG</td>
+      <td>potential_splice_acceptor_disruption</td>
+      <td>E1_CANDIDATE</td>
+      <td>E1_CANDIDATE</td>
+      <td>False</td>
+      <td>False</td>
+      <td>NaN</td>
+      <td>1.000000</td>
+      <td>0.870968</td>
+      <td>NaN</td>
+      <td></td>
+      <td>coding-sequence MSA cannot independently validate an intronic splice motif; event tier preserved</td>
+    </tr>
+    <tr>
+      <td>Pontoporia blainvillei</td>
+      <td>potential_splice_acceptor_disruption|ex8|GG</td>
+      <td>potential_splice_acceptor_disruption</td>
+      <td>E1_CANDIDATE</td>
+      <td>E1_CANDIDATE</td>
+      <td>False</td>
+      <td>False</td>
+      <td>NaN</td>
+      <td>1.000000</td>
+      <td>0.811594</td>
+      <td>1.000000</td>
+      <td>Cetacea</td>
+      <td>coding-sequence MSA cannot independently validate an intronic splice motif; event tier preserved</td>
+    </tr>
+    <tr>
+      <td>Pontoporia blainvillei</td>
+      <td>frameshift_induced_stop|ex1|codon7</td>
+      <td>frameshift_induced_stop</td>
+      <td>E0_NOISE</td>
+      <td>E0_NOISE</td>
+      <td>False</td>
+      <td>False</td>
+      <td>NaN</td>
+      <td>1.000000</td>
+      <td>0.867470</td>
+      <td>NaN</td>
+      <td></td>
+      <td>MSA retained for phylogenetic context; event type is not eligible for MSA-driven tier changes</td>
+    </tr>
+    <tr>
+      <td>Pontoporia blainvillei</td>
+      <td>frameshift_induced_stop|ex3|codon65</td>
+      <td>frameshift_induced_stop</td>
+      <td>E0_NOISE</td>
+      <td>E0_NOISE</td>
+      <td>False</td>
+      <td>False</td>
+      <td>NaN</td>
+      <td>0.750000</td>
+      <td>0.891304</td>
+      <td>NaN</td>
+      <td></td>
+      <td>MSA retained for phylogenetic context; event type is not eligible for MSA-driven tier changes</td>
+    </tr>
+    <tr>
+      <td>Pontoporia blainvillei</td>
+      <td>frameshift_induced_stop|ex8|codon327</td>
+      <td>frameshift_induced_stop</td>
+      <td>E0_NOISE</td>
+      <td>E0_NOISE</td>
+      <td>False</td>
+      <td>False</td>
+      <td>NaN</td>
+      <td>0.750000</td>
+      <td>0.637681</td>
+      <td>NaN</td>
+      <td></td>
+      <td>MSA retained for phylogenetic context; event type is not eligible for MSA-driven tier changes</td>
+    </tr>
+    <tr>
+      <td>Lipotes vexillifer</td>
+      <td>candidate_frameshift_deletion|ex1|pos17|len1</td>
+      <td>candidate_frameshift_deletion</td>
+      <td>E1_CANDIDATE</td>
+      <td>E1_CANDIDATE</td>
+      <td>False</td>
+      <td>False</td>
+      <td>1.00</td>
+      <td>0.500000</td>
+      <td>0.839506</td>
+      <td>1.000000</td>
+      <td>Cetacea</td>
+      <td>multi-reference MSA is ambiguous/insufficient; genomic event tier preserved</td>
+    </tr>
+    <tr>
+      <td>Lipotes vexillifer</td>
+      <td>candidate_frameshift_insertion|ex3|pos72|len20|seq8cfbf5d6b021</td>
+      <td>candidate_frameshift_insertion</td>
+      <td>E3_VALIDATED</td>
+      <td>E3_VALIDATED</td>
+      <td>True</td>
+      <td>False</td>
+      <td>1.00</td>
+      <td>1.000000</td>
+      <td>0.883871</td>
+      <td>NaN</td>
+      <td></td>
+      <td>4/4 informative intact anchors recover the same target-relative insertion; ancestral context and flanks are compatible</td>
+    </tr>
+    <tr>
+      <td>Lipotes vexillifer</td>
+      <td>candidate_inframe_insertion|ex3|pos20|len3|seq32d8b233e3c5</td>
+      <td>candidate_inframe_insertion</td>
+      <td>E1_CANDIDATE</td>
+      <td>E1_CANDIDATE</td>
+      <td>False</td>
+      <td>False</td>
+      <td>1.00</td>
+      <td>1.000000</td>
+      <td>0.843972</td>
+      <td>0.857143</td>
+      <td>Cetacea</td>
+      <td>4/4 informative intact anchors recover the same target-relative insertion; ancestral context and flanks are compatible</td>
+    </tr>
+    <tr>
+      <td>Lipotes vexillifer</td>
+      <td>candidate_frameshift_insertion|ex3|pos58|len1|seqb9ece18c950a</td>
+      <td>candidate_frameshift_insertion</td>
+      <td>E1_CANDIDATE</td>
+      <td>E1_CANDIDATE</td>
+      <td>False</td>
+      <td>False</td>
+      <td>0.75</td>
+      <td>1.000000</td>
+      <td>0.845070</td>
+      <td>0.809524</td>
+      <td>Cetartiodactyla</td>
+      <td>3/4 informative intact anchors recover the same target-relative insertion; ancestral context and flanks are compatible</td>
+    </tr>
+    <tr>
+      <td>Lipotes vexillifer</td>
+      <td>candidate_inframe_deletion|ex4|pos70|len3</td>
+      <td>candidate_inframe_deletion</td>
+      <td>E3_VALIDATED</td>
+      <td>E3_VALIDATED</td>
+      <td>False</td>
+      <td>False</td>
+      <td>1.00</td>
+      <td>1.000000</td>
+      <td>0.927007</td>
+      <td>0.142857</td>
+      <td>Cetacea</td>
+      <td>4/4 informative intact anchors recover the same target-relative deletion; ancestral context and flanks are compatible</td>
+    </tr>
+    <tr>
+      <td>Lipotes vexillifer</td>
+      <td>candidate_frameshift_deletion|ex5|pos173|len1</td>
+      <td>candidate_frameshift_deletion</td>
+      <td>E3_VALIDATED</td>
+      <td>E3_VALIDATED</td>
+      <td>True</td>
+      <td>False</td>
+      <td>1.00</td>
+      <td>1.000000</td>
+      <td>0.914894</td>
+      <td>1.000000</td>
+      <td>Cetacea</td>
+      <td>4/4 informative intact anchors recover the same target-relative deletion; ancestral context and flanks are compatible</td>
+    </tr>
+    <tr>
+      <td>Lipotes vexillifer</td>
+      <td>candidate_inframe_deletion|ex7|pos97|len3</td>
+      <td>candidate_inframe_deletion</td>
+      <td>E3_VALIDATED</td>
+      <td>E3_VALIDATED</td>
+      <td>False</td>
+      <td>False</td>
+      <td>1.00</td>
+      <td>0.583333</td>
+      <td>0.934783</td>
+      <td>NaN</td>
+      <td></td>
+      <td>multi-reference MSA is ambiguous/insufficient; genomic event tier preserved</td>
+    </tr>
+    <tr>
+      <td>Lipotes vexillifer</td>
+      <td>candidate_inframe_deletion|ex8|pos24|len3</td>
+      <td>candidate_inframe_deletion</td>
+      <td>E3_VALIDATED</td>
+      <td>E3_VALIDATED</td>
+      <td>False</td>
+      <td>False</td>
+      <td>1.00</td>
+      <td>0.916667</td>
+      <td>0.740741</td>
+      <td>0.928571</td>
+      <td>Cetacea</td>
+      <td>multi-reference MSA is ambiguous/insufficient; genomic event tier preserved</td>
+    </tr>
+    <tr>
+      <td>Lipotes vexillifer</td>
+      <td>potential_splice_acceptor_disruption|ex8|GG</td>
+      <td>potential_splice_acceptor_disruption</td>
+      <td>E1_CANDIDATE</td>
+      <td>E1_CANDIDATE</td>
+      <td>False</td>
+      <td>False</td>
+      <td>NaN</td>
+      <td>1.000000</td>
+      <td>0.835821</td>
+      <td>1.000000</td>
+      <td>Cetacea</td>
+      <td>coding-sequence MSA cannot independently validate an intronic splice motif; event tier preserved</td>
+    </tr>
+    <tr>
+      <td>Lipotes vexillifer</td>
+      <td>premature_stop|cds880|TAT&gt;TAG</td>
+      <td>premature_stop</td>
+      <td>E3_VALIDATED</td>
+      <td>E3_VALIDATED</td>
+      <td>True</td>
+      <td>False</td>
+      <td>NaN</td>
+      <td>0.916667</td>
+      <td>0.735294</td>
+      <td>1.000000</td>
+      <td>Cetacea</td>
+      <td>codon MSA is uninformative; genomic event tier preserved</td>
+    </tr>
+    <tr>
+      <td>Lipotes vexillifer</td>
+      <td>frameshift_induced_stop|ex1|codon7</td>
+      <td>frameshift_induced_stop</td>
+      <td>E0_NOISE</td>
+      <td>E0_NOISE</td>
+      <td>False</td>
+      <td>False</td>
+      <td>NaN</td>
+      <td>1.000000</td>
+      <td>0.843373</td>
+      <td>NaN</td>
+      <td></td>
+      <td>MSA retained for phylogenetic context; event type is not eligible for MSA-driven tier changes</td>
+    </tr>
+    <tr>
+      <td>Lipotes vexillifer</td>
+      <td>frameshift_induced_stop|ex3|codon73</td>
+      <td>frameshift_induced_stop</td>
+      <td>E0_NOISE</td>
+      <td>E0_NOISE</td>
+      <td>False</td>
+      <td>False</td>
+      <td>NaN</td>
+      <td>0.250000</td>
+      <td>0.858156</td>
+      <td>NaN</td>
+      <td></td>
+      <td>MSA retained for phylogenetic context; event type is not eligible for MSA-driven tier changes</td>
+    </tr>
+    <tr>
+      <td>Lipotes vexillifer</td>
+      <td>frameshift_induced_stop|ex5|codon204</td>
+      <td>frameshift_induced_stop</td>
+      <td>E0_NOISE</td>
+      <td>E0_NOISE</td>
+      <td>False</td>
+      <td>False</td>
+      <td>NaN</td>
+      <td>1.000000</td>
+      <td>0.928571</td>
+      <td>NaN</td>
+      <td></td>
+      <td>MSA retained for phylogenetic context; event type is not eligible for MSA-driven tier changes</td>
+    </tr>
+    <tr>
+      <td>Bos taurus</td>
+      <td>candidate_frameshift_insertion|ex3|pos58|len1|seqb9ece18c950a</td>
+      <td>candidate_frameshift_insertion</td>
+      <td>E1_CANDIDATE</td>
+      <td>E1_CANDIDATE</td>
+      <td>False</td>
+      <td>False</td>
+      <td>0.75</td>
+      <td>1.000000</td>
+      <td>0.978723</td>
+      <td>0.809524</td>
+      <td>Cetartiodactyla</td>
+      <td>3/4 informative intact anchors recover the same target-relative insertion; ancestral context and flanks are compatible</td>
+    </tr>
+    <tr>
+      <td>Bos taurus</td>
+      <td>candidate_frameshift_insertion|ex4|pos95|len2|seq4144e097d2fa</td>
+      <td>candidate_frameshift_insertion</td>
+      <td>E1_CANDIDATE</td>
+      <td>E1_CANDIDATE</td>
+      <td>False</td>
+      <td>False</td>
+      <td>0.75</td>
+      <td>1.000000</td>
+      <td>0.978723</td>
+      <td>0.666667</td>
+      <td>Ruminantia</td>
+      <td>3/4 informative intact anchors recover the same target-relative insertion; ancestral context and flanks are compatible</td>
+    </tr>
+    <tr>
+      <td>Bos taurus</td>
+      <td>candidate_frameshift_insertion|ex5|pos109|len2|seq4144e097d2fa</td>
+      <td>candidate_frameshift_insertion</td>
+      <td>E1_CANDIDATE</td>
+      <td>E1_CANDIDATE</td>
+      <td>False</td>
+      <td>False</td>
+      <td>0.75</td>
+      <td>1.000000</td>
+      <td>0.986395</td>
+      <td>1.000000</td>
+      <td>Ruminantia</td>
+      <td>3/4 informative intact anchors recover the same target-relative insertion; ancestral context and flanks are compatible</td>
+    </tr>
+    <tr>
+      <td>Bos taurus</td>
+      <td>frameshift_induced_stop|ex3|codon79</td>
+      <td>frameshift_induced_stop</td>
+      <td>E0_NOISE</td>
+      <td>E0_NOISE</td>
+      <td>False</td>
+      <td>False</td>
+      <td>NaN</td>
+      <td>1.000000</td>
+      <td>0.971631</td>
+      <td>NaN</td>
+      <td></td>
+      <td>MSA retained for phylogenetic context; event type is not eligible for MSA-driven tier changes</td>
+    </tr>
+    <tr>
+      <td>Bos taurus</td>
+      <td>frameshift_induced_stop|ex6|codon210</td>
+      <td>frameshift_induced_stop</td>
+      <td>E0_NOISE</td>
+      <td>E0_NOISE</td>
+      <td>False</td>
+      <td>False</td>
+      <td>NaN</td>
+      <td>1.000000</td>
+      <td>0.978723</td>
+      <td>NaN</td>
+      <td></td>
+      <td>MSA retained for phylogenetic context; event type is not eligible for MSA-driven tier changes</td>
+    </tr>
+    <tr>
+      <td>Tursiops truncatus</td>
+      <td>candidate_frameshift_deletion|ex1|pos17|len1</td>
+      <td>candidate_frameshift_deletion</td>
+      <td>E4_REPLICATED</td>
+      <td>E4_REPLICATED</td>
+      <td>False</td>
+      <td>False</td>
+      <td>1.00</td>
+      <td>0.500000</td>
+      <td>0.850000</td>
+      <td>1.000000</td>
+      <td>Cetacea</td>
+      <td>multi-reference MSA is ambiguous/insufficient; genomic event tier preserved</td>
+    </tr>
+    <tr>
+      <td>Tursiops truncatus</td>
+      <td>candidate_inframe_insertion|ex3|pos20|len3|seq32d8b233e3c5</td>
+      <td>candidate_inframe_insertion</td>
+      <td>E1_CANDIDATE</td>
+      <td>E1_CANDIDATE</td>
+      <td>False</td>
+      <td>False</td>
+      <td>1.00</td>
+      <td>1.000000</td>
+      <td>0.858156</td>
+      <td>0.857143</td>
+      <td>Cetacea</td>
+      <td>4/4 informative intact anchors recover the same target-relative insertion; ancestral context and flanks are compatible</td>
+    </tr>
+    <tr>
+      <td>Tursiops truncatus</td>
+      <td>candidate_frameshift_insertion|ex3|pos58|len1|seqb9ece18c950a</td>
+      <td>candidate_frameshift_insertion</td>
+      <td>E1_CANDIDATE</td>
+      <td>E1_CANDIDATE</td>
+      <td>False</td>
+      <td>False</td>
+      <td>0.75</td>
+      <td>1.000000</td>
+      <td>0.852113</td>
+      <td>0.809524</td>
+      <td>Cetartiodactyla</td>
+      <td>3/4 informative intact anchors recover the same target-relative insertion; ancestral context and flanks are compatible</td>
+    </tr>
+    <tr>
+      <td>Tursiops truncatus</td>
+      <td>candidate_frameshift_insertion|ex3|pos72|len20|seqea875dbe8dc8</td>
+      <td>candidate_frameshift_insertion</td>
+      <td>E4_REPLICATED</td>
+      <td>E4_REPLICATED</td>
+      <td>True</td>
+      <td>False</td>
+      <td>1.00</td>
+      <td>1.000000</td>
+      <td>0.883871</td>
+      <td>0.571429</td>
+      <td>Cetacea</td>
+      <td>4/4 informative intact anchors recover the same target-relative insertion; ancestral context and flanks are compatible</td>
+    </tr>
+    <tr>
+      <td>Tursiops truncatus</td>
+      <td>candidate_frameshift_deletion|ex5|pos173|len1</td>
+      <td>candidate_frameshift_deletion</td>
+      <td>E4_REPLICATED</td>
+      <td>E4_REPLICATED</td>
+      <td>True</td>
+      <td>False</td>
+      <td>1.00</td>
+      <td>1.000000</td>
+      <td>0.900709</td>
+      <td>1.000000</td>
+      <td>Cetacea</td>
+      <td>4/4 informative intact anchors recover the same target-relative deletion; ancestral context and flanks are compatible</td>
+    </tr>
+    <tr>
+      <td>Tursiops truncatus</td>
+      <td>candidate_inframe_deletion|ex8|pos24|len3</td>
+      <td>candidate_inframe_deletion</td>
+      <td>E3_VALIDATED</td>
+      <td>E3_VALIDATED</td>
+      <td>False</td>
+      <td>False</td>
+      <td>1.00</td>
+      <td>0.916667</td>
+      <td>0.724638</td>
+      <td>0.928571</td>
+      <td>Cetacea</td>
+      <td>multi-reference MSA is ambiguous/insufficient; genomic event tier preserved</td>
+    </tr>
+    <tr>
+      <td>Tursiops truncatus</td>
+      <td>potential_splice_acceptor_disruption|ex8|GG</td>
+      <td>potential_splice_acceptor_disruption</td>
+      <td>E1_CANDIDATE</td>
+      <td>E1_CANDIDATE</td>
+      <td>False</td>
+      <td>False</td>
+      <td>NaN</td>
+      <td>1.000000</td>
+      <td>0.824818</td>
+      <td>1.000000</td>
+      <td>Cetacea</td>
+      <td>coding-sequence MSA cannot independently validate an intronic splice motif; event tier preserved</td>
+    </tr>
+    <tr>
+      <td>Tursiops truncatus</td>
+      <td>premature_stop|cds880|TAT&gt;TAG</td>
+      <td>premature_stop</td>
+      <td>E4_REPLICATED</td>
+      <td>E4_REPLICATED</td>
+      <td>True</td>
+      <td>False</td>
+      <td>NaN</td>
+      <td>0.916667</td>
+      <td>0.727941</td>
+      <td>1.000000</td>
+      <td>Cetacea</td>
+      <td>codon MSA is uninformative; genomic event tier preserved</td>
+    </tr>
+    <tr>
+      <td>Tursiops truncatus</td>
+      <td>frameshift_induced_stop|ex1|codon7</td>
+      <td>frameshift_induced_stop</td>
+      <td>E0_NOISE</td>
+      <td>E0_NOISE</td>
+      <td>False</td>
+      <td>False</td>
+      <td>NaN</td>
+      <td>1.000000</td>
+      <td>0.853659</td>
+      <td>NaN</td>
+      <td></td>
+      <td>MSA retained for phylogenetic context; event type is not eligible for MSA-driven tier changes</td>
+    </tr>
+    <tr>
+      <td>Tursiops truncatus</td>
+      <td>frameshift_induced_stop|ex3|codon73</td>
+      <td>frameshift_induced_stop</td>
+      <td>E0_NOISE</td>
+      <td>E0_NOISE</td>
+      <td>False</td>
+      <td>False</td>
+      <td>NaN</td>
+      <td>0.250000</td>
+      <td>0.858156</td>
+      <td>NaN</td>
+      <td></td>
+      <td>MSA retained for phylogenetic context; event type is not eligible for MSA-driven tier changes</td>
+    </tr>
+    <tr>
+      <td>Tursiops truncatus</td>
+      <td>frameshift_induced_stop|ex5|codon204</td>
+      <td>frameshift_induced_stop</td>
+      <td>E0_NOISE</td>
+      <td>E0_NOISE</td>
+      <td>False</td>
+      <td>False</td>
+      <td>NaN</td>
+      <td>1.000000</td>
+      <td>0.914286</td>
+      <td>NaN</td>
+      <td></td>
+      <td>MSA retained for phylogenetic context; event type is not eligible for MSA-driven tier changes</td>
+    </tr>
+    <tr>
+      <td>Ovis aries</td>
+      <td>candidate_frameshift_insertion|ex3|pos58|len1|seqb9ece18c950a</td>
+      <td>candidate_frameshift_insertion</td>
+      <td>E1_CANDIDATE</td>
+      <td>E1_CANDIDATE</td>
+      <td>False</td>
+      <td>True</td>
+      <td>0.00</td>
+      <td>1.000000</td>
+      <td>0.931034</td>
+      <td>0.809524</td>
+      <td>Cetartiodactyla</td>
+      <td>most informative intact-anchor comparisons support no target indel; conflict flagged without erasing the genomic evidence tier</td>
+    </tr>
+    <tr>
+      <td>Ovis aries</td>
+      <td>candidate_frameshift_insertion|ex5|pos109|len2|seq4144e097d2fa</td>
+      <td>candidate_frameshift_insertion</td>
+      <td>E1_CANDIDATE</td>
+      <td>E1_CANDIDATE</td>
+      <td>False</td>
+      <td>True</td>
+      <td>0.00</td>
+      <td>1.000000</td>
+      <td>0.965986</td>
+      <td>1.000000</td>
+      <td>Ruminantia</td>
+      <td>most informative intact-anchor comparisons support no target indel; conflict flagged without erasing the genomic evidence tier</td>
+    </tr>
+    <tr>
+      <td>Ovis aries</td>
+      <td>candidate_frameshift_insertion|ex8|pos95|len2|seq5202c6586cac</td>
+      <td>candidate_frameshift_insertion</td>
+      <td>E1_CANDIDATE</td>
+      <td>E1_CANDIDATE</td>
+      <td>False</td>
+      <td>True</td>
+      <td>0.00</td>
+      <td>1.000000</td>
+      <td>0.960630</td>
+      <td>0.666667</td>
+      <td>Ruminantia</td>
+      <td>most informative intact-anchor comparisons support no target indel; conflict flagged without erasing the genomic evidence tier</td>
+    </tr>
+    <tr>
+      <td>Ovis aries</td>
+      <td>candidate_frameshift_insertion|ex8|pos100|len1|seqdfcf28d07345</td>
+      <td>candidate_frameshift_insertion</td>
+      <td>E1_CANDIDATE</td>
+      <td>E1_CANDIDATE</td>
+      <td>False</td>
+      <td>True</td>
+      <td>0.00</td>
+      <td>1.000000</td>
+      <td>0.967213</td>
+      <td>0.666667</td>
+      <td>Ruminantia</td>
+      <td>most informative intact-anchor comparisons support no target indel; conflict flagged without erasing the genomic evidence tier</td>
+    </tr>
+    <tr>
+      <td>Ovis aries</td>
+      <td>probable_exon_deletion|ex2|pos1|len56</td>
+      <td>probable_exon_deletion</td>
+      <td>E4_REPLICATED</td>
+      <td>E4_REPLICATED</td>
+      <td>True</td>
+      <td>False</td>
+      <td>NaN</td>
+      <td>0.886905</td>
+      <td>0.934426</td>
+      <td>1.000000</td>
+      <td>Ovis aries</td>
+      <td>whole-exon deletion tier preserved; CDS MSA is contextual only and cannot veto assembled-interval/flanking-exon evidence</td>
+    </tr>
+    <tr>
+      <td>Ovis aries</td>
+      <td>frameshift_induced_stop|ex3|codon79</td>
+      <td>frameshift_induced_stop</td>
+      <td>E0_NOISE</td>
+      <td>E0_NOISE</td>
+      <td>False</td>
+      <td>False</td>
+      <td>NaN</td>
+      <td>1.000000</td>
+      <td>0.964539</td>
+      <td>NaN</td>
+      <td></td>
+      <td>MSA retained for phylogenetic context; event type is not eligible for MSA-driven tier changes</td>
+    </tr>
+    <tr>
+      <td>Eubalaena glacialis</td>
+      <td>candidate_frameshift_deletion|ex1|pos17|len1</td>
+      <td>candidate_frameshift_deletion</td>
+      <td>E3_VALIDATED</td>
+      <td>E3_VALIDATED</td>
+      <td>False</td>
+      <td>False</td>
+      <td>1.00</td>
+      <td>0.500000</td>
+      <td>0.864198</td>
+      <td>1.000000</td>
+      <td>Cetacea</td>
+      <td>multi-reference MSA is ambiguous/insufficient; genomic event tier preserved</td>
+    </tr>
+    <tr>
+      <td>Eubalaena glacialis</td>
+      <td>candidate_inframe_insertion|ex3|pos20|len3|seq32d8b233e3c5</td>
+      <td>candidate_inframe_insertion</td>
+      <td>E1_CANDIDATE</td>
+      <td>E1_CANDIDATE</td>
+      <td>False</td>
+      <td>False</td>
+      <td>1.00</td>
+      <td>1.000000</td>
+      <td>0.865248</td>
+      <td>0.857143</td>
+      <td>Cetacea</td>
+      <td>4/4 informative intact anchors recover the same target-relative insertion; ancestral context and flanks are compatible</td>
+    </tr>
+    <tr>
+      <td>Eubalaena glacialis</td>
+      <td>candidate_frameshift_insertion|ex3|pos58|len1|seqb9ece18c950a</td>
+      <td>candidate_frameshift_insertion</td>
+      <td>E1_CANDIDATE</td>
+      <td>E1_CANDIDATE</td>
+      <td>False</td>
+      <td>False</td>
+      <td>0.75</td>
+      <td>1.000000</td>
+      <td>0.852113</td>
+      <td>0.809524</td>
+      <td>Cetartiodactyla</td>
+      <td>3/4 informative intact anchors recover the same target-relative insertion; ancestral context and flanks are compatible</td>
+    </tr>
+    <tr>
+      <td>Eubalaena glacialis</td>
+      <td>candidate_frameshift_insertion|ex3|pos72|len20|seq82a31fe3b080</td>
+      <td>candidate_frameshift_insertion</td>
+      <td>E3_VALIDATED</td>
+      <td>E3_VALIDATED</td>
+      <td>True</td>
+      <td>False</td>
+      <td>1.00</td>
+      <td>1.000000</td>
+      <td>0.890323</td>
+      <td>1.000000</td>
+      <td>Eubalaena glacialis</td>
+      <td>4/4 informative intact anchors recover the same target-relative insertion; ancestral context and flanks are compatible</td>
+    </tr>
+    <tr>
+      <td>Eubalaena glacialis</td>
+      <td>candidate_inframe_deletion|ex4|pos70|len3</td>
+      <td>candidate_inframe_deletion</td>
+      <td>E3_VALIDATED</td>
+      <td>E3_VALIDATED</td>
+      <td>False</td>
+      <td>False</td>
+      <td>1.00</td>
+      <td>1.000000</td>
+      <td>0.947761</td>
+      <td>0.142857</td>
+      <td>Cetacea</td>
+      <td>4/4 informative intact anchors recover the same target-relative deletion; ancestral context and flanks are compatible</td>
+    </tr>
+    <tr>
+      <td>Eubalaena glacialis</td>
+      <td>candidate_frameshift_deletion|ex5|pos173|len1</td>
+      <td>candidate_frameshift_deletion</td>
+      <td>E3_VALIDATED</td>
+      <td>E3_VALIDATED</td>
+      <td>True</td>
+      <td>False</td>
+      <td>1.00</td>
+      <td>1.000000</td>
+      <td>0.907801</td>
+      <td>1.000000</td>
+      <td>Cetacea</td>
+      <td>4/4 informative intact anchors recover the same target-relative deletion; ancestral context and flanks are compatible</td>
+    </tr>
+    <tr>
+      <td>Eubalaena glacialis</td>
+      <td>candidate_inframe_deletion|ex8|pos24|len3</td>
+      <td>candidate_inframe_deletion</td>
+      <td>E3_VALIDATED</td>
+      <td>E3_VALIDATED</td>
+      <td>False</td>
+      <td>False</td>
+      <td>1.00</td>
+      <td>0.916667</td>
+      <td>0.731884</td>
+      <td>0.928571</td>
+      <td>Cetacea</td>
+      <td>multi-reference MSA is ambiguous/insufficient; genomic event tier preserved</td>
+    </tr>
+    <tr>
+      <td>Eubalaena glacialis</td>
+      <td>potential_splice_acceptor_disruption|ex8|GG</td>
+      <td>potential_splice_acceptor_disruption</td>
+      <td>E1_CANDIDATE</td>
+      <td>E1_CANDIDATE</td>
+      <td>False</td>
+      <td>False</td>
+      <td>NaN</td>
+      <td>1.000000</td>
+      <td>0.832117</td>
+      <td>1.000000</td>
+      <td>Cetacea</td>
+      <td>coding-sequence MSA cannot independently validate an intronic splice motif; event tier preserved</td>
+    </tr>
+    <tr>
+      <td>Eubalaena glacialis</td>
+      <td>premature_stop|cds685|TTA&gt;TGA</td>
+      <td>premature_stop</td>
+      <td>E3_VALIDATED</td>
+      <td>E3_VALIDATED</td>
+      <td>True</td>
+      <td>False</td>
+      <td>NaN</td>
+      <td>1.000000</td>
+      <td>0.900000</td>
+      <td>1.000000</td>
+      <td>Eubalaena glacialis</td>
+      <td>exact disruptive codon is corroborated by the ortholog MSA while intact anchors retain the ancestral/reference codon</td>
+    </tr>
+    <tr>
+      <td>Eubalaena glacialis</td>
+      <td>premature_stop|cds880|TAT&gt;TAG</td>
+      <td>premature_stop</td>
+      <td>E3_VALIDATED</td>
+      <td>E3_VALIDATED</td>
+      <td>True</td>
+      <td>False</td>
+      <td>NaN</td>
+      <td>0.916667</td>
+      <td>0.727941</td>
+      <td>1.000000</td>
+      <td>Cetacea</td>
+      <td>codon MSA is uninformative; genomic event tier preserved</td>
+    </tr>
+    <tr>
+      <td>Eubalaena glacialis</td>
+      <td>frameshift_induced_stop|ex1|codon7</td>
+      <td>frameshift_induced_stop</td>
+      <td>E0_NOISE</td>
+      <td>E0_NOISE</td>
+      <td>False</td>
+      <td>False</td>
+      <td>NaN</td>
+      <td>1.000000</td>
+      <td>0.867470</td>
+      <td>NaN</td>
+      <td></td>
+      <td>MSA retained for phylogenetic context; event type is not eligible for MSA-driven tier changes</td>
+    </tr>
+    <tr>
+      <td>Eubalaena glacialis</td>
+      <td>frameshift_induced_stop|ex3|codon73</td>
+      <td>frameshift_induced_stop</td>
+      <td>E0_NOISE</td>
+      <td>E0_NOISE</td>
+      <td>False</td>
+      <td>False</td>
+      <td>NaN</td>
+      <td>0.250000</td>
+      <td>0.865248</td>
+      <td>NaN</td>
+      <td></td>
+      <td>MSA retained for phylogenetic context; event type is not eligible for MSA-driven tier changes</td>
+    </tr>
+    <tr>
+      <td>Eubalaena glacialis</td>
+      <td>frameshift_induced_stop|ex5|codon204</td>
+      <td>frameshift_induced_stop</td>
+      <td>E0_NOISE</td>
+      <td>E0_NOISE</td>
+      <td>False</td>
+      <td>False</td>
+      <td>NaN</td>
+      <td>1.000000</td>
+      <td>0.928571</td>
+      <td>NaN</td>
+      <td></td>
+      <td>MSA retained for phylogenetic context; event type is not eligible for MSA-driven tier changes</td>
+    </tr>
+    <tr>
+      <td>Hippopotamus amphibius</td>
+      <td>candidate_frameshift_insertion|ex5|pos106|len1|seq0d61f8370cad</td>
+      <td>candidate_frameshift_insertion</td>
+      <td>E1_CANDIDATE</td>
+      <td>E1_CANDIDATE</td>
+      <td>False</td>
+      <td>True</td>
+      <td>0.00</td>
+      <td>0.750000</td>
+      <td>0.895833</td>
+      <td>1.000000</td>
+      <td>Hippopotamidae</td>
+      <td>most informative intact-anchor comparisons support no target indel; conflict flagged without erasing the genomic evidence tier</td>
+    </tr>
+    <tr>
+      <td>Hippopotamus amphibius</td>
+      <td>frameshift_induced_stop|ex5|codon185</td>
+      <td>frameshift_induced_stop</td>
+      <td>E0_NOISE</td>
+      <td>E0_NOISE</td>
+      <td>False</td>
+      <td>False</td>
+      <td>NaN</td>
+      <td>1.000000</td>
+      <td>0.893617</td>
+      <td>NaN</td>
+      <td></td>
+      <td>MSA retained for phylogenetic context; event type is not eligible for MSA-driven tier changes</td>
+    </tr>
+    <tr>
+      <td>Cervus elaphus</td>
+      <td>candidate_frameshift_insertion|ex3|pos58|len1|seqb9ece18c950a</td>
+      <td>candidate_frameshift_insertion</td>
+      <td>E1_CANDIDATE</td>
+      <td>E1_CANDIDATE</td>
+      <td>False</td>
+      <td>True</td>
+      <td>0.00</td>
+      <td>1.000000</td>
+      <td>0.965517</td>
+      <td>0.809524</td>
+      <td>Cetartiodactyla</td>
+      <td>most informative intact-anchor comparisons support no target indel; conflict flagged without erasing the genomic evidence tier</td>
+    </tr>
+    <tr>
+      <td>Cervus elaphus</td>
+      <td>candidate_frameshift_insertion|ex4|pos95|len2|seq4144e097d2fa</td>
+      <td>candidate_frameshift_insertion</td>
+      <td>E1_CANDIDATE</td>
+      <td>E1_CANDIDATE</td>
+      <td>False</td>
+      <td>True</td>
+      <td>0.00</td>
+      <td>1.000000</td>
+      <td>0.979310</td>
+      <td>0.666667</td>
+      <td>Ruminantia</td>
+      <td>most informative intact-anchor comparisons support no target indel; conflict flagged without erasing the genomic evidence tier</td>
+    </tr>
+    <tr>
+      <td>Cervus elaphus</td>
+      <td>candidate_frameshift_insertion|ex5|pos109|len2|seq4144e097d2fa</td>
+      <td>candidate_frameshift_insertion</td>
+      <td>E1_CANDIDATE</td>
+      <td>E1_CANDIDATE</td>
+      <td>False</td>
+      <td>True</td>
+      <td>0.00</td>
+      <td>1.000000</td>
+      <td>0.986395</td>
+      <td>1.000000</td>
+      <td>Ruminantia</td>
+      <td>most informative intact-anchor comparisons support no target indel; conflict flagged without erasing the genomic evidence tier</td>
+    </tr>
+    <tr>
+      <td>Cervus elaphus</td>
+      <td>candidate_frameshift_insertion|ex8|pos95|len2|seq5202c6586cac</td>
+      <td>candidate_frameshift_insertion</td>
+      <td>E1_CANDIDATE</td>
+      <td>E1_CANDIDATE</td>
+      <td>False</td>
+      <td>True</td>
+      <td>0.00</td>
+      <td>1.000000</td>
+      <td>0.968504</td>
+      <td>0.666667</td>
+      <td>Ruminantia</td>
+      <td>most informative intact-anchor comparisons support no target indel; conflict flagged without erasing the genomic evidence tier</td>
+    </tr>
+    <tr>
+      <td>Cervus elaphus</td>
+      <td>candidate_frameshift_insertion|ex8|pos100|len1|seqdfcf28d07345</td>
+      <td>candidate_frameshift_insertion</td>
+      <td>E1_CANDIDATE</td>
+      <td>E1_CANDIDATE</td>
+      <td>False</td>
+      <td>True</td>
+      <td>0.00</td>
+      <td>1.000000</td>
+      <td>0.959016</td>
+      <td>0.666667</td>
+      <td>Ruminantia</td>
+      <td>most informative intact-anchor comparisons support no target indel; conflict flagged without erasing the genomic evidence tier</td>
+    </tr>
+    <tr>
+      <td>Cervus elaphus</td>
+      <td>frameshift_induced_stop|ex3|codon79</td>
+      <td>frameshift_induced_stop</td>
+      <td>E0_NOISE</td>
+      <td>E0_NOISE</td>
+      <td>False</td>
+      <td>False</td>
+      <td>NaN</td>
+      <td>1.000000</td>
+      <td>0.985816</td>
+      <td>NaN</td>
+      <td></td>
+      <td>MSA retained for phylogenetic context; event type is not eligible for MSA-driven tier changes</td>
+    </tr>
+    <tr>
+      <td>Cervus elaphus</td>
+      <td>frameshift_induced_stop|ex6|codon210</td>
+      <td>frameshift_induced_stop</td>
+      <td>E0_NOISE</td>
+      <td>E0_NOISE</td>
+      <td>False</td>
+      <td>False</td>
+      <td>NaN</td>
+      <td>1.000000</td>
+      <td>0.978723</td>
+      <td>NaN</td>
+      <td></td>
+      <td>MSA retained for phylogenetic context; event type is not eligible for MSA-driven tier changes</td>
+    </tr>
+  </tbody>
+</table></body></html>

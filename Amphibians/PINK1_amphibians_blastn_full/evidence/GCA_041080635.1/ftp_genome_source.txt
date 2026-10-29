@@ -1,0 +1,2 @@
+/media/disk2/Dissertation/Divya_Kirti_Project/Amphibians/PINK1_genome_cache/GCA_041080635.1/GCA_041080635.1_UAnd_AteLae_0.19.5_genomic.fna.gz
+https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/041/080/635/GCA_041080635.1_UAnd_AteLae_0.19.5/GCA_041080635.1_UAnd_AteLae_0.19.5_genomic.fna.gz

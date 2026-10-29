@@ -1,0 +1,19 @@
+script_version	1.0.0
+root	/media/disk2/Dissertation/Divya_Kirti_Project/LandWater
+gene_loss_results	/media/disk2/Dissertation/Divya_Kirti_Project/LandWater/cetacean_gene_loss_results
+cne_root	/media/disk2/Dissertation/Divya_Kirti_Project/LandWater/CNE_analysis
+output_directory	/media/disk2/Dissertation/Divya_Kirti_Project/LandWater/CNE_analysis/results_85gene_v319
+genes_analyzed	85
+cne_regions_total	15849
+high_priority_cne_regions	240
+
+LOSS_STATUS_COUNTS
+NO_EXPLICIT_GENE_LEVEL_CALL	18
+NO_GENE_LEVEL_LOSS_CALL_AVAILABLE	56
+SUPPORTED_LOSS	11
+
+INTERPRETATION_RULES
+event-level loss support was NOT promoted to gene-level loss
+missing CNE/phastCons files were labelled NEEDS_CONSERVATION_RUN, not NO_CNE
+coordinate distances are only calculated when chromosome and gene coordinates are compatible
+source files were read only; no previous pipeline script was modified or executed

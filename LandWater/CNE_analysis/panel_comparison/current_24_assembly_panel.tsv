@@ -1,0 +1,25 @@
+Assembly Accession	Organism Name	Species Key	Panel QC Tier	Panel Role	Panel Suborder	Panel Clade	Panel Analysis Tier
+GCF_910594005.1	Cervus elaphus	Cervus elaphus	A	land		Ruminantia	PRIMARY
+GCF_030028045.1	Hippopotamus amphibius kiboko	Hippopotamus amphibius	A	hippo		Hippopotamidae	PRIMARY
+GCF_016772045.2	Ovis aries	Ovis aries	A	land		Ruminantia	PRIMARY
+GCF_028564815.1	Eubalaena glacialis	Eubalaena glacialis	A	cetacean	Mysticeti	Balaenidae	PRIMARY
+GCF_002263795.3	Bos taurus	Bos taurus	A	land		Ruminantia	PRIMARY
+GCF_011762595.2	Tursiops truncatus	Tursiops truncatus	A	cetacean	Odontoceti	Delphinidae	PRIMARY
+GCA_026225855.1	Neophocaena sunameri	Neophocaena sunameri	A	cetacean	Odontoceti	Phocoenidae	PRIMARY
+GCA_025265405.1	Mesoplodon densirostris	Mesoplodon densirostris	A	cetacean	Odontoceti	Ziphiidae	PRIMARY
+GCA_937001465.1	Orcinus orca	Orcinus orca	A	cetacean	Odontoceti	Delphinidae	PRIMARY
+GCA_036417435.1	Inia geoffrensis	Inia geoffrensis	A	cetacean	Odontoceti	Iniidae	PRIMARY
+GCA_028021215.1	Eschrichtius robustus	Eschrichtius robustus	A	cetacean	Mysticeti	Eschrichtiidae	PRIMARY
+GCA_028023285.1	Balaenoptera ricei	Balaenoptera ricei	A	cetacean	Mysticeti	Balaenopteridae	PRIMARY
+GCA_005190385.4	Monodon monoceros	Monodon monoceros	A	cetacean	Odontoceti	Monodontidae	PRIMARY
+GCA_023065765.1	Hexaprotodon liberiensis	Hexaprotodon liberiensis	A	hippo		Hippopotamidae	PRIMARY
+GCA_008692025.1	Phocoena sinus	Phocoena sinus	A	cetacean	Odontoceti	Phocoenidae	PRIMARY
+GCA_951394435.1	Stenella coeruleoalba	Stenella coeruleoalba	A	cetacean	Odontoceti	Delphinidae	PRIMARY
+GCA_949987535.1	Balaenoptera acutorostrata	Balaenoptera acutorostrata	A	cetacean	Mysticeti	Balaenopteridae	PRIMARY
+GCA_000003025.7	Sus scrofa	Sus scrofa	A	land		Suina	PRIMARY
+GCA_036785785.1	Camelus bactrianus	Camelus bactrianus	A	land		Tylopoda	PRIMARY
+GCA_978012005.1	Physeter macrocephalus	Physeter macrocephalus	A	cetacean	Odontoceti	Physeteridae	PRIMARY
+GCA_026419985.1	Kogia breviceps	Kogia breviceps	A	cetacean	Odontoceti	Kogiidae	PRIMARY
+GCA_987193245.1	Pontoporia blainvillei	Pontoporia blainvillei	A	cetacean	Odontoceti	Pontoporiidae	VALIDATION
+GCF_000442215.2	Lipotes vexillifer	Lipotes vexillifer	C	cetacean	Odontoceti	Lipotidae	VALIDATION
+GCA_054084255.1	Platanista gangetica	Platanista gangetica	C	cetacean	Odontoceti	Platanistidae	VALIDATION

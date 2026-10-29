@@ -1,0 +1,13 @@
+candidate_id	gene	species	severity	issue	detail
+CNE00001	ACSM3		ERROR	NO_PAF_HIT	No PAF alignment for CNE00001 in missing PAF file
+CNE00050	ANKZF1		ERROR	NO_PAF_HIT	No PAF alignment for CNE00050 in missing PAF file
+CNE00192	ASIC5		ERROR	NO_PAF_HIT	No PAF alignment for CNE00192 in missing PAF file
+CNE00327	ELOVL3		ERROR	NO_PAF_HIT	No PAF alignment for CNE00327 in missing PAF file
+CNE00387	F12		ERROR	NO_PAF_HIT	No PAF alignment for CNE00387 in missing PAF file
+CNE00488	FABP12		ERROR	NO_PAF_HIT	No PAF alignment for CNE00488 in missing PAF file
+CNE00578	FFAR3		ERROR	NO_PAF_HIT	No PAF alignment for CNE00578 in missing PAF file
+CNE00607	FMO1		ERROR	NO_PAF_HIT	No PAF alignment for CNE00607 in missing PAF file
+CNE00763	MGST2		ERROR	NO_PAF_HIT	No PAF alignment for CNE00763 in missing PAF file
+CNE00818	NQO1		ERROR	NO_PAF_HIT	No PAF alignment for CNE00818 in missing PAF file
+CNE00894	PGLYRP1		ERROR	NO_PAF_HIT	No PAF alignment for CNE00894 in missing PAF file
+CNE01082	TGM5		ERROR	NO_PAF_HIT	No PAF alignment for CNE01082 in missing PAF file

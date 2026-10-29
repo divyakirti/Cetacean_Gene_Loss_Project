@@ -1,0 +1,4 @@
+candidate_id	gene	species	human_cne_length_bp	target_aligned_length_bp_including_gaps	comparable_unambiguous_columns	human_cne_comparable_coverage_pct	mismatches_at_comparable_columns	p_distance_pct	interpretation_status	note
+CNE00894	PGLYRP1	Orcinus_orca	380	388	366	96.316	18	4.918	PASS	Only aligned A/C/G/T versus A/C/G/T columns counted; gaps and ambiguous bases excluded.
+CNE00894	PGLYRP1	Eschrichtius_robustus	380	388	373	98.158	19	5.094	PASS	Only aligned A/C/G/T versus A/C/G/T columns counted; gaps and ambiguous bases excluded.
+CNE00894	PGLYRP1	Hippopotamus_amphibius	380	388	377	99.211	25	6.631	PASS	Only aligned A/C/G/T versus A/C/G/T columns counted; gaps and ambiguous bases excluded.

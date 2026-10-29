@@ -1,0 +1,42 @@
+BDH1 CONSERVED-ELEMENT DATA PROVENANCE AUDIT
+============================================
+
+Local raw table:
+CNE_analysis/results_BDH1_phastCons_raw.tsv
+
+Verified source:
+UCSC Genome Browser API
+
+Genome assembly:
+hg38 / GRCh38
+
+Conservation track:
+phastConsElements100way
+
+Chromosome:
+chr3
+
+Queried interval:
+chr3:197409776-197673396
+
+UCSC track data timestamp:
+2015-05-08T08:25:45
+
+Verification results:
+- Local intervals: 669
+- UCSC intervals: 669
+- Exact coordinate matches: 669/669
+- Exact score matches: 669/669
+- Exact LOD matches: 669/669
+- Local intervals absent from UCSC results: 0
+- UCSC intervals absent from local table: 0
+
+Conclusion:
+The local BDH1 raw conservation table matches the UCSC
+hg38 phastConsElements100way records exactly for the
+queried interval, including coordinates, scores, and LOD values.
+
+Limitations:
+This audit establishes data provenance and coordinate consistency.
+It does not establish the functional role of any conserved element,
+nor does it independently validate BDH1 gene loss in cetaceans.

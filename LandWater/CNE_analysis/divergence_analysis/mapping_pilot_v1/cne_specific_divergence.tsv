@@ -1,0 +1,16 @@
+species	candidate_id	gene	cne_length_bp	cne_query_start0	cne_query_end0	query_aligned_cne_bp	query_cne_coverage_pct	exact_matches_in_cne	substitutions_in_cne	query_insertions_in_cne	target_deletions_in_cne	identity_pct_paired_bases	substitution_pct_paired_bases	target	target_start0	target_end0	strand	mapq	cs_tag_parsed
+Bos_taurus	CNE00050	ANKZF1	703	2000	2703									NC_037329.1	107080553	107082381	+	60	NO
+Bos_taurus	CNE00763	MGST2	348	2000	2348									NC_037344.1	18103478	18103879	-	60	NO
+Bos_taurus	CNE00894	PGLYRP1	380	2000	2380									NC_037345.1	53436678	53438230	+	60	NO
+Eschrichtius_robustus	CNE00050	ANKZF1	703	2000	2703									NC_090828.1	18938230	18940942	-	60	NO
+Eschrichtius_robustus	CNE00387	F12	60	2000	2060									NC_090825.1	158852945	158854443	+	60	NO
+Eschrichtius_robustus	CNE00763	MGST2	348	2000	2348									NC_090827.1	31717951	31718335	+	60	NO
+Eschrichtius_robustus	CNE00894	PGLYRP1	380	2000	2380									NC_090842.1	60552113	60554083	+	60	NO
+Hippopotamus_amphibius	CNE00050	ANKZF1	703	2000	2703									NC_080193.1	87956510	87958374	-	60	NO
+Hippopotamus_amphibius	CNE00387	F12	60	2000	2060									NC_080186.1	127689523	127691632	-	60	NO
+Hippopotamus_amphibius	CNE00763	MGST2	348	2000	2348									NC_080188.1	71872474	71872878	+	60	NO
+Hippopotamus_amphibius	CNE00894	PGLYRP1	380	2000	2380									NC_080201.1	55874318	55876298	+	60	NO
+Orcinus_orca	CNE00050	ANKZF1	703	2000	2703									NC_064565.1	102104844	102107558	+	60	NO
+Orcinus_orca	CNE00387	F12	60	2000	2060									NC_064561.1	19688161	19690159	-	60	NO
+Orcinus_orca	CNE00763	MGST2	348	2000	2348									NC_064562.1	22497162	22497540	+	60	NO
+Orcinus_orca	CNE00894	PGLYRP1	380	2000	2380									NC_064578.1	49856934	49858905	+	60	NO

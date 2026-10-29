@@ -1,0 +1,2 @@
+/media/disk2/Dissertation/Divya_Kirti_Project/Amphibians/PINK1_genome_cache/GCA_018402905.1/GCA_018402905.1_Glandirana_rugosa_assembly_1.0_genomic.fna.gz
+https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/018/402/905/GCA_018402905.1_Glandirana_rugosa_assembly_1.0/GCA_018402905.1_Glandirana_rugosa_assembly_1.0_genomic.fna.gz

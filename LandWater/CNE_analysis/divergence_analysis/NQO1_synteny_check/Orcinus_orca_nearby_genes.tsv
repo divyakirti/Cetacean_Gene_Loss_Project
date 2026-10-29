@@ -1,0 +1,6 @@
+seqid	start	end	strand	attributes
+NC_064578.1	16923106	17068586	-	ID=gene-WWP2;Dbxref=GeneID:101271187;Name=WWP2;description=WW domain containing E3 ubiquitin protein ligase 2;gbkey=Gene;gene=WWP2;gene_biotype=protein_coding
+NC_064578.1	17058646	17058718	-	ID=gene-TRNAW-CCA-65;Dbxref=GeneID:125962796;Name=TRNAW-CCA;description=transfer RNA tryptophan (anticodon CCA);gbkey=Gene;gene=TRNAW-CCA;gene_biotype=tRNA
+NC_064578.1	17073479	17085492	+	ID=gene-NOB1;Dbxref=GeneID:101270792;Name=NOB1;description=NIN1 (RPN12) binding protein 1 homolog;gbkey=Gene;gene=NOB1;gene_biotype=protein_coding
+NC_064578.1	17104070	17109380	+	ID=gene-NQO1;Dbxref=GeneID:101280660;Name=NQO1;description=NAD(P)H quinone dehydrogenase 1;gbkey=Gene;gene=NQO1;gene_biotype=protein_coding;partial=true;start_range=.,17104070
+NC_064578.1	17113495	17246040	-	ID=gene-NFAT5;Dbxref=GeneID:101269963;Name=NFAT5;description=nuclear factor of activated T cells 5;gbkey=Gene;gene=NFAT5;gene_biotype=protein_coding

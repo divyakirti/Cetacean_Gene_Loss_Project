@@ -1,0 +1,49 @@
+cne_id	species	status	cne_length_bp	identity_pct	divergence_pct	cne_coverage_pct	qc_flag	paf_file	paf_line	query_name	target_contig	target_start_0based	target_end_0based	target_strand	mapq	paf_matches_whole_alignment	paf_block_length_whole_alignment	cs_consistency	cs_error	cne_query_start_0based	cne_query_end_0based	strand	cne_query_bases_covered	matches_bp	substitutions_bp	insertions_bp	deletions_bp	intron_skip_bp_within_cne	cne_overlaps_intron_skip	aligned_columns_for_divergence	cs_tag_parsed
+CNE00001	Orcinus orca	NO_PAF_HIT	87				NO_PAF_HIT																								
+CNE00001	Eschrichtius robustus	NO_PAF_HIT	87				NO_PAF_HIT																								
+CNE00001	Hippopotamus amphibius kiboko	NO_PAF_HIT	87				NO_PAF_HIT																								
+CNE00001	Bos taurus	NO_PAF_HIT	87				NO_PAF_HIT																								
+CNE00050	Orcinus orca	ALIGNMENT_FOUND	703	94.8034	5.1966	100.0	PASS	Orcinus_orca.paf	1	CNE00050	NC_064565.1	102104844	102107558	+	60	2353	2766	PASS		2000	2703	+	703	675	26	2	9	0	NO	712	YES
+CNE00050	Eschrichtius robustus	ALIGNMENT_FOUND	703	95.0774	4.9226	100.0	PASS	Eschrichtius_robustus.paf	1	CNE00050	NC_090828.1	18938230	18940942	-	60	2359	2756	PASS		2000	2703	-	703	676	24	3	8	0	NO	711	YES
+CNE00050	Hippopotamus amphibius kiboko	ALIGNMENT_FOUND	703	94.5225	5.4775	100.0	PASS	Hippopotamus_amphibius.paf	1	CNE00050	NC_080193.1	87956510	87958374	-	60	1655	1884	PASS		2000	2703	-	703	673	26	4	9	0	NO	712	YES
+CNE00050	Bos taurus	ALIGNMENT_FOUND	703	93.4174	6.5826	100.0	PASS	Bos_taurus.paf	1	CNE00050	NC_037329.1	107080553	107082381	+	60	1583	1852	PASS		2000	2703	+	703	667	31	5	11	0	NO	714	YES
+CNE00192	Orcinus orca	NO_PAF_HIT	217				NO_PAF_HIT																								
+CNE00192	Eschrichtius robustus	NO_PAF_HIT	217				NO_PAF_HIT																								
+CNE00192	Hippopotamus amphibius kiboko	NO_PAF_HIT	217				NO_PAF_HIT																								
+CNE00192	Bos taurus	NO_PAF_HIT	217				NO_PAF_HIT																								
+CNE00327	Orcinus orca	NO_PAF_HIT	241				NO_PAF_HIT																								
+CNE00327	Eschrichtius robustus	NO_PAF_HIT	241				NO_PAF_HIT																								
+CNE00327	Hippopotamus amphibius kiboko	NO_PAF_HIT	241				NO_PAF_HIT																								
+CNE00327	Bos taurus	NO_PAF_HIT	241				NO_PAF_HIT																								
+CNE00387	Orcinus orca	ALIGNMENT_FOUND	60	100.0	0.0	100.0	PASS	Orcinus_orca.paf	2	CNE00387	NC_064561.1	19688161	19690159	-	60	1692	2034	PASS		2000	2060	-	60	60	0	0	0	0	NO	60	YES
+CNE00387	Eschrichtius robustus	ALIGNMENT_FOUND	60	98.3333	1.6667	100.0	PASS	Eschrichtius_robustus.paf	2	CNE00387	NC_090825.1	158852945	158854443	+	60	1295	1509	PASS		2000	2060	+	60	59	1	0	0	0	NO	60	YES
+CNE00387	Hippopotamus amphibius kiboko	ALIGNMENT_FOUND	60	100.0	0.0	100.0	PASS	Hippopotamus_amphibius.paf	2	CNE00387	NC_080186.1	127689523	127691632	-	60	1768	2146	PASS		2000	2060	-	60	60	0	0	0	0	NO	60	YES
+CNE00387	Bos taurus	NO_PAF_HIT	60				NO_PAF_HIT																								
+CNE00488	Orcinus orca	NO_PAF_HIT	113				NO_PAF_HIT																								
+CNE00488	Eschrichtius robustus	NO_PAF_HIT	113				NO_PAF_HIT																								
+CNE00488	Hippopotamus amphibius kiboko	NO_PAF_HIT	113				NO_PAF_HIT																								
+CNE00488	Bos taurus	NO_PAF_HIT	113				NO_PAF_HIT																								
+CNE00578	Orcinus orca	NO_PAF_HIT	132				NO_PAF_HIT																								
+CNE00578	Eschrichtius robustus	NO_PAF_HIT	132				NO_PAF_HIT																								
+CNE00578	Hippopotamus amphibius kiboko	NO_PAF_HIT	132				NO_PAF_HIT																								
+CNE00578	Bos taurus	NO_PAF_HIT	132				NO_PAF_HIT																								
+CNE00607	Orcinus orca	NO_PAF_HIT	195				NO_PAF_HIT																								
+CNE00607	Eschrichtius robustus	NO_PAF_HIT	195				NO_PAF_HIT																								
+CNE00607	Hippopotamus amphibius kiboko	NO_PAF_HIT	195				NO_PAF_HIT																								
+CNE00607	Bos taurus	NO_PAF_HIT	195				NO_PAF_HIT																								
+CNE00763	Orcinus orca	ALIGNMENT_FOUND	348	94.2693	5.7307	100.0	PASS	Orcinus_orca.paf	3	CNE00763	NC_064562.1	22497162	22497540	+	60	359	381	PASS		2000	2348	+	348	329	16	3	1	0	NO	349	YES
+CNE00763	Eschrichtius robustus	ALIGNMENT_FOUND	348	93.9828	6.0172	100.0	PASS	Eschrichtius_robustus.paf	3	CNE00763	NC_090827.1	31717951	31718335	+	60	363	387	PASS		2000	2348	+	348	328	17	3	1	0	NO	349	YES
+CNE00763	Hippopotamus amphibius kiboko	ALIGNMENT_FOUND	348	95.1289	4.8711	100.0	PASS	Hippopotamus_amphibius.paf	3	CNE00763	NC_080188.1	71872474	71872878	+	60	384	408	PASS		2000	2348	+	348	332	15	1	1	0	NO	349	YES
+CNE00763	Bos taurus	ALIGNMENT_FOUND	348	94.0	6.0	100.0	PASS	Bos_taurus.paf	2	CNE00763	NC_037344.1	18103478	18103879	-	60	378	404	PASS		2000	2348	-	348	329	19	0	2	0	NO	350	YES
+CNE00818	Orcinus orca	NO_PAF_HIT	171				NO_PAF_HIT																								
+CNE00818	Eschrichtius robustus	NO_PAF_HIT	171				NO_PAF_HIT																								
+CNE00818	Hippopotamus amphibius kiboko	NO_PAF_HIT	171				NO_PAF_HIT																								
+CNE00818	Bos taurus	NO_PAF_HIT	171				NO_PAF_HIT																								
+CNE00894	Orcinus orca	ALIGNMENT_FOUND	380	93.1759	6.8241	100.0	PASS	Orcinus_orca.paf	4	CNE00894	NC_064578.1	49856934	49858905	+	60	1728	2001	PASS		2000	2380	+	380	355	19	6	1	0	NO	381	YES
+CNE00894	Eschrichtius robustus	ALIGNMENT_FOUND	380	93.4896	6.5104	100.0	PASS	Eschrichtius_robustus.paf	4	CNE00894	NC_090842.1	60552113	60554083	+	60	1728	1997	PASS		2000	2380	+	380	359	19	2	4	0	NO	384	YES
+CNE00894	Hippopotamus amphibius kiboko	ALIGNMENT_FOUND	380	91.7526	8.2474	100.0	PASS	Hippopotamus_amphibius.paf	4	CNE00894	NC_080201.1	55874318	55876298	+	60	1701	2009	PASS		2000	2380	+	380	356	23	1	8	0	NO	388	YES
+CNE00894	Bos taurus	ALIGNMENT_FOUND	380	91.2371	8.7629	100.0	PASS	Bos_taurus.paf	3	CNE00894	NC_037345.1	53436678	53438230	+	60	1365	1584	PASS		2000	2380	+	380	354	24	2	8	0	NO	388	YES
+CNE01082	Orcinus orca	NO_PAF_HIT	143				NO_PAF_HIT																								
+CNE01082	Eschrichtius robustus	NO_PAF_HIT	143				NO_PAF_HIT																								
+CNE01082	Hippopotamus amphibius kiboko	NO_PAF_HIT	143				NO_PAF_HIT																								
+CNE01082	Bos taurus	NO_PAF_HIT	143				NO_PAF_HIT																								

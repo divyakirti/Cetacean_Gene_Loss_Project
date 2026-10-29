@@ -1,0 +1,21 @@
+species	accession	level	classification	blast_hsp_count	top_contig	top_start	top_end	top_identity	top_hsp_coverage	error
+taxon_45623	GCF_965119305.1	Chromosome	Unprocessed / technical failure							Command '['tblastn', '-query', '/media/disk2/Dissertation/Divya_Kirti_Project/Amphibians/PINK1_amphibians_full/orthologs/selected_proteins.faa', '-db', '/media/disk2/Dissertation/Divya_Kirti_Project/Amphibians/PINK1_amphibians_full/evidence/GCF_965119305.1/blastdb', '-outfmt', '6 qseqid sseqid pident length qstart qend sstart send evalue bitscore qlen slen', '-evalue', '0.001', '-num_threads', '4', '-max_target_seqs', '30']' timed out after 3600 seconds
+taxon_8324	GCF_964263255.1	Chromosome	Unprocessed / technical failure							"command failed (1): datasets download genome accession GCF_964263255.1 --include genome --filename /media/disk2/Dissertation/Divya_Kirti_Project/Amphibians/PINK1_amphibians_full/scratch/gls_130ufw2i/assembly.zip
+ 2/5
+[1A[2K[1A[2K[1A[2K[1A[2KCollecting 1 genome record [================================================] 100% 1/1
+Downloading: /media/disk2/Dissertation/Divya_Kirti_Project/Amphibians/PINK1_amphibians_full/scratch/gls_130ufw2i/assembly.zip    7.25GB invalid zip archive
+Validating package files [==================>-----------------------------]  40% 2/5
+[1A[2K[1A[2K[1A[2K[1A[2KCollecting 1 genome record [================================================] 100% 1/1
+Downloading: /media/disk2/Dissertation/Divya_Kirti_Project/Amphibians/PINK1_amphibians_full/scratch/gls_130ufw2i/assembly.zip    7.25GB invalid zip archive
+Validating package files [==================>-----------------------------]  40% 2/5
+[1A[2K[1A[2K[1A[2K[1A[2KCollecting 1 genome record [================================================] 100% 1/1
+Downloading: /media/disk2/Dissertation/Divya_Kirti_Project/Amphibians/PINK1_amphibians_full/scratch/gls_130ufw2i/assembly.zip    7.25GB invalid zip archive
+Validating package files [==================>-----------------------------]  40% 2/5
+[1A[2K[1A[2K[1A[2K[1A[2KCollecting 1 genome record [================================================] 100% 1/1
+Downloading: /media/disk2/Dissertation/Divya_Kirti_Project/Amphibians/PINK1_amphibians_full/scratch/gls_130ufw2i/assembly.zip    7.25GB invalid zip archive
+Validating package files [==================>-----------------------------]  40% 2/5
+Error: Internal error (invalid zip archive). Please try again
+
+Use datasets download genome accession <command> --help for detailed help about a command.
+
+"

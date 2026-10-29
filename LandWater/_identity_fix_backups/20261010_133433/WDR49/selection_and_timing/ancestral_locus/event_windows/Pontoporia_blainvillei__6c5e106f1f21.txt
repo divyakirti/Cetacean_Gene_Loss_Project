@@ -1,0 +1,21 @@
+EVENT                                                                                                                             ^
+ANCESTRAL_PROXY                CNTGAAAGAAGAGCCAAGCAN---------TTATGTCAAGAAACAAGTAGTGAAGTGAAGATAAAAAGAAATAAGAAACCATTNTAA-------------
+PRIMARY_REFERENCE              CGTGAAAGAAGAGTCAAGCAA---------TTATGTCAAGAAACAAGTAGTGAAGTGAAGATAAAAAGAAATAAGAGGCCATTACAATTGAAAGAAAAAT
+REF:Bos taurus                 CATGAAAGAAGAGCCAAGCAG---------TTATGTCAAGAAACAAGTAGTGAAGTGAAGATAAAAAGAAATAAGAAACCATTGTAA-------------
+REF:Camelus bactrianus         CGTGAACGAAGAGCCAAGCAA---------TTATGCCAAGAAACAAGTAGTGAAGTGAAGATAAAGAGAAATAAAAAACCATTATAA-------------
+REF:Cervus elaphus             CATGAAAGAAGAGCCAAGCAG---------TTACGTCAAGAAACAAGTAGTGAAGTGAAGATAAAAGGAAATAAGAAACCATGGTAA-------------
+REF:Ovis aries                 CATGAAAGAAGAGCCAAGCAG---------TTATGTCAAGAAACAAATAGTGAAGTGAAGATAAAAAGAAATAAGAAACCATTGTAA-------------
+REF:Sus scrofa                 CGTGAAAGAAGAGTCAAGCAA---------TTATGTCAAGAAACAAGTAGTGAAGTGAAGATAAAAAGAAATAAGAGGCCATTACAATTGAAAGAAAAAT
+TARGET:Pontoporia blainvillei  CGTGAACAAAGAGCCAGGCAA---------TTATGTCAAGACACAAGTAGTGATGTAAAGAGAAAAAGGAATAAGAAGCCATTATA!ATTGAAAGAAAAA
+TARGET_vs_ANCESTOR             | ||||xx||||||||x|||          |||||||||||x|||||||||||x||x||||x||||||x||||||||x||||| ||              
+
+EVENT                          ^^
+ANCESTRAL_PROXY                --
+PRIMARY_REFERENCE              AA
+REF:Bos taurus                 --
+REF:Camelus bactrianus         --
+REF:Cervus elaphus             --
+REF:Ovis aries                 --
+REF:Sus scrofa                 AA
+TARGET:Pontoporia blainvillei  CA
+TARGET_vs_ANCESTOR
